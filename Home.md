@@ -7,13 +7,28 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * There is a direct mapping of devices to (globally unique) IPv6 adresses.
   * Each device runs Contiki, a nice little operating system with support for networking and processes. TCP, UDP, and ICMP are directly available.
   * Each device also runs a webserver that provides a little configuration interface (just like your network router)
+  * All devices feature a wireless bootloader, so flashing the devices over-the-air is possible (and safe, no way to brick your device!)
   * Hardware is based on an ATMega1284 - use avrgcc or WinAVR for development.
+  * We use AES128 (implemented in hardware) to encrypt the network traffic.
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
+
+The [[Getting Started]] page has a tutorial that helps you to get a working setup.
 
 ### Available Devices
 
 At the moment an USB network interface and a switchable socket (optional with metering) are available. The USB interface connects the devices to your home network. The sockets can be used to control devices and meter the energy consumption. You can find more information on the following pages:
 
-  * [[HexaBusPlug]] 
+  * [[HexaBus Plug]] 
   * [[HexaBusUSBStick]]
+
+### Helpful pages
+
+Do not fear, brave hacker, thou shalt find help here:
+
+  * Description of the first and second prototype (over at the mySmartGrid wiki):
+    * http://developer.mysmartgrid.de/doku.php?id=project_octobus
+    * http://developer.mysmartgrid.de/doku.php?id=hexabusdemosetup
+  * Home of the [[Contiki Operating System | http://www.sics.se/contiki/]]
+  * Helpful hints about hacking Contiki applications: http://senstools.gforge.inria.fr/doku.php?id=contiki:examples
+  * [[Beej's Guide to Network Programming | http://beej.us/guide/bgnet/]]
