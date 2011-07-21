@@ -38,10 +38,36 @@ After a reboot you should be able to log in and make sure, you can access the in
 
 Next, you need to install several packages to get the IPv6 stack running, this is also documented in the OpenWRT wiki. Specifically, you need to install the IPv6 Router Advertisement daemon (radvd) and the ohci-usb interface drivers.
 
-  * radvd advertises the available prefixes to all connected IPv6 devices. I use two network prefixes: „aaaa::/64“ for the 6LoWPAN devices and „bbbb::/64“ for the Ethernet/WLAN devices. The router routes between those networks and has the IPs „aaaa::1“ and „bbbb::1“ on both interfaces, respectively. I did not understand how to map this in the usual OpenWRT /etc/config/radvd file, so I am using /etc/radvd.conf instead.
+  * radvd advertises the available prefixes to all connected IPv6 devices. I use two network prefixes: „aaaa::/64“ for the 6LoWPAN devices and „bbbb::/64“ for the Ethernet/WLAN devices. The router routes between those networks and has the IPs „aaaa::1“ and „bbbb::1“ on both interfaces, respectively. I did not understand how to map this in the usual OpenWRT /etc/config/radvd file, so I am using /etc/radvd.conf instead. This is it:
 
-  TODO: Provide radvd.conf example.
-
+    interface usb0                                                                    
+{                                                                                 
+        AdvSendAdvert on;                                                         
+        AdvLinkMTU 1280;                                                          
+        AdvCurHopLimit 128;                                                       
+        AdvReachableTime 360000;                                                  
+        MinRtrAdvInterval 100;                                                    
+        MaxRtrAdvInterval 150;                                                    
+        AdvDefaultLifetime 200;                                                   
+        prefix aaaa::/64                                                          
+        {                                                                         
+                AdvOnLink on;                                                     
+                AdvAutonomous on;                                                 
+                AdvPreferredLifetime 4294967295;                                  
+                AdvValidLifetime 4294967295;                                      
+        };                                                                        
+};                                                                                
+                                                                                  
+interface br-lan                                                                  
+{                                                                                 
+        AdvSendAdvert on;                                                         
+        prefix bbbb::/64                                                          
+        {                                                                         
+                AdvOnLink on;                                                     
+                AdvAutonomous on;                                                 
+        };                                                                        
+}; 
+  
   * The USB stick uses an ohci-interface and shows up as usb0. You can use the /etc/config/network file to configure the interface -- but this will happen in step 2. 
 
   * Configure an interface to use IPv6 adresses. In my `/etc/config/network`, I do this:
@@ -180,5 +206,19 @@ Now, lets configure this network device. As I said earlier, we will use the `aaa
             option ifname   usb0       
             option proto    static    
             option ip6addr  aaaa::1/64
+
+Now, ping6 this device while you're logged into the router:
+
+    # ping6 aaaa::1
+    PING aaaa::1 (aaaa::1): 56 data bytes
+    64 bytes from aaaa::1: seq=0 ttl=64 time=0.368 ms
+    64 bytes from aaaa::1: seq=1 ttl=64 time=0.327 ms
+    64 bytes from aaaa::1: seq=2 ttl=64 time=0.324 ms
+    ^C
+    --- aaaa::1 ping statistics ---
+    3 packets transmitted, 3 packets received, 0% packet loss
+    round-trip min/avg/max = 0.324/0.339/0.368 ms
+
+Whee! Your 6LoWPAN interface should work now. Please restart the radvd daemon to tell him that the network configuration has changed. Afterwards, the ping6 should also work from your computer.
 
 ### 3. Hook up the sockets
