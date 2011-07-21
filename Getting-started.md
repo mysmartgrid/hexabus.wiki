@@ -1,7 +1,7 @@
 ### 0. Prerequisites
 In order to get up and running, you need the following equipment:
 
-  * An OpenWRT router. I highly recommend the Buffalo WZR-HP-G300NH, since its a rather powerful device, has one USB port and very good OpenWRT support.
+  * An OpenWRT router. I highly recommend the Buffalo WZR-HP-G300NH, since its a rather powerful device, has one USB port and very good OpenWRT support. Actually, you can use any Linux machine for this step - just install radvd and make sure that your network configuration is ok.
   * A HexaBus USB Stick. This connects the router to the HexaBus devices.
   * One or more HexaBus plugs.
 
@@ -42,7 +42,22 @@ Next, you need to install several packages to get the IPv6 stack running, this i
 
   TODO: Provide radvd.conf example.
 
-  * The USB stick uses an ohci-interface and shows up as usb0. You can use the /etc/config/network file to configure the interface.
+  * The USB stick uses an ohci-interface and shows up as usb0. You can use the /etc/config/network file to configure the interface -- but this will happen in step 2. 
+
+  * Configure an interface to use IPv6 adresses. In my `/etc/config/network`, I do this:
+
+    config interface lan
+        option ifname   eth0
+        option type     bridge
+        option proto    static
+        option ipaddr   192.168.1.1
+        option ip6addr  bbbb::1/64
+        option netmask  255.255.255.0
+        option gateway  192.168.1.254
+        option dns      8.8.8.8
+        option dns      8.8.4.4
+
+
 
 TODO: Provide an opkg install command here.
 
@@ -150,7 +165,19 @@ Final check of this stage:
 
  * Check if your computer gets an IPv6 address with the prefix `bbbb`. 
  * Ping the router using IPv6: `ping6 bbbb::1`
+ * Check whether you want another cup of coffee.
 
 ### 2. Configure USB Stick & Computer
+
+Now, we need to establish the communication to the 6LoWPAN network. Just plug the USB stick into the router and observe the output of `dmesg`. You should see that the Linux kernel brings up a new device called `usb0` or similar. I get the following output:
+
+    usb 1-1: new full speed USB device using ar71xx-ehci and address 2
+    usb 1-1: configuration #130 chosen from 5 choices
+    usb0: register 'cdc_ether' at usb-ar71xx-ehci-1, CDC Ethernet Device, 02:11:22:33:44:55
+    cdc_acm 1-1:130.2: ttyACM0: USB ACM device
+
+Now, lets configure this network device. As I said earlier, we will use the `aaaa` prefix for the 6LoWPAN network. You can simply configure the usb0 device like any other device in OpenWRT. My `/etc/config/network` contains this section:
+
+
 
 ### 3. Hook up the sockets
