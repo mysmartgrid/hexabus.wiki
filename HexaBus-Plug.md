@@ -6,4 +6,5 @@ If you open it, you see this:
 
 ![The plug.](images/steckdose-offen.jpg)
 
-(Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing.
+Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing. The LED can glow red and green and signals different states. Each plug comes with a bootloader and can be updated using a small commandline utility.
+
