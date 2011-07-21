@@ -29,6 +29,6 @@ Do not fear, brave hacker, thou shalt find help here:
   * Description of the first and second prototype (over at the mySmartGrid wiki):
     * http://developer.mysmartgrid.de/doku.php?id=project_octobus
     * http://developer.mysmartgrid.de/doku.php?id=hexabusdemosetup
-  * Home of the Contiki Operating System
+  * Home of the [[http://www.sics.se/contiki/|Contiki Operating System]]
   * Helpful hints about hacking Contiki applications
   * Beejs network coding guide
