@@ -13,6 +13,8 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
 
+The [[Getting Started]] page has a tutorial that helps you to get a working setup.
+
 ### Available Devices
 
 At the moment an USB network interface and a switchable socket (optional with metering) are available. The USB interface connects the devices to your home network. The sockets can be used to control devices and meter the energy consumption. You can find more information on the following pages:
