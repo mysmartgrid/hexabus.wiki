@@ -8,6 +8,7 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Each device runs Contiki, a nice little operating system with support for networking and processes. TCP, UDP, and ICMP are directly available.
   * Each device also runs a webserver that provides a little configuration interface (just like your network router)
   * Hardware is based on an ATMega1284 - use avrgcc or WinAVR for development.
+  * We use AES128 (implemented in hardware) to encrypt the network traffic.
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
 
@@ -17,3 +18,12 @@ At the moment an USB network interface and a switchable socket (optional with me
 
   * [[HexaBusPlug]] 
   * [[HexaBusUSBStick]]
+
+### Helpful pages
+
+Do not fear, brave hacker, thou shalt find help here:
+
+  * Description of the first and second prototype (over at the mySmartGrid wiki)
+  * Home of the Contiki Operating System
+  * Helpful hints about hacking Contiki applications
+  * Beejs network coding guide
