@@ -1,1 +1,1 @@
-Welcome to the hexabus wiki!
+### HexaBus - the Kraken of Home Automation
