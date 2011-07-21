@@ -39,24 +39,7 @@ After a reboot you should be able to log in and make sure, you can access the in
 Next, you need to install several packages to get the IPv6 stack running, this is also documented in the OpenWRT wiki. Specifically, you need to install the IPv6 Router Advertisement daemon (radvd) and the ohci-usb interface drivers.
 
   * radvd advertises the available prefixes to all connected IPv6 devices. I use two network prefixes: „aaaa::/64“ for the 6LoWPAN devices and „bbbb::/64“ for the Ethernet/WLAN devices. The router routes between those networks and has the IPs „aaaa::1“ and „bbbb::1“ on both interfaces, respectively. I did not understand how to map this in the usual OpenWRT /etc/config/radvd file, so I am using /etc/radvd.conf instead. This is it:
-
-        interface usb0                                                                    
-        {                                                                                 
-                AdvSendAdvert on;                                                         
-                AdvLinkMTU 1280;                                                          
-                AdvCurHopLimit 128;                                                       
-                AdvReachableTime 360000;                                                  
-                MinRtrAdvInterval 100;                                                    
-                MaxRtrAdvInterval 150;                                                    
-                AdvDefaultLifetime 200;                                                   
-                prefix aaaa::/64                                                          
-                {                                                                         
-                        AdvOnLink on;                                                     
-                        AdvAutonomous on;                                                 
-                        AdvPreferredLifetime 4294967295;                                  
-                        AdvValidLifetime 4294967295;                                      
-                };                                                                        
-        };                                                                                
+                                                                         
                                                                                   
         interface br-lan                                                                  
         {                                                                                 
@@ -219,6 +202,32 @@ Now, ping6 this device while you're logged into the router:
     3 packets transmitted, 3 packets received, 0% packet loss
     round-trip min/avg/max = 0.324/0.339/0.368 ms
 
-Whee! Your 6LoWPAN interface should work now. Please restart the radvd daemon to tell him that the network configuration has changed. Afterwards, the ping6 should also work from your computer.
+Whee! Your 6LoWPAN interface should work now. But you also need to
+advertise the network to your Ethernet/WLAN network. Put this in your
+radvd config:
+
+        interface usb0                                                                    
+        {                                                                                 
+                AdvSendAdvert on;                                                         
+                AdvLinkMTU 1280;                                                          
+                AdvCurHopLimit 128;                                                       
+                AdvReachableTime 360000;                                                  
+                MinRtrAdvInterval 100;                                                    
+                MaxRtrAdvInterval 150;                                                    
+                AdvDefaultLifetime 200;                                                   
+                prefix aaaa::/64                                                          
+                {                                                                         
+                        AdvOnLink on;                                                     
+                        AdvAutonomous on;                                                 
+                        AdvPreferredLifetime 4294967295;                                  
+                        AdvValidLifetime 4294967295;                                      
+                };                                                                        
+        };       
+
+
+
+Please restart the radvd daemon to tell him that the network configuration has changed. Afterwards, the ping6 command should also work from your computer.
 
 ### 3. Hook up the sockets
+
+
