@@ -9,7 +9,7 @@ In addition you need a computer, coffee and some time. If you have any questions
 
 ### 1. Setup of the router
 
-First, you need to install OpenWRT on the router. If you use the Buffalo router, just follow the notes in the [[OpenWRT wiki|http://wiki.openwrt.org/toh/buffalo/wzr-hp-g300h]]. I also use a simple shellscript for easy tftping:
+First, you need to install OpenWRT on the router. If you use the Buffalo router, just follow the notes in the [[OpenWRT wiki|http://wiki.openwrt.org/toh/buffalo/wzr-hp-g300h]]. I also use a simple shellscript for easy tftping (set the MAC-address for your device accordingly):
 
     sudo ifconfig eth0 192.168.11.10 netmask 255.255.255.0
     sudo arp -s 192.168.11.1 00:24:a5:b0:07:d3
@@ -23,7 +23,7 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
     ) `
     echo $tftpfoo
 
-After a reboot you should be able to log in and access the internet from the device -- otherwise, installing packages might be hard. I found the following hints useful:
+After a reboot you should be able to log in and make sure, you can access the internet from the device -- otherwise, installing packages might be hard. I found the following hints useful:
 
   * The DNSmasq daemon can be convinced to use another gateway by adding something like this to `/etc/config/dhcp`:
 
