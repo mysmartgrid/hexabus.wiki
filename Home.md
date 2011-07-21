@@ -1,4 +1,4 @@
-### HexaBus - the Kraken of Home Automation
+### HexaBus - the Kraken of Home Automation!
 
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
