@@ -1,0 +1,1 @@
+The usb stick is the gateway between the 6LoWPAN network
