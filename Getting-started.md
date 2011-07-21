@@ -176,6 +176,9 @@ Now, we need to establish the communication to the 6LoWPAN network. Just plug th
 
 Now, lets configure this network device. As I said earlier, we will use the `aaaa` prefix for the 6LoWPAN network. You can simply configure the usb0 device like any other device in OpenWRT. My `/etc/config/network` contains this section:
 
-
+        config interface pan             
+            option ifname   usb0       
+            option proto    static    
+            option ip6addr  aaaa::1/64
 
 ### 3. Hook up the sockets
