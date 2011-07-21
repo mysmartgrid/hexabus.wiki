@@ -1,7 +1,5 @@
 ### HexaBus - the Kraken of Home Automation
 
-====== HexaBus - The Kraken of Home Automation ======
-
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
   * Each device has an unique IPv6 address.
@@ -12,3 +10,10 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Hardware is based on an ATMega1284 - use avrgcc or WinAVR for development.
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
+
+### Available Devices
+
+At the moment an USB network interface and a switchable socket (optional with metering) are available. The USB interface connects the devices to your home network. The sockets can be used to control devices and meter the energy consumption. You can find more information on the following pages:
+
+  * [[HexaBusPlug]] 
+  * [[HexaBusUSBStick]]
