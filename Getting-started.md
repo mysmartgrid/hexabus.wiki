@@ -40,33 +40,33 @@ Next, you need to install several packages to get the IPv6 stack running, this i
 
   * radvd advertises the available prefixes to all connected IPv6 devices. I use two network prefixes: „aaaa::/64“ for the 6LoWPAN devices and „bbbb::/64“ for the Ethernet/WLAN devices. The router routes between those networks and has the IPs „aaaa::1“ and „bbbb::1“ on both interfaces, respectively. I did not understand how to map this in the usual OpenWRT /etc/config/radvd file, so I am using /etc/radvd.conf instead. This is it:
 
-    interface usb0                                                                    
-{                                                                                 
-        AdvSendAdvert on;                                                         
-        AdvLinkMTU 1280;                                                          
-        AdvCurHopLimit 128;                                                       
-        AdvReachableTime 360000;                                                  
-        MinRtrAdvInterval 100;                                                    
-        MaxRtrAdvInterval 150;                                                    
-        AdvDefaultLifetime 200;                                                   
-        prefix aaaa::/64                                                          
-        {                                                                         
-                AdvOnLink on;                                                     
-                AdvAutonomous on;                                                 
-                AdvPreferredLifetime 4294967295;                                  
-                AdvValidLifetime 4294967295;                                      
-        };                                                                        
-};                                                                                
+        interface usb0                                                                    
+        {                                                                                 
+                AdvSendAdvert on;                                                         
+                AdvLinkMTU 1280;                                                          
+                AdvCurHopLimit 128;                                                       
+                AdvReachableTime 360000;                                                  
+                MinRtrAdvInterval 100;                                                    
+                MaxRtrAdvInterval 150;                                                    
+                AdvDefaultLifetime 200;                                                   
+                prefix aaaa::/64                                                          
+                {                                                                         
+                        AdvOnLink on;                                                     
+                        AdvAutonomous on;                                                 
+                        AdvPreferredLifetime 4294967295;                                  
+                        AdvValidLifetime 4294967295;                                      
+                };                                                                        
+        };                                                                                
                                                                                   
-interface br-lan                                                                  
-{                                                                                 
-        AdvSendAdvert on;                                                         
-        prefix bbbb::/64                                                          
-        {                                                                         
-                AdvOnLink on;                                                     
-                AdvAutonomous on;                                                 
-        };                                                                        
-}; 
+        interface br-lan                                                                  
+        {                                                                                 
+                AdvSendAdvert on;                                                         
+                prefix bbbb::/64                                                          
+                {                                                                         
+                        AdvOnLink on;                                                     
+                        AdvAutonomous on;                                                 
+                };                                                                        
+        }; 
   
   * The USB stick uses an ohci-interface and shows up as usb0. You can use the /etc/config/network file to configure the interface -- but this will happen in step 2. 
 
