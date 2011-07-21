@@ -2,3 +2,8 @@ The usb stick is the gateway between the 6LoWPAN network and your usual WLAN/Eth
 
 ![The internals of the USB stick (including JTAG adapter)](images/usbstick.jpg)
 
+The USB stick provides two USB endpoints:
+
+  * The USB-CDC endpoint. This is a standard USB profile that presents a modem device to the host computer. Under Linux, this will result in an "usb0" interface, MacOSX likewise. For Windows, you need to use the provided driver (not currently available).
+  * A serial interface provides you with access to the JackDaw mode, a network sniffer. This is very useful for debugging the 6LoWPAN communication on the air interface. HINT: Wireshark also parses 6LoWPAN packets.
+
