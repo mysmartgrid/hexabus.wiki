@@ -1,3 +1,9 @@
-The HexaBus Plug is a socket that can be switched. In addition, there is also the HexaBus Plug+, which has a metering chip included - you can measure the power consumption of attached devices.
+The HexaBus Plug is a socket that can be switched. In addition, there is also the HexaBus Plug+, which has a metering chip included - you can measure the power consumption of attached devices. The plug looks like this:
 
 ![The plug.](images/steckdose.jpg)
+
+If you open it, you see this:
+
+![The plug.](images/steckdose-offen.jpg)
+
+(Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing.
