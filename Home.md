@@ -30,5 +30,5 @@ Do not fear, brave hacker, thou shalt find help here:
     * http://developer.mysmartgrid.de/doku.php?id=project_octobus
     * http://developer.mysmartgrid.de/doku.php?id=hexabusdemosetup
   * Home of the [[Contiki Operating System | http://www.sics.se/contiki/]]
-  * Helpful hints about hacking Contiki applications
-  * Beejs network coding guide
+  * Helpful hints about hacking Contiki applications: http://senstools.gforge.inria.fr/doku.php?id=contiki:examples
+  * [[Beej's Guide to Network Programming | http://beej.us/guide/bgnet/]]
