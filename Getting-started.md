@@ -47,15 +47,15 @@ Next, you need to install several packages to get the IPv6 stack running, this i
   * Configure an interface to use IPv6 adresses. In my `/etc/config/network`, I do this:
 
     config interface lan
-        option ifname   eth0
-        option type     bridge
-        option proto    static
-        option ipaddr   192.168.1.1
-        option ip6addr  bbbb::1/64
-        option netmask  255.255.255.0
-        option gateway  192.168.1.254
-        option dns      8.8.8.8
-        option dns      8.8.4.4
+            option ifname   eth0
+            option type     bridge
+            option proto    static
+            option ipaddr   192.168.1.1
+            option ip6addr  bbbb::1/64
+            option netmask  255.255.255.0
+            option gateway  192.168.1.254
+            option dns      8.8.8.8
+            option dns      8.8.4.4
 
 
 
