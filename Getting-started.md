@@ -46,7 +46,7 @@ Next, you need to install several packages to get the IPv6 stack running, this i
 
   * Configure an interface to use IPv6 adresses. In my `/etc/config/network`, I do this:
 
-    config interface lan
+        config interface lan
             option ifname   eth0
             option type     bridge
             option proto    static
@@ -56,8 +56,6 @@ Next, you need to install several packages to get the IPv6 stack running, this i
             option gateway  192.168.1.254
             option dns      8.8.8.8
             option dns      8.8.4.4
-
-
 
 TODO: Provide an opkg install command here.
 
