@@ -26,11 +26,14 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
 After a reboot you should be able to log in and access the internet from the device -- otherwise, installing packages might be hard. I found the following hints useful:
 
   * The DNSmasq daemon can be convinced to use another gateway by adding something like this to `/etc/config/dhcp`:
+
       config dhcp lan
         .....
         option dhcp_option "6,192.168.1.2" #dns server
         option dhcp_option "3,192.168.1.2" #default route
+
   * Enable IPv6 forwarding by adding to `/etc/sysctl.conf`:
+
         net.ipv6.conf.all.forwarding=1
 
 Next, you need to install several packages to get the IPv6 stack running, this is also documented in the OpenWRT wiki. Specifically, you need to install the IPv6 Router Advertisement daemon (radvd) and the ohci-usb interface drivers.
