@@ -266,3 +266,15 @@ You can also access the builtin webserver on the socket. Please note that you ha
 If you navigate to the "Socket Status" page, you can switch the socket from your browser:
 
 ![Hexabus builtin webserver](images/hexabus-socketstatus.png)
+
+The configuration page allows you to set different parameters such as the default state of the relay after power loss. 
+
+![Hexabus builtin webserver](images/hexabus-socketconfig.png)
+
+You might notice the DNS name "Socket" - this is actually the name that is broadcasted using MDNS. This means that you also can access the socket using a normal DNS name - in my case "socket.local":
+
+![Hexabus builtin webserver](images/hexabus-socketmdns.png)
+
+The configuration of the MDNS-Mechanism is beyond the scope of this guide.
+
+### Where to go now
