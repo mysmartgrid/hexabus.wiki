@@ -15,13 +15,13 @@ Each router is labeled `HBFT#`, where the # represents a number from 1 to 6. The
 * MAC adress: 002:4:a5:da:f8:09
 
 ### HBFT3
-* MAC adress: 00:24:a5:da:
+* MAC adress: 00:24:a5:da:fa:25
 
 ### HBFT4
-* MAC adress: 00:24:a5:da:
+* MAC adress: 00:24:a5:da:f9:8a
 
 ### HBFT5
-* MAC adress: 00:24:a5:da:
+* MAC adress: 00:24:a5:da:fa:07
 
 ### HBFT6
-* MAC adress: 00:24:a5:da:
+* MAC adress: 00:24:a5:da:fb:30
