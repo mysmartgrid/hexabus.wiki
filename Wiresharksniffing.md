@@ -8,7 +8,7 @@ To activate the sniffer mode, connect to the serial endpoint of the USB device. 
 
     $ screen /dev/cu.usbmodem413
 
-You will see a blank screen window. To get help, just press the ``h``key. This is what you should see:
+You will see a blank screen window. To get help, just press the ``h`` key. This is what you should see:
 
     *********** Jackdaw Menu **********
             [Built Jul  7 2011]       
@@ -27,4 +27,10 @@ You will see a blank screen window. To get help, just press the ``h``key. This i
 Obviously, by pressing ``s``, you can activate the sniffer mode. The USB stick responds with
   
     Jackdaw now in sniffer mode
+
+## Start Wireshark
+
+Wireshark is available from [[http://www.wireshark.org/]]. On my MacOS machine, I need to run the Wireshark software as root. This can easily accomplished by starting the application manually:
+
+    $ sudo /Applications/Wireshark.app/Contents/MacOS/Wireshark
 
