@@ -2,7 +2,7 @@
 
 Multicast DNS allows all devices on your network to broadcast network names on their own. Each computer can then be addressed using the MDNS name. In HexaBus, all devices can advertise their names. Client computers can resolve the names and map them to IPv6 adresses.
 
-For the setup described on the [[Gettingstarted]] page, this means that an MDNS-Responder needs to be present in order to forward MDNS requests between the different networks. For an OpenWRT router, avahi is the way to go.
+For the setup described on the [[Getting-started]] page, this means that an MDNS-Responder needs to be present in order to forward MDNS requests between the different networks. For an OpenWRT router, avahi is the way to go.
 
 ## Installing Avahi-daemon
 
