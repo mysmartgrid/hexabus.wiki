@@ -5,17 +5,17 @@
 
 **Starten des Bootloaders:**
 
-* Im laufenden contiki durch drücken des Tasters für 5 Sekunden
-* Durch gedrückt halten des Tasters beim einstecken.
+* Im laufenden Contiki durch Drücken des Tasters für 5 Sekunden
+* Durch gedrückt halten des Tasters beim Einstecken.
 
-In beiden Fällen wird ein EPROM-flag gesetzt, welches erst nach erfolgreichem Flashen wieder zurückgesetzt wird.
+In beiden Fällen wird ein EPROM-Flag gesetzt, welches erst nach erfolgreichem Flashen wieder zurückgesetzt wird.
 
 
 **Prüfen auf Integrität des Flash-Speichers:**
 
 Beim Start wird ein CRC-Wert über den kompletten Speicher (mit Ausnahme des Bootsektors) berechnet, welcher mit einem im EPROM abgelegten CRC-Wert verglichen wird.
 Der CRC im EPROM wird nach erfolgreichem Flashen ausgerechnet und geschrieben.
-Sollten die beiden CRC-Werte nicht übereinstimmen bleibt das Programm im Bootloader
+Sollten die beiden CRC-Werte nicht übereinstimmen bleibt das Programm im Bootloader.
 
 
 **Anzeige des Bootloader-Modus:**
@@ -50,24 +50,24 @@ Mit dem USB-Bootloader wird eine serielle Kommunikation über einen virtuellen s
 Nach dem Starten wartet der Bootloader am seriellen Port auf einen Befehl:
 Es werden die Befehle e (Bootlader beenden) und p (Bootloader programmieren) angenommen.
 
-Wird der Bootloader mit dem Befehl e beendet, quittiert er das mit dem Hex-Wert 06. Danach wird der Bootloader verlassen.
+Wird der Bootloader mit dem Befehl e beendet, quittiert er das mit dem Hex-Wert 0x06. Danach wird der Bootloader verlassen.
 
 Wird mit dem Befehl p der Programmiermodus gestartet, bestätigt der Bootloader dies mit dem Hexwert 01.
 
-Jetzt erwartet der Bootloader Zeile für Zeile die Daten eines Intel Hexfiles. Jede Zeile muss mit dem Wert ‘:‘ beginnen. Beginnt die Zeile nicht mit diesem Wert wird der Programmiermodus verlassen und der Hexwert 00 wird zurückgegeben.
+Jetzt erwartet der Bootloader Zeile für Zeile die Daten eines Intel Hexfiles. Jede Zeile muss mit dem Wert ‘:‘ beginnen. Beginnt die Zeile nicht mit diesem Wert wird der Programmiermodus verlassen und der Hexwert 0x00 wird zurückgegeben.
 
-Am Ende jeder Zeile Steht eine Prüfsumme die vom Bootloader geprüft wird.
+Am Ende jeder Zeile steht eine Prüfsumme, die vom Bootloader geprüft wird.
 
-Stimmt diese, werden die Daten der Zeile auf den Flashspeicher geschrieben und es wird der Hexwert 05 zurückgegeben. Dann kann die nächste Zeile übertragen werden.
+Stimmt diese, werden die Daten der Zeile auf den Flashspeicher geschrieben und es wird der Hexwert 0x05 zurückgegeben. Dann kann die nächste Zeile übertragen werden.
 
-Stimmt die Prüfsumme nicht, wird der Hexwert 06 zurückgegeben. Dann muss die Zeile erneut übertragen werden.
+Stimmt die Prüfsumme nicht, wird der Hexwert 0x06 zurückgegeben. Dann muss die Zeile erneut übertragen werden.
 
 Die letzte Zeile jedes Intel Hexfiles enthält den „End Of File Record“. Sobald diese Zeile übertragen wird, wird der Programmiermodus verlassen und davon ausgegangen, dass ein gültiges Image geschrieben wurde.
 
 
 **Kommunikationsprotokoll Steckdosen-Bootloader:**
 
-Soll eine Steckdose geflasht werden läuft die Kommunikation über die serielle Verbindung mit dem USB-Stick auf die Selbe weise ab, wie wenn sich der USB-Stick im Bootloader-Modus befindet. Allerdings wird das Flashen nicht mit dem Befehl -p eingeleitet, sondern der USB-Stick wird im laufenden Contiki mit dem Befehl -f in den Flash-Modus versetzt. Der USB-Stick befindet sich weiterhin in Contiki, jedoch ignoriert er für die Dauer des Flashens Pakete vom Transceiver, welche nicht von der zu flashenden Steckdose kommen. Außerdem werden keine Statusmeldungen von Contiki über die serielle Verbindung ausgegeben.
+Soll eine Steckdose geflasht werden läuft die Kommunikation über die serielle Verbindung mit dem USB-Stick auf die selbe Weise ab, wie wenn sich der USB-Stick im Bootloader-Modus befindet. Allerdings wird das Flashen nicht mit dem Befehl -p eingeleitet, sondern der USB-Stick wird im laufenden Contiki mit dem Befehl -f in den Flash-Modus versetzt. Der USB-Stick befindet sich weiterhin in Contiki, jedoch ignoriert er für die Dauer des Flashens Pakete vom Transceiver, welche nicht von der zu flashenden Steckdose kommen. Außerdem werden keine Statusmeldungen von Contiki über die serielle Verbindung ausgegeben.
 
 Die einzelnen Zeilen des Hex-Files sendet der USB-Stick über den Transceiver an die Steckdose. Diese sendet jeweils ein Paket zurück um die Zeile zu bestätigen oder erneut anzufordern. Das Paket beinhaltet den Hexwert 0x06 wenn er die Zeile erneut gesendet haben möchte oder 0x05 wenn die nächste Zeile gesendet werden soll.
 
