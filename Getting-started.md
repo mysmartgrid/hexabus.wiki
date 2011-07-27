@@ -259,4 +259,8 @@ In the following examples, I assume the link-local address of the socket to be `
     16 bytes from aaaa::11:22ff:fe33:4411, icmp_seq=0 hlim=127 time=73.636 ms
     16 bytes from aaaa::11:22ff:fe33:4411, icmp_seq=1 hlim=127 time=73.646 ms
 
+You can also access the builtin webserver on the socket. Please note that you have to enter the IPv6 address in square brackets:
+
+![Hexabus builtin webserver](images/hexabus-webserver.png)
+
 
