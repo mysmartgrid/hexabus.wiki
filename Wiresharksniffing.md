@@ -6,25 +6,25 @@ The [[Hexabususbstick]] can be put into Contiki's sniffer mode. Usually, the sti
 
 To activate the sniffer mode, connect to the serial endpoint of the USB device. On my MacOS machine, the endpoint is available at ``/dev/cu.usbmodem413``, but this can vary for your machine. You can simply use screen to connect to it:
 
-  $ screen /dev/cu.usbmodem413
+    $ screen /dev/cu.usbmodem413
 
 You will see a blank screen window. To get help, just press the ``h``key. This is what you should see:
 
-  *********** Jackdaw Menu **********
-          [Built Jul  7 2011]       
-  *  m        Print current mode    *
-  *  s        Set to sniffer mode   *
-  *  n        Set to network mode   *
-  *  f        Flash a Socket        *
-  *  c        Change PAN ID         *
-  *  R        Reset (via WDT)       *
-  *  h,?      Print this menu       *
-  *                                 *
-  * Make selection at any time by   *
-  * pressing your choice on keyboard*
-  ***********************************
+    *********** Jackdaw Menu **********
+            [Built Jul  7 2011]       
+    *  m        Print current mode    *
+    *  s        Set to sniffer mode   *
+    *  n        Set to network mode   *
+    *  f        Flash a Socket        *
+    *  c        Change PAN ID         *
+    *  R        Reset (via WDT)       *
+    *  h,?      Print this menu       *
+    *                                 *
+    * Make selection at any time by   *
+    * pressing your choice on keyboard*
+    ***********************************
 
 Obviously, by pressing ``s``, you can activate the sniffer mode. The USB stick responds with
   
-  Jackdaw now in sniffer mode
+    Jackdaw now in sniffer mode
 
