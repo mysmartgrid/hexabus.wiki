@@ -263,4 +263,6 @@ You can also access the builtin webserver on the socket. Please note that you ha
 
 ![Hexabus builtin webserver](images/hexabus-webserver.png)
 
+If you navigate to the "Socket Status" page, you can switch the socket from your browser:
 
+![Hexabus builtin webserver](images/hexabus-socketstatus.png)
