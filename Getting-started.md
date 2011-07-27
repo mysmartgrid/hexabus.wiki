@@ -5,7 +5,8 @@ In order to get up and running, you need the following equipment:
   * A HexaBus USB Stick. This connects the router to the HexaBus devices.
   * One or more HexaBus plugs.
 
-In addition you need a computer, coffee and some time. If you have any questions, feel free to ask on the mySmartGrid mailing list: [[http://listserv.mysmartgrid.de/mailman/listinfo/msg-dev]].
+In addition you need a computer, coffee and some time. If you have any
+questions, feel free to ask on the (mySmartGrid mailing list)[http://listserv.mysmartgrid.de/mailman/listinfo/msg-dev].
 
 ### 1. Setup of the router
 
@@ -228,6 +229,18 @@ radvd config:
 
 Please restart the radvd daemon to tell him that the network configuration has changed. Afterwards, the ping6 command should also work from your computer.
 
-### 3. Hook up the sockets
+## 3. Hook up the sockets
 
+### Pairing the socket
+
+For first use, the usb stick and the socket must be paired. Press the
+button on the usb stick for 10 seconds, until the LED flashes red. Do
+the same on the socket for 3 seconds. The two devices get paired, both
+should glow green afterwards.
+
+### Connecting to the socket
+Before you connect the socket, you need to identify the IPv6 adress that
+you're going to use
 [[WiresharkSniffing]]
+
+
