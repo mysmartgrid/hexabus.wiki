@@ -36,5 +36,5 @@ Wireshark is available from [[http://www.wireshark.org/]]. On my MacOS machine, 
 
 Go to "Capture"->"Interfaces...". You will see a list of the currently available interfaces:
 
-![Start Capture Dialog](http://github.com/images/wireshark-startcapture.png)
+![Start Capture Dialog](images/wireshark-startcapture.png)
 
