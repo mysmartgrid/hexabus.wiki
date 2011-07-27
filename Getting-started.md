@@ -240,7 +240,16 @@ should glow green afterwards.
 
 ### Connecting to the socket
 Before you connect the socket, you need to identify the IPv6 adress that
-you're going to use
-[[WiresharkSniffing]]
+you're going to use. Typically, a sticker on the socket shows its mac
+address. Since you know the network prefix (aaaa in this example), you
+can compute the network address for the socket:
+
+TODO: Show computation.
+
+Alternatively, you can use a network sniffer to observe the network.
+Currently, there are two tools documented:
+
+* [[WiresharkSniffing]]
+* [[TCPDumpSniffing]]
 
 
