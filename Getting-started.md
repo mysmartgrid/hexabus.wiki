@@ -6,7 +6,7 @@ In order to get up and running, you need the following equipment:
   * One or more HexaBus plugs.
 
 In addition you need a computer, coffee and some time. If you have any
-questions, feel free to ask on the (mySmartGrid mailing list)[http://listserv.mysmartgrid.de/mailman/listinfo/msg-dev].
+questions, feel free to ask on the [[mySmartGrid mailing list | http://listserv.mysmartgrid.de/mailman/listinfo/msg-dev]].
 
 ### 1. Setup of the router
 
@@ -251,5 +251,12 @@ Currently, there are two tools documented:
 
 * [[WiresharkSniffing]]
 * [[TCPDumpSniffing]]
+
+In the following examples, I assume the link-local address of the socket to be ``fe80::11:22ff:fe33:4411``, while the routed address is ``aaaa::11:22ff:fe33:4411``. Make sure that the usb stick is connected to the router, is properly configured and that radvd is running on the router. You should be able to ping the socket from your computer:
+
+    $ ping6 aaaa::11:22ff:fe33:4411
+    PING6(56=40+8+8 bytes) bbbb::f07b:a2b8:ed4e:8c19 --> aaaa::11:22ff:fe33:4411
+    16 bytes from aaaa::11:22ff:fe33:4411, icmp_seq=0 hlim=127 time=73.636 ms
+    16 bytes from aaaa::11:22ff:fe33:4411, icmp_seq=1 hlim=127 time=73.646 ms
 
 
