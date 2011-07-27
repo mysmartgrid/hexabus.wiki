@@ -38,3 +38,6 @@ Go to "Capture"->"Interfaces...". You will see a list of the currently available
 
 ![Start Capture Dialog](images/wireshark-startcapture.png)
 
+In my case, ``en6`` is the interface of the usb stick. If your usb stick doesn't show up here, chances are that it has not been configured as a network card by your operating system. Fix this.
+
+You should be able to observe the traffic on the network. There is a 6LoWPAN syntax highlighting already built into Wireshark.
