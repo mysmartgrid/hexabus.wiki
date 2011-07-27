@@ -13,7 +13,7 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
 
-The [[Getting Started]] page has a tutorial that helps you to get a working setup.
+The [[Getting Started]] page has a tutorial that helps you to get a working setup. There is also a [[Handbuch]] available, but currently it is written in German.
 
 ### Available Devices
 
