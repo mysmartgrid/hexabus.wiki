@@ -278,3 +278,9 @@ You might notice the DNS name "Socket" - this is actually the name that is broad
 The configuration of the MDNS-Mechanism is beyond the scope of this guide.
 
 ### Where to go now
+
+Now that your initial setup is complete, you may want to explore the following pages:
+
+* [[HexaBusProgramming]]: How to use the builtin bootloader, how to write extensions
+* [[HexaBusHostSoftware]]: There are small POSIX tools that can switch the HexaBus plug remotely.
+* [[MDNSSetup]]: How to configure the MDNS responder to forward HexaBus device names.
