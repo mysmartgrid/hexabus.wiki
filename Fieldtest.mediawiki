@@ -12,6 +12,13 @@ We have
 **Please don't install the wifi drivers on the routers - we are not allowed to set up our own wlan networks on site.**
 
 Each router is labeled `HBFT#`, where the # represents a number from 1 to 6.
+{|
+!Device
+!MAC address
+|-
+|HBFT1
+|00:24:a5:da:f9:31
+|}
 
 ### HBFT1
 * MAC adress: 00:24:a5:da:f9:31
