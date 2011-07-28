@@ -18,25 +18,22 @@ Each router is labeled `HBFT#`, where the # represents a number from 1 to 6.
 |-
 |HBFT1
 |00:24:a5:da:f9:31
+|-
+|HBFT2
+|02:4:a5:da:f8:09
+|-
+|HBFT3
+|00:24:a5:da:fa:25
+|-
+|HBFT4
+|00:24:a5:da:f9:8a
+|-
+|HBFT5
+|00:24:a5:da:fa:07
+|-
+|HBFT6
+|00:24:a5:da:fb:30
 |}
-
-### HBFT1
-* MAC adress: 00:24:a5:da:f9:31
-
-### HBFT2
-* MAC adress: 002:4:a5:da:f8:09
-
-### HBFT3
-* MAC adress: 00:24:a5:da:fa:25
-
-### HBFT4
-* MAC adress: 00:24:a5:da:f9:8a
-
-### HBFT5
-* MAC adress: 00:24:a5:da:fa:07
-
-### HBFT6
-* MAC adress: 00:24:a5:da:fb:30
 
 ## Network
 * Each router has its own private 192.168.1.0/24 subnet. As described on the [[Getting Started]] page, the local subnet is configured with an [bbbb::0/64] IPv6 subnet.
