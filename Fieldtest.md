@@ -8,7 +8,7 @@ We have six Buffalo wifi routers WZR-HP-G300NH.
 
 **Please don't install the wifi drivers - we are not allowed to set up our own wlan networks on site.**
 
-Each router is labeled `HBFT#`, where the # represents a number from 1 to 6. The name on the label is equal to the SSID.
+Each router is labeled `HBFT#`, where the # represents a number from 1 to 6.
 
 ### HBFT1
 * MAC adress: 00:24:a5:da:f9:31
