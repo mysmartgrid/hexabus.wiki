@@ -15,7 +15,7 @@ This gives you two programs:
 * The ``6switch`` commandline utility allows you to send commands to a plug. It creates one UDP packet per call and transmits it. There is no error handling: if the packet is lost, no further action is taken.
 * The ``6switchd`` utility listens for responses that the plug might send in reponse to a command.
 
-Please note that these utilities are just indented for demonstrating the capabilities of HexaBus. The definition of a communication behavior is under development.
+*Please note that these utilities are just indented for demonstrating the capabilities of HexaBus. The definition of a communication behavior is under development.*
 
 ## Example usage
 
