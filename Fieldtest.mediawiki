@@ -1,5 +1,4 @@
 
-
 = Hexabus Fieldtest =
 
 == When and where ==
@@ -45,3 +44,33 @@ Each router is labeled `HBFT#`, where the # represents a number from 1 to 6.
 * Each router has its own private 192.168.1.0/24 subnet. As described on the [[Getting Started]] page, the local subnet is configured with an [bbbb::0/64] IPv6 subnet.
 * The router's WAN interfaces are connected to a central switch, the subnets in use here are 10.23.42.0/24 and [babe::0/64].
 * The central switch is connected to an access router (Linksys WRT54G, supplied by Heckpiet), which routes to and from the internet. Also firewalling is done here - outgoing traffic is okay, incoming will be blocked.
+
+== packing list (for convenience reasons, this list is in german)==
+Stuff we bring (and intend to return):
+* Kabeltrommel (2x)
+* Mehrfachsteckdose (mehrer)
+* 16A CEE Verlängerung (rot) 5m
+* CEE/Schuko Adapter (2x)
+* Werkzeugtasche (DK)
+** Multimeter
+** Seitenschneider
+** Kombizange
+** Flachrundzange
+** Adernendhülsenzange
+** Cuttermesser
+** Flachrundzange (Elektronik)
+** Wiha Schraubendreher
+*** PH1
+*** PH2
+*** 5.5
+*** 4.5
+*** 0.6
+*** 0.4
+** Patchkabel
+** Kabelbinder
+** Duct Tape
+** Spiegelklebeband
+** Adernendhülsen
+** Wagoklemmen (2fach, 3fach, 5fach)
+* Werkzeugtasche (MD)
+* Buffalo Router (6x)
