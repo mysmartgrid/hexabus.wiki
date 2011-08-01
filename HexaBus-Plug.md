@@ -8,6 +8,15 @@ If you open it, you see this:
 
 Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing. The LED can glow red and green and signals different states. Each plug comes with a bootloader and can be updated using a small commandline utility.
 
+### Schematic
+
+The latest schematic of the HexaBus Plug can be found in the HexaBus git repository: 
+
+https://github.com/mysmartgrid/hexabus/tree/master/schematics
+
+The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board.
+
+
 ### Related pages
 
  * Use the ``6switch`` commandline tools for controlling the plug remotely, see [[Hexabushostsoftware]].
