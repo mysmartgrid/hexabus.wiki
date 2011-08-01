@@ -77,7 +77,7 @@ Stuff we bring (and intend to return):
 ** Elektronikseitenschneider
 ** Seitenschneider
 ** Knipex Abisolierzange
-* Wiha Schraubendreher
+** Wiha Schraubendreher
 *** PH1
 *** PH2
 *** 5.5
@@ -90,5 +90,13 @@ Stuff we bring (and intend to return):
 ** Crimpzange Kabelschuh
 ** Duct Tape
 ** Kabelbinder
-
+* Werkzeugtasche (DSO)
+** Agilent DSO
+** 2x Messspitze
+** Kaltgerätekabel
 * Buffalo Router (6x)
+* Drehstromverteiler
+* E27 Fassungen
+* Schukostecker
+* Feuchtraumleuchtstoffwannenleuchten (4x)
+* Flukso (2x)
