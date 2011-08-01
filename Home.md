@@ -15,6 +15,14 @@ Our standards-based, open-source home automation system is now (almost) availabl
 
 The [[Getting Started]] page has a tutorial that helps you to get a working setup. There is also a [[Handbuch]] available, but currently it is written in German.
 
+### Available Software
+
+All components are open-source and available within this github repository. You can clone the repository using
+
+    git clone git@github.com:mysmartgrid/hexabus.git
+
+If you want to submit patches, please use the issue tracker.
+
 ### Available Devices
 
 At the moment an USB network interface and a switchable socket (optional with metering) are available. The USB interface connects the devices to your home network. The sockets can be used to control devices and meter the energy consumption. You can find more information on the following pages:
