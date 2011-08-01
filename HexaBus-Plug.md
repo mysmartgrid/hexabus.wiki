@@ -16,6 +16,11 @@ https://github.com/mysmartgrid/hexabus/tree/master/schematics
 
 The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board.
 
+### Software architecture - a few hints
+
+The UDP handler is defined here: 
+https://github.com/mysmartgrid/hexabus/blob/master/firmware/contiki-2.x/platform/Hexabus-Socket/apps/udp_handler/udp_handler.c
+This is where the behavior of the plug is defined with regard to incoming network messages via 6switch.
 
 ### Related pages
 
