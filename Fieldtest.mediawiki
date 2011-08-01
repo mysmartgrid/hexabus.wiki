@@ -1,4 +1,3 @@
-
 = Hexabus Fieldtest =
 
 == When and where ==
@@ -72,5 +71,24 @@ Stuff we bring (and intend to return):
 ** Spiegelklebeband
 ** Adernendhülsen
 ** Wagoklemmen (2fach, 3fach, 5fach)
+** Stifte (Tinte, Permanent)
 * Werkzeugtasche (MD)
+** mega Kombizange
+** Elektronikseitenschneider
+** Seitenschneider
+** Knipex Abisolierzange
+* Wiha Schraubendreher
+*** PH1
+*** PH2
+*** 5.5
+*** 4.5
+*** 0.6
+*** 0.4
+** Multimeter
+** Cuttermesser
+** Wera Bitsatz
+** Crimpzange Kabelschuh
+** Duct Tape
+** Kabelbinder
+
 * Buffalo Router (6x)
