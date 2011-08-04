@@ -98,5 +98,12 @@ Stuff we bring (and intend to return):
 * Drehstromverteiler
 * E27 Fassungen
 * Schukostecker
+* Leuchtmittel (20x)
 * Feuchtraumleuchtstoffwannenleuchten (4x)
 * Flukso (2x)
+* Chumby (2x)
+* Werkzeugkasten
+** Atmel JTAG ICE (2x)
+** Programmieradapter-Bausatz
+** USB-Hub (2x)
+* Brother PTouch & Bänder
