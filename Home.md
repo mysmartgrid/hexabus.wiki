@@ -15,6 +15,10 @@ Our standards-based, open-source home automation system is now (almost) availabl
 
 The [[Getting Started]] page has a tutorial that helps you to get a working setup. There is also a [[Handbuch]] available, but currently it is written in German.
 
+### News
+
+At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
+
 ### Available Software
 
 All components are open-source and available within this github repository. You can clone the repository using
