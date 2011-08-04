@@ -16,6 +16,8 @@ Please adhere to the following rules:
 * If you want to modify hardware, talk to Mathias *before* opening/modifying/etc. We have already opened components, so please use them before opening a new one.
 * We have all kinds of tools with us. Please help us to make sure we take everything back home.
 
+As a small on-site thank you, you can also rely on the flat white, espresso etc. provided by the [[ChaosCoffeeControl guys | http://chaoscoffeecontrol.de/]].
+
 == Hardware ==
 
 We have
