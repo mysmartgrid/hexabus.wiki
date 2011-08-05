@@ -3,27 +3,25 @@
 ___
 ***Wichtig:*** Damit der Bootloader funktioniert, muss das BOOTRST Fuse-Bit gesetzt sein.
 ___
-**Starten des Bootloaders:**
+###Starten des Bootloaders:
 
 * Im laufenden Contiki durch Drücken des Tasters für 5 Sekunden
 * Durch gedrückt halten des Tasters beim Einstecken.
 
 In beiden Fällen wird ein EPROM-Flag gesetzt, welches erst nach erfolgreichem Flashen wieder zurückgesetzt wird.
 
-
-**Prüfen auf Integrität des Flash-Speichers:**
+###Prüfen auf Integrität des Flash-Speichers:
 
 Beim Start wird ein CRC-Wert über den kompletten Speicher (mit Ausnahme des Bootsektors) berechnet, welcher mit einem im EPROM abgelegten CRC-Wert verglichen wird.
 Der CRC im EPROM wird nach erfolgreichem Flashen ausgerechnet und geschrieben.
 Sollten die beiden CRC-Werte nicht übereinstimmen bleibt das Programm im Bootloader.
 
-
-**Anzeige des Bootloader-Modus:**
+###Anzeige des Bootloader-Modus:
 
 Durch eine blinkende rote LED wird angezeigt, dass der Bootloader läuft.
 
 
-**Verlassen des Bootloaders:**
+###Verlassen des Bootloaders:
 
 Nach 30 Sekunden ohne Anweisung zum Flashen wird der Bootloader verlassen. Dabei wird die Stelle 0x0000 des Flash-Speichers angesprungen.
 
@@ -33,12 +31,12 @@ Nach 30 Sekunden ohne Anweisung zum Flashen wird der Bootloader verlassen. Dabei
 Das Flashen kann durch die Linux-Konsolenapplikation „BootloaderFlasher“ erledigt werden. Mit dem Parameter „-h“ wird eine Beschreibung der verschiedenen Parameter angezeigt.
 
 
-**Flashen des USB-Sticks:**
+###Flashen des USB-Sticks:
 
 Der zu flashende USB-Stick muss sich im Bootloader-Modus befinden. An dem Gerät, an welchem der USB-Stick angeschlossen ist, muss die Applikation „BootloaderFlasher“ mit dem zu flashenden Hex-File als Parameter gestartet werden. Das Flashen sollte nun automatisch ablaufen.
 
 
-**Flashen der Steckdose:**
+###Flashen der Steckdose:
 
 Die zu flashende Steckdose muss in den Bootloader-Modus versetzt werden.
 Auf dem Gerät, an welchem der mit der Steckdose verbundene USB-Stick angeschlossen ist, muss die Applikation „BootloaderFlasher“ mit dem Parameter „-f“ und dem zu flashenden Hex-File gestartet werden. Das Flashen sollte nun automatisch ablaufen.
@@ -66,7 +64,7 @@ neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des 
 ## Weitere Infos
 
 
-**Kommunikationsprotokoll USB-Bootloader:**
+###Kommunikationsprotokoll USB-Bootloader:
 
 Mit dem USB-Bootloader wird eine serielle Kommunikation über einen virtuellen seriellen Port aufgebaut.
 Nach dem Starten wartet der Bootloader am seriellen Port auf einen Befehl:
@@ -86,8 +84,7 @@ Stimmt die Prüfsumme nicht, wird der Hexwert 0x06 zurückgegeben. Dann muss die
 
 Die letzte Zeile jedes Intel Hexfiles enthält den „End Of File Record“. Sobald diese Zeile übertragen wird, wird der Programmiermodus verlassen und davon ausgegangen, dass ein gültiges Image geschrieben wurde.
 
-
-**Kommunikationsprotokoll Steckdosen-Bootloader:**
+###Kommunikationsprotokoll Steckdosen-Bootloader:
 
 Soll eine Steckdose geflasht werden läuft die Kommunikation über die serielle Verbindung mit dem USB-Stick auf die selbe Weise ab, wie wenn sich der USB-Stick im Bootloader-Modus befindet. Allerdings wird das Flashen nicht mit dem Befehl -p eingeleitet, sondern der USB-Stick wird im laufenden Contiki mit dem Befehl -f in den Flash-Modus versetzt. Der USB-Stick befindet sich weiterhin in Contiki, jedoch ignoriert er für die Dauer des Flashens Pakete vom Transceiver, welche nicht von der zu flashenden Steckdose kommen. Außerdem werden keine Statusmeldungen von Contiki über die serielle Verbindung ausgegeben.
 
