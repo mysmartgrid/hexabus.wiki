@@ -25,20 +25,19 @@ A blinking red LED will show if the bootloader is running.
 If  in 30 sec. there is no command to flash the bootloader, it will exit. Thereby, the program will start running at position 0x0000 in the flash memory. 
 
 
-##Flashen:
+##Flashing:
 
-Das Flashen kann durch die Linux-Konsolenapplikation „BootloaderFlasher“ erledigt werden. Mit dem Parameter „-h“ wird eine Beschreibung der verschiedenen Parameter angezeigt.
-
-
-###Flashen des USB-Sticks:
-
-Der zu flashende USB-Stick muss sich im Bootloader-Modus befinden. An dem Gerät, an welchem der USB-Stick angeschlossen ist, muss die Applikation „BootloaderFlasher“ mit dem zu flashenden Hex-File als Parameter gestartet werden. Das Flashen sollte nun automatisch ablaufen.
+The flashing can be made through the Linux console application „BootloaderFlasher“. An explanation of the various parameters can be shown by using the parameter “-h”.
 
 
-###Flashen der Steckdose:
+###Flashing the USB stick:
 
-Die zu flashende Steckdose muss in den Bootloader-Modus versetzt werden.
-Auf dem Gerät, an welchem der mit der Steckdose verbundene USB-Stick angeschlossen ist, muss die Applikation „BootloaderFlasher“ mit dem Parameter „-f“ und dem zu flashenden Hex-File gestartet werden. Das Flashen sollte nun automatisch ablaufen.
+The USB stick that has to be flashed, has to be in a bootloader mode. The application “BootloaderFlasher”, with the hex file used for flashing as an input parameter, has to be started on the device, to which the USB stick is connected. The flashing should now follow automatically. 
+
+
+###Flashing the socket:
+
+The socket that has to be flashed has to be shifted to a Bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The USB stick, in return, has to be connected to the socket. The flashing should then follow automatically. 
 
 ##Einspielen der Bootloader Firmware:
 
