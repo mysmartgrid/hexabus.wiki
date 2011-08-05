@@ -12,7 +12,7 @@ In both cases an EEPROM-Flag will be set. After the successful flashing, it will
 
 ###Integrity check of the Flash-memory: 
 
-When starting the bootloader, a CRC-value over the total memory (except for the boot sector) will be computed and compared with a CRC-value that is already in the EEPROM. The later one is computed and written in the EEPROM after its successful flashing. In case the CRC-values don’t match, the program stays in the bootloader. 
+When starting the bootloader, a CRC-value over the total memory (except for the boot sector) will be computed and compared with a CRC-value that is already in the EEPROM. The later one is computed and written in the EEPROM after a successful flashing. In case the CRC-values don’t match, the program stays in the bootloader. 
 
 
 ###Displaying the bootloader mode:
