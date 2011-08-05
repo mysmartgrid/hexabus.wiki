@@ -234,9 +234,9 @@ Please restart the radvd daemon to tell him that the network configuration has c
 ### Pairing the socket
 
 For first use, the usb stick and the socket must be paired. Press the
-button on the usb stick for 10 seconds, until the LED flashes red. Do
-the same on the socket for 3 seconds. The two devices get paired, both
-should glow green afterwards.
+button on the usb stick for 2 seconds, until the LED flashes red. Do
+the same on the socket for 2 seconds. The two devices get paired, both
+should blink 3 times green afterwards.
 
 ### Connecting to the socket
 Before you connect the socket, you need to identify the IPv6 adress that
