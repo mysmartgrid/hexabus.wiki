@@ -59,7 +59,7 @@ bzw. für den USB-Stick mit:
 
 neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
 
-## Weitere Infos
+## Further Information
 
 
 ###Communication protocol USB-bootloader:
