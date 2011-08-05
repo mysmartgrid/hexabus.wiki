@@ -1,1 +1,0 @@
-***Important:*** In order the bootloader to function, the BOOTRST Fuse-Bit hast to be set.
