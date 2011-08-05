@@ -72,3 +72,18 @@ Soll eine Steckdose geflasht werden läuft die Kommunikation über die serielle 
 Die einzelnen Zeilen des Hex-Files sendet der USB-Stick über den Transceiver an die Steckdose. Diese sendet jeweils ein Paket zurück um die Zeile zu bestätigen oder erneut anzufordern. Das Paket beinhaltet den Hexwert 0x06 wenn er die Zeile erneut gesendet haben möchte oder 0x05 wenn die nächste Zeile gesendet werden soll.
 
 Die Steckdose generiert beim Start im im Bootloader einen 2-Byte großen zufälligen Wert, welcher beim Flashen in jedem Paket an den USB-Stick mitgesendet wird. Nachdem der USB-Stick den Wert das erste Mal bekommen hat, sendet auch er den Wert in jedem Paket mit. So wird sichergestellt, dass nicht ein zufällig gleichzeitig ablaufender Flashvorgang diesen Flashvorgang stört.
+
+**Flashen des Bootloaders:**
+
+Sollte der Bootloader nicht mehr funktionieren, so muss dieser via JTAG neu geschrieben werden. Dies geht bei Verwendung eines AVR JTAGMKII durch das aufrufen von:
+`make` 
+`make program`
+
+in den entsprechenden Verzeichnis `firmware/bootloader/Socket/` für die Steckdose und `firmware/bootloader/USB/` für den USB-Stick.
+
+Wurde beim schreiben des Bootloaders das EEPROM ausversehen gelöscht so kann es mit dem Kommando:
+`avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+bzw. für den USB-Stick mit:
+`avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+
+neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
