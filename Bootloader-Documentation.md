@@ -42,7 +42,7 @@ The socket that has to be flashed has to be shifted to a Bootloader mode. The ap
 
 ##Setting up the bootloader firmware:
 
-In case the bootloader is not functioning, it has to be rewritten via JTAG. This is done by using a AVR JTAGMKII and invoking:
+In case the bootloader is not functioning, it has to be rewritten via JTAG. In case of using an AVR JTAGMKII this is done by invoking:
 
 `make` 
 
@@ -50,7 +50,7 @@ In case the bootloader is not functioning, it has to be rewritten via JTAG. This
 
 in the respective folder `firmware/bootloader/Socket/` for the socket and `firmware/bootloader/USB/` for the USB stick.
 
-If while writing the bootloader, the EEPROM is accidentally deleted, it can be rewritten by using the command:
+If due to writing the bootloader, the EEPROM is accidentally deleted, it can be rewritten by using the command:
 
 `avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
 
@@ -58,7 +58,7 @@ or respectively, for the USB stick:
 
 `avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
 
-Thereby, it is important, the original MAC address of the device to be again written in the EEPROM.
+Thereby, it is important, to put the original MAC address of the device in the EEPROM area of the Bootloader.c.
 
 ## Further Information
 
