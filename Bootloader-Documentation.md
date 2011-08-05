@@ -38,7 +38,7 @@ The USB stick that has to be flashed, has to be in a bootloader mode. The applic
 
 ###Flashing the socket:
 
-The socket that has to be flashed has to be shifted to a Bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The USB stick, in return, has to be connected to the socket. The flashing should then follow automatically. 
+The socket that has to be flashed has to be in a bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The USB stick, in return, has to be connected to the socket. The flashing should then follow automatically. 
 
 ##Setting up the bootloader firmware:
 
