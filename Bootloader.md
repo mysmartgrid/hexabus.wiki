@@ -1,8 +1,8 @@
 # Bootloader Dokumentation
 
-
+___
 ***Wichtig:*** Damit der Bootloader funktioniert, muss das BOOTRST Fuse-Bit gesetzt sein.
-
+___
 **Starten des Bootloaders:**
 
 * Im laufenden Contiki durch Drücken des Tasters für 5 Sekunden
