@@ -7,7 +7,7 @@ ___
 *	If Contiki is running, by pressing the button 5 sec long
 *	By holding the button pressed, while plugging the socket
 
-In both cases the EEPROM-Flag will be set, which, after the successful flashing, will be again disabled. 
+In both cases an EEPROM-Flag will be set. After the successful flashing, it will again be disabled. 
 
 
 ###Integrity check of the Flash-memory: 
