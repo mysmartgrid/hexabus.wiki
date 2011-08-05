@@ -28,7 +28,7 @@ Durch eine blinkende rote LED wird angezeigt, dass der Bootloader läuft.
 Nach 30 Sekunden ohne Anweisung zum Flashen wird der Bootloader verlassen. Dabei wird die Stelle 0x0000 des Flash-Speichers angesprungen.
 
 
-**Flashen:**
+##Flashen:
 
 Das Flashen kann durch die Linux-Konsolenapplikation „BootloaderFlasher“ erledigt werden. Mit dem Parameter „-h“ wird eine Beschreibung der verschiedenen Parameter angezeigt.
 
@@ -42,6 +42,28 @@ Der zu flashende USB-Stick muss sich im Bootloader-Modus befinden. An dem Gerät
 
 Die zu flashende Steckdose muss in den Bootloader-Modus versetzt werden.
 Auf dem Gerät, an welchem der mit der Steckdose verbundene USB-Stick angeschlossen ist, muss die Applikation „BootloaderFlasher“ mit dem Parameter „-f“ und dem zu flashenden Hex-File gestartet werden. Das Flashen sollte nun automatisch ablaufen.
+
+##Einspielen der Bootloader Firmware:
+
+Sollte der Bootloader nicht mehr funktionieren, so muss dieser via JTAG neu geschrieben werden. Dies geht bei Verwendung eines AVR JTAGMKII durch das aufrufen von:
+
+`make` 
+
+`make program`
+
+in den entsprechenden Verzeichnis `firmware/bootloader/Socket/` für die Steckdose und `firmware/bootloader/USB/` für den USB-Stick.
+
+Wurde beim schreiben des Bootloaders das EEPROM ausversehen gelöscht so kann es mit dem Kommando:
+
+`avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+
+bzw. für den USB-Stick mit:
+
+`avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+
+neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
+
+## Weitere Infos
 
 
 **Kommunikationsprotokoll USB-Bootloader:**
@@ -73,22 +95,5 @@ Die einzelnen Zeilen des Hex-Files sendet der USB-Stick über den Transceiver an
 
 Die Steckdose generiert beim Start im im Bootloader einen 2-Byte großen zufälligen Wert, welcher beim Flashen in jedem Paket an den USB-Stick mitgesendet wird. Nachdem der USB-Stick den Wert das erste Mal bekommen hat, sendet auch er den Wert in jedem Paket mit. So wird sichergestellt, dass nicht ein zufällig gleichzeitig ablaufender Flashvorgang diesen Flashvorgang stört.
 
-**Flashen des Bootloaders:**
 
-Sollte der Bootloader nicht mehr funktionieren, so muss dieser via JTAG neu geschrieben werden. Dies geht bei Verwendung eines AVR JTAGMKII durch das aufrufen von:
 
-`make` 
-
-`make program`
-
-in den entsprechenden Verzeichnis `firmware/bootloader/Socket/` für die Steckdose und `firmware/bootloader/USB/` für den USB-Stick.
-
-Wurde beim schreiben des Bootloaders das EEPROM ausversehen gelöscht so kann es mit dem Kommando:
-
-`avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
-
-bzw. für den USB-Stick mit:
-
-`avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
-
-neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
