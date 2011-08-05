@@ -17,7 +17,7 @@ When starting the bootloader, a CRC-value over the total memory (except for the 
 
 ###Displaying the bootloader mode:
 
-A blinking red LED will show if the bootloader is running.
+A blinking red LED will show that the bootloader is running.
 
 
 
