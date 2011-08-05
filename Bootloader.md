@@ -72,7 +72,7 @@ Es werden die Befehle e (Bootlader beenden) und p (Bootloader programmieren) ang
 
 Wird der Bootloader mit dem Befehl e beendet, quittiert er das mit dem Hex-Wert 0x06. Danach wird der Bootloader verlassen.
 
-Wird mit dem Befehl p der Programmiermodus gestartet, bestätigt der Bootloader dies mit dem Hexwert 01.
+Wird mit dem Befehl p der Programmiermodus gestartet, bestätigt der Bootloader dies mit dem Hexwert 0x01.
 
 Jetzt erwartet der Bootloader Zeile für Zeile die Daten eines Intel Hexfiles. Jede Zeile muss mit dem Wert ‘:‘ beginnen. Beginnt die Zeile nicht mit diesem Wert wird der Programmiermodus verlassen und der Hexwert 0x00 wird zurückgegeben.
 
@@ -90,7 +90,7 @@ Soll eine Steckdose geflasht werden läuft die Kommunikation über die serielle 
 
 Die einzelnen Zeilen des Hex-Files sendet der USB-Stick über den Transceiver an die Steckdose. Diese sendet jeweils ein Paket zurück um die Zeile zu bestätigen oder erneut anzufordern. Das Paket beinhaltet den Hexwert 0x06 wenn er die Zeile erneut gesendet haben möchte oder 0x05 wenn die nächste Zeile gesendet werden soll.
 
-Die Steckdose generiert beim Start im im Bootloader einen 2-Byte großen zufälligen Wert, welcher beim Flashen in jedem Paket an den USB-Stick mitgesendet wird. Nachdem der USB-Stick den Wert das erste Mal bekommen hat, sendet auch er den Wert in jedem Paket mit. So wird sichergestellt, dass nicht ein zufällig gleichzeitig ablaufender Flashvorgang diesen Flashvorgang stört.
+Die Steckdose generiert beim Start im Bootloader einen 2-Byte großen zufälligen Wert, welcher beim Flashen in jedem Paket an den USB-Stick mitgesendet wird. Nachdem der USB-Stick den Wert das erste Mal bekommen hat, sendet auch er den Wert in jedem Paket mit. So wird sichergestellt, dass nicht ein zufällig gleichzeitig ablaufender Flashvorgang diesen Flashvorgang stört.
 
 
 
