@@ -20,9 +20,9 @@ A blinking red LED will show if the bootloader is running.
 
 
 
-###Verlassen des Bootloaders:
+###Leaving the bootloader:
 
-Nach 30 Sekunden ohne Anweisung zum Flashen wird der Bootloader verlassen. Dabei wird die Stelle 0x0000 des Flash-Speichers angesprungen.
+If  in 30 sec. there is no command to flash the bootloader, it will exit. Thereby, the program will start running at position 0x0000 in the flash memory. 
 
 
 ##Flashen:
