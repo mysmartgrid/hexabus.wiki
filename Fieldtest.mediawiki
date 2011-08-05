@@ -2,8 +2,7 @@
 
 == When and where ==
 
-* Date: 10.08.-14.08.2011
-* Place: Finowfurt, near Berlin
+The fieldtest takes place at the C3MA village at the Chaos Communication Camp 2011, see [[http://events.ccc.de/camp/2011/wiki/C3MA]]. You can drop by and we try to equip you with demo devices. If you have questions, feel free to send an email to `` dalheimer@itwm.fhg.de ``.
 
 == Rules ==
 
