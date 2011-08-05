@@ -1,7 +1,7 @@
 # Bootloader Dokumentation
 
 
-**Wichtig: Damit der Bootloader funktioniert, muss das BOOTRST Fuse-Bit gesetzt sein.**
+***Wichtig:*** Damit der Bootloader funktioniert, muss das BOOTRST Fuse-Bit gesetzt sein.
 
 **Starten des Bootloaders:**
 
