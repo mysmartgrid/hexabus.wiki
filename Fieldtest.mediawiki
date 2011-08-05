@@ -11,6 +11,7 @@ Each participant will have the opportunity to work with the HexaBus devices (see
 Please adhere to the following rules:
 
 * If you find a problem, please report it to the [[issue tracker|https://github.com/mysmartgrid/hexabus/issues]]. This is the only way for us to ensure that you get a nice and stable HexaBus.
+* If you think one of the wiki pages is ${incomplete|buggy|whatever}, don't hesitate to fix it.
 * If you want to hack away, please fork the repository and commit to your fork. If you feel that your code should be included in the official HexaBus repository, send a pull request.
 * If you want to modify hardware, talk to Mathias *before* opening/modifying/etc. We have already opened components, so please use them before opening a new one.
 * We have all kinds of tools with us. Please help us to make sure we take everything back home.
