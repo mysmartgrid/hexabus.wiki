@@ -65,7 +65,7 @@ Thereby, it is important, to put the original MAC address of the device in the E
 
 ###Communication protocol USB-bootloader:
 
-A serial communication with the USB-bootloader will be setup through a virtual serial port. After the startup, the bootloader waits for a command on the serial port: the commands “e” (end bootloader) and ”p” (program bootloader) will be accepted. 
+A serial communication with the USB-bootloader will be setup through a virtual serial port. After the startup, the bootloader waits for a command on the serial port: The commands “e” (end bootloader) and ”p” (program bootloader) will be accepted. 
 
 If the command “e” is used, the bootloader acknowledges it with the hex value 0x06. Afterwards the bootloader will be exited. 
 If the command “p” is used,  the bootloader acknowledges this with a hex value 0x01. 
