@@ -4,7 +4,7 @@ ___
 ***Important:*** In order the bootloader to function, the BOOTRST Fuse-Bit hast to be set.
 ___
 ###Starting the bootloader:
-*	If Contiki is running, press the button 5 sec long
+*	If Contiki is running, by pressing the button 5 sec long
 *	By holding the button pressed, while plugging the socket
 In both cases the EEPROM-Flag will be set, which, after the successful flashing, will be again disabled. 
 
