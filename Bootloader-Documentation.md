@@ -69,7 +69,7 @@ A serial communication with the USB-bootloader will be setup through a virtual s
 
 If the command “e” is used, the bootloader acknowledges it with the hex value 0x06. Afterwards the bootloader will be exited. 
 If the command “p” is used,  the bootloader acknowledges this with a hex value 0x01. 
-The bootloader waits now, line after line, for the data of an Intel hex file. Every line has to begin with the value ‘:’. If the line does not begin with this value, the program mode will be exited and the hex value 0x00 will be returned. 
+Now, the bootloader waits line after line, for the data of an Intel hex file. Every line has to begin with the value ‘:’. If the line does not begin with this value, the program mode will be exited and the hex value 0x00 will be returned. 
 At the end of the transfer, every line has to undergo a test sum, which is checked from the bootloader.
 If this sum is correct, the line data will be written in the flash memory and the hex value 0x05 will be returned. After that, the next line can be further transferred. 
 If the test sum is incorrect, the hex value 0x06 is returned. In that case, the line has to be transferred again.
