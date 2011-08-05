@@ -33,7 +33,7 @@ The flashing can be made through the Linux console application „BootloaderFlas
 
 ###Flashing the USB stick:
 
-The USB stick that has to be flashed, has to be in a bootloader mode. The application “BootloaderFlasher”, with the hex file used for flashing as an input parameter, has to be started on the device, to which the USB stick is connected. The flashing should now follow automatically. 
+The USB stick that has to be flashed, has to be in a bootloader mode. The application “BootloaderFlasher”, with the hex file used for flashing as an input parameter, has to be started on the device, to which the USB stick is connected. The flashing should now run automatically. 
 
 
 ###Flashing the socket:
