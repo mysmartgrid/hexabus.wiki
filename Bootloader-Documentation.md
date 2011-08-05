@@ -39,25 +39,25 @@ The USB stick that has to be flashed, has to be in a bootloader mode. The applic
 
 The socket that has to be flashed has to be shifted to a Bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The USB stick, in return, has to be connected to the socket. The flashing should then follow automatically. 
 
-##Einspielen der Bootloader Firmware:
+##Setting up the bootloader firmware:
 
-Sollte der Bootloader nicht mehr funktionieren, so muss dieser via JTAG neu geschrieben werden. Dies geht bei Verwendung eines AVR JTAGMKII durch das aufrufen von:
+In case the bootloader is not functioning, it has to be rewritten via JTAG. This is done by using a AVR JTAGMKII and invoking:
 
 `make` 
 
 `make program`
 
-in den entsprechenden Verzeichnis `firmware/bootloader/Socket/` für die Steckdose und `firmware/bootloader/USB/` für den USB-Stick.
+in the respective folder `firmware/bootloader/Socket/` for the socket and `firmware/bootloader/USB/` for the USB stick.
 
-Wurde beim schreiben des Bootloaders das EEPROM ausversehen gelöscht so kann es mit dem Kommando:
+If while writing the bootloader, the EEPROM is accidentally deleted, it can be rewritten by using the command:
 
 `avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
 
-bzw. für den USB-Stick mit:
+or respectively, for the USB stick:
 
 `avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
 
-neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
+Thereby, it is important, the original MAC address of the device to be again written in the EEPROM.
 
 ## Further Information
 
@@ -75,7 +75,7 @@ If the test sum is incorrect, the hex value 0x06 is returned. In that case, the 
 The last line of each Intel hex file contains the „End of Record“. As soon as this line will be transferred, the programming mode will be left and assumed, that a valid image was written.
 
 
-###Communication protocol Socket-bootloader
+###Communication protocol Socket-bootloader:
 
 If the socket is flashed, the communication over the serial connection with the USB stick runs the same way, as if the USB stick would have been in a bootloader mode.  However, the  flashing won’t be initiated with the command “-p”. Instead, the USB stick will be set in the flash mode in the running Contiki by using the command “-f’. The USB stick will further remain in Contiki, but, during the flashing, it ignores the packets from the transceiver that don’t originate from the socket that has to be flashed. Moreover, there will be no status announcements through the serial connection from Contiki. 
 The USB stick sends the lines from the hex files through the transceiver to the socket. The socket, in return, sends an acknowledgment packet to confirm the correctly received line or to ask for resending. The packet contains the hex value 0x06 if the line should be retransmitted or 0x05 if the next line should be sent.
