@@ -25,6 +25,7 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
     echo $tftpfoo
 
 The sequence of actions is:
+
 1. Setup your computer according to the OpenWRT wiki.
 2. Prepare the tftp command, but do not submit the ``put`` command.
 3. Unplug and replug the router to bring up the the bootloader. Now submit the ``put`` command
