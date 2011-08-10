@@ -24,6 +24,11 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
     ) `
     echo $tftpfoo
 
+The sequence of actions is:
+1. Setup your computer according to the OpenWRT wiki.
+2. Prepare the tftp command, but do not submit the ``put`` command.
+3. Unplug and replug the router to bring up the the bootloader. Now submit the ``put`` command
+
 After a reboot you should be able to log in and make sure, you can access the internet from the device -- otherwise, installing packages might be hard. I found the following hints useful:
 
   * The DNSmasq daemon can be convinced to use another gateway by adding something like this to `/etc/config/dhcp`:
