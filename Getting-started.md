@@ -79,6 +79,10 @@ These packages are needed:
 
     kmod-usb-net-cdc-ether
     kmod-usb-ohci
+    kmod-usb-net
+    kmod-usb-uhci
+    kmod-usb2
+    usbutils
     radvd
     kmod-usb-acm
 
