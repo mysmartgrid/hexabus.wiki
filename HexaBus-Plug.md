@@ -16,6 +16,10 @@ https://github.com/mysmartgrid/hexabus/tree/master/schematics
 
 The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board.
 
+### Pairing a plug with an USB stick
+
+Each plug must be paired with the usb stick. To do so, push the button on the usb stick 
+
 ### Software architecture - a few hints
 
 The UDP handler is defined here: 
