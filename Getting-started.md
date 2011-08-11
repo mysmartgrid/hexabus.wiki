@@ -75,6 +75,12 @@ Next, you need to install several packages to get the IPv6 stack running, this i
 
 TODO: Provide an opkg install command here.
 
+These packages are needed:
+
+   kmod-usb-net-cdc-ether
+   kmod-usb-ohci
+   radvd
+
 The `/etc` directory of my router is available [[here | /resources/etc-router-configs.tar.gz ]]. The complete package list of a working router looks like this:
 
     root@OpenWrt:~# opkg list-installed
