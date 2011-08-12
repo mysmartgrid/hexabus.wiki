@@ -18,7 +18,7 @@ The schematics for the plug consist of two parts: a low-voltage microcontroller 
 
 ### Pairing a plug with an USB stick
 
-Each plug must be paired with the usb stick. To do so, push the button on the usb stick for 5 seconds - the LED will start to flash red. Now you have 30 seconds to pair the socket with the usb stick. To do so, push the button on the plug for another 5 seconds. As soon as the two devices are paired, both switch the LED to green. You can now access the plug.
+Each plug must be paired with the usb stick. To do so, push the button on the usb stick for 2 seconds (± 10%) - the LED will start to flash red. Now you have 30 seconds to pair the socket with the usb stick. To do so, push the button on the plug for another 2 seconds (± 10%). As soon as the two devices are paired, both switch the LED to green. You can now access the plug.
 
 ### Software architecture - a few hints
 
