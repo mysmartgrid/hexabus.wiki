@@ -8,7 +8,26 @@ If you open it, you see this:
 
 Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing. The LED can glow red and green and signals different states. Each plug comes with a bootloader and can be updated using a small commandline utility.
 
+### Schematic
+
+The latest schematic of the HexaBus Plug can be found in the HexaBus git repository: 
+
+https://github.com/mysmartgrid/hexabus/tree/master/schematics
+
+The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board.
+
+### Pairing a plug with an USB stick
+
+Each plug must be paired with the usb stick. To do so, push the button on the usb stick for 2 seconds (± 10%) - the LED will start to flash red. Now you have 30 seconds to pair the socket with the usb stick. To do so, push the button on the plug for another 2 seconds (± 10%). As soon as the two devices are paired, both switch the LED to green. You can now access the plug.
+
+### Software architecture - a few hints
+
+The UDP handler is defined here: 
+https://github.com/mysmartgrid/hexabus/blob/master/firmware/contiki-2.x/platform/Hexabus-Socket/apps/udp_handler/udp_handler.c
+This is where the behavior of the plug is defined with regard to incoming network messages via 6switch.
+
 ### Related pages
 
  * Use the ``6switch`` commandline tools for controlling the plug remotely, see [[Hexabushostsoftware]].
  * For development and debugging, a serial interface is helpful, see [[HexabusPlugSerialInterface]]. 
+ * The plug can be flashed using the JTAG interface, see [[HexabusPlugJtagProgramming]].

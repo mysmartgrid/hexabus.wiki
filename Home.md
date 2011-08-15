@@ -3,7 +3,7 @@
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
   * Each device has an unique IPv6 address.
-  * Devices communicate using 6LoWPAN on 868 MHz (yes, its a mesh network).
+  * Devices communicate using 6LoWPAN on 868 MHz.
   * There is a direct mapping of devices to (globally unique) IPv6 adresses.
   * Each device runs Contiki, a nice little operating system with support for networking and processes. TCP, UDP, and ICMP are directly available.
   * Each device also runs a webserver that provides a little configuration interface (just like your network router)
@@ -14,6 +14,10 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Provides excellent interfaces for hacking (both hardware and software).
 
 The [[Getting Started]] page has a tutorial that helps you to get a working setup. There is also a [[Handbuch]] available, but currently it is written in German.
+
+### News
+
+At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
 
 ### Available Software
 

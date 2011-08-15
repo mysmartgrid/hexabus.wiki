@@ -2,8 +2,21 @@
 
 == When and where ==
 
-* Date: 10.08.-14.08.2011
-* Place: Finowfurt, near Berlin
+The fieldtest takes place at the C3MA village at the Chaos Communication Camp 2011, see [[http://events.ccc.de/camp/2011/wiki/C3MA]]. You can drop by and we try to equip you with demo devices. If you have questions, feel free to send an email to *dalheimer.ät.itwm.fhg.de*.
+
+== Rules ==
+
+Each participant will have the opportunity to work with the HexaBus devices (see below) and play around. Both soft- and hardware can be modified. Our goal is to identify problems before we do the full production run. In return, each participant will receive a HexaBus set -- official devices of the production run, no beta devices.
+
+Please adhere to the following rules:
+
+* If you find a problem, please report it to the [[issue tracker|https://github.com/mysmartgrid/hexabus/issues]]. This is the only way for us to ensure that you get a nice and stable HexaBus.
+* If you think one of the wiki pages is ${incomplete|buggy|whatever}, don't hesitate to fix it.
+* If you want to hack away, please fork the repository and commit to your fork. If you feel that your code should be included in the official HexaBus repository, send a pull request.
+* If you want to modify hardware, talk to Mathias *before* opening/modifying/etc. We have already opened components, so please use them before opening a new one.
+* We have all kinds of tools with us. Please help us to make sure we take everything back home.
+
+As a small on-site thank you, you can also rely on the flat white, espresso etc. provided by the [[ChaosCoffeeControl guys | http://chaoscoffeecontrol.de/]].
 
 == Hardware ==
 
@@ -98,5 +111,12 @@ Stuff we bring (and intend to return):
 * Drehstromverteiler
 * E27 Fassungen
 * Schukostecker
+* Leuchtmittel (20x)
 * Feuchtraumleuchtstoffwannenleuchten (4x)
 * Flukso (2x)
+* Chumby (2x)
+* Werkzeugkasten
+** Atmel JTAG ICE (2x)
+** Programmieradapter-Bausatz
+** USB-Hub (2x)
+* Brother PTouch & Bänder

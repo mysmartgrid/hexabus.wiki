@@ -24,6 +24,12 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
     ) `
     echo $tftpfoo
 
+The sequence of actions is:
+
+1. Setup your computer according to the OpenWRT wiki.
+2. Prepare the tftp command, but do not submit the ``put`` command.
+3. Unplug and replug the router to bring up the the bootloader. Now submit the ``put`` command
+
 After a reboot you should be able to log in and make sure, you can access the internet from the device -- otherwise, installing packages might be hard. I found the following hints useful:
 
   * The DNSmasq daemon can be convinced to use another gateway by adding something like this to `/etc/config/dhcp`:
@@ -68,6 +74,17 @@ Next, you need to install several packages to get the IPv6 stack running, this i
             option dns      8.8.4.4
 
 TODO: Provide an opkg install command here.
+
+These packages are needed:
+
+    kmod-usb-net-cdc-ether
+    kmod-usb-ohci
+    kmod-usb-net
+    kmod-usb-uhci
+    kmod-usb2
+    usbutils
+    radvd
+    kmod-usb-acm
 
 The `/etc` directory of my router is available [[here | /resources/etc-router-configs.tar.gz ]]. The complete package list of a working router looks like this:
 
@@ -234,9 +251,9 @@ Please restart the radvd daemon to tell him that the network configuration has c
 ### Pairing the socket
 
 For first use, the usb stick and the socket must be paired. Press the
-button on the usb stick for 10 seconds, until the LED flashes red. Do
-the same on the socket for 3 seconds. The two devices get paired, both
-should glow green afterwards.
+button on the usb stick for 2 seconds, until the LED flashes red. Do
+the same on the socket for 2 seconds. The two devices get paired, both
+should blink 3 times green afterwards.
 
 ### Connecting to the socket
 Before you connect the socket, you need to identify the IPv6 adress that
