@@ -1,8 +1,8 @@
-=== Use JTAG to program the HexaBus Plug
+### Use JTAG to program the HexaBus Plug
 
 The plug offers a combined JTAG- and Serial interface connector. It is the micromatch connector on the left side of the low voltage PCB. 
 
-=== Using AVRDude
+### Using AVRDude
 
 The ATMega1284 can be programmed using the JTAG interface and avrdude. You can use 
 
