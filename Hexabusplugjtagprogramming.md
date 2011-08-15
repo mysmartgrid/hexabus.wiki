@@ -6,7 +6,7 @@ The plug offers a combined JTAG- and Serial interface connector. It is the micro
 
 It features a JTAG adapter and the serial interface, as described on the [[Hexabusplugserialinterface]] page. Both connectors are exposed on a small hand-soldered PCB. The schematic for this is simple:
 
-
+![jtag+serial adapter](images/hexabusplug_jtag_serial.png)
 
 ### Using AVRDude
 
