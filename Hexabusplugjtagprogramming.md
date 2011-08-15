@@ -1,8 +1,12 @@
 ### Use JTAG to program the HexaBus Plug
 
-The plug offers a combined JTAG- and Serial interface connector. It is the micromatch connector on the left side of the low voltage PCB. 
+The plug offers a combined JTAG- and Serial interface connector. It is the micromatch connector on the left side of the low voltage PCB. My deluxe development setup looks like this:
 
 ![deluxe dev setup](images/hexabus-socket-deluxe-dev-setup.png)
+
+It features a JTAG adapter and the serial interface, as described on the [[Hexabusplugserialinterface]] page. Both connectors are exposed on a small hand-soldered PCB. The schematic for this is simple:
+
+
 
 ### Using AVRDude
 
