@@ -1,8 +1,9 @@
 # Bootloader Documentation
-
 ___
 ***Important:*** In order the bootloader to function, the BOOTRST Fuse-Bit hast to be set.
 ___
+Both, the USB-Stick and the Socket are shipped with a preinstalled bootloader which is used to update the firmware. The update is done on a PC with the "BootloaderFlasher" program which transfers a Intel-Hex file to the appropriate bootloader.
+
 ###Starting the bootloader:
 *	If Contiki is running, by pressing the button 5 sec long
 *	By holding the button pressed, while plugging the socket
