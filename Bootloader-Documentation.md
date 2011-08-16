@@ -28,17 +28,26 @@ If  in 30 sec. there is no command to flash the bootloader, it will exit. Thereb
 
 ##Flashing:
 
-The flashing can be made through the Linux console application „BootloaderFlasher“. An explanation of the various parameters can be shown by using the parameter “-h”.
+The flashing can be made through the Linux console application „BootloaderFlasher“ in the folder  `firmware/bootloader/BootloaderFlasher/`. An explanation of the various parameters can be shown by using the parameter “-h”.
+
+`./BootloaderFlasher -h`
 
 
 ###Flashing the USB stick:
 
 The USB stick that has to be flashed, has to be in a bootloader mode. The application “BootloaderFlasher”, with the hex file used for flashing as an input parameter, has to be started on the device, to which the USB stick is connected. The flashing should now run automatically. 
 
+`./BootloaderFlasher -p /dev/USBstickDEVICE ../../Hexabus-USB/Hexabus-USB.hex`
+
+The Application is continously outputting the line of the hex file which it is currently transfering to the USB-Stick. After a successful flashing the BootloaderFlasher will stop with the output "Programming completed successfully".
 
 ###Flashing the socket:
 
-The socket that has to be flashed has to be in a bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The USB stick, in return, has to be connected to the socket. The flashing should then follow automatically. 
+The socket that has to be flashed has to be in a bootloader mode. The application “BootloaderFlasher”, has to be started with the  parameter “-f”, as well as with the hex file used for flashing. The application should run on the device, to which the USB stick is connected. The flashing should then follow automatically. 
+
+`./BootloaderFlasher -p /dev/USBstickDEVICE -f ../../Hexabus-Socket/Hexabus-Socket.hex`
+
+The Application is continously outputting the line of the hex file which it is currently transfering to the Socket. After a successful flashing the BootloaderFlasher will stop with the output "Programming completed successfully".
 
 ##Setting up the bootloader firmware:
 
