@@ -17,7 +17,8 @@ The [[Getting Started]] page has a tutorial that helps you to get a working setu
 
 ### News
 
-At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
+17.08.2011 - There will be another fieldtest on Sat, Aug 20th. at the TU Kaiserslautern, building 48. The same rules as for the [[Fieldtest]] at the Camp are valid.
+08.08.2011 - At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
 
 ### Available Software
 
