@@ -26,6 +26,14 @@ The UDP handler is defined here:
 https://github.com/mysmartgrid/hexabus/blob/master/firmware/contiki-2.x/platform/Hexabus-Socket/apps/udp_handler/udp_handler.c
 This is where the behavior of the plug is defined with regard to incoming network messages via 6switch.
 
+If you want to define a new Contiki process, please look at the existing ones in `` firmware/contiki-2.x/platform/Hexabus-Socket/apps ``. The typical way of writing an application is:
+
+1. Copy an existing application, i.e. use `` metering `` as a template for `` temperature ``. You should have a separate directory now.
+
+2. Hack away the Makefile.temperature.
+
+3. In `` firmware/Hexabus-Socket/Makefile ``, make sure that you new application is listed in the `` apps `` list - this will ensure that your application is linked in the firmware, and also adds the right include path for the compiler.
+
 ### Related pages
 
  * Use the ``6switch`` commandline tools for controlling the plug remotely, see [[Hexabushostsoftware]].
