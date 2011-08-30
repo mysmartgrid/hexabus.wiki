@@ -15,6 +15,7 @@ You will see a blank screen window. To get help, just press the ``h`` key. This 
     *  m        Print current mode    *
     *  s        Set to sniffer mode   *
     *  n        Set to network mode   *
+    *  r        Set to raw mode       *
     *  f        Flash a Socket        *
     *  c        Change PAN ID         *
     *  R        Reset (via WDT)       *
@@ -27,6 +28,10 @@ You will see a blank screen window. To get help, just press the ``h`` key. This 
 Obviously, by pressing ``s``, you can activate the sniffer mode. The USB stick responds with
   
     Jackdaw now in sniffer mode
+
+Since the traffic is AES128 encrypted the USB stick in sniffer mode will discard most of the packets. However, to capture all packets it is needed to set the USB stick in raw mode by pressing ``r``. The response will be
+
+    Jackdaw now in raw mode
 
 ## Start Wireshark
 
@@ -41,3 +46,4 @@ Go to "Capture"->"Interfaces...". You will see a list of the currently available
 In my case, ``en6`` is the interface of the usb stick. If your usb stick doesn't show up here, chances are that it has not been configured as a network card by your operating system. Fix this.
 
 You should be able to observe the traffic on the network. There is a 6LoWPAN syntax highlighting already built into Wireshark.
+
