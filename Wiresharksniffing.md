@@ -29,7 +29,7 @@ Obviously, by pressing ``s``, you can activate the sniffer mode. The USB stick r
   
     Jackdaw now in sniffer mode
 
-Since the traffic is AES128 encrypted the USB stick in sniffer mode will discard most of the packets. However, to capture all packets it is needed to set the USB stick in raw mode by pressing ``r``. The response will be
+Since the traffic is AES128 encrypted the USB stick will discard most of the packets. However, to capture all packets it is needed to set the USB stick in raw mode by pressing ``r``. The response will be
 
     Jackdaw now in raw mode
 
