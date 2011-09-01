@@ -14,7 +14,7 @@ The latest schematic of the HexaBus Plug can be found in the HexaBus git reposit
 
 https://github.com/mysmartgrid/hexabus/tree/master/schematics
 
-The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board.
+The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board. The microcontroller control board runs at 2.5V in order to reduce the power consumption. If you want to interface other hardware, it might be easier to work with 3.3V. The necessary modifications are described here: [[Supply modification the Low Voltage board]]
 
 ### Pairing a plug with an USB stick
 
