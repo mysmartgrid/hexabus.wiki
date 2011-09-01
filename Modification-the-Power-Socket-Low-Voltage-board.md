@@ -4,7 +4,7 @@ For power saving purpose the supply voltage inside the power socket is 2.5V. In 
 
 
 
-Remove and replace **IC3**with **LP2985AIM5-3.3** by _National Semiconductor_.
+Remove and replace **IC3** with **LP2985AIM5-3.3** by _National Semiconductor_.
 Remove and replace **R22**, **R24** with resistor **82Ω/0603/1%**.
 
 
