@@ -33,7 +33,17 @@ Since the traffic is AES128 encrypted the USB stick will discard most of the pac
 
     Jackdaw now in raw mode
 
-Important: for encrypted networks, you need to be both in sniffer mode *and* in raw mode. 
+Important: for encrypted networks, you need to be both in sniffer mode *and* in raw mode. In essence, this is what ``m`` should print:
+
+    Currently Jackdaw:
+      * Will send data over RF
+      * Will change link-local addresses inside IP messages
+      * Will decompress 6lowpan headers
+      * Will Output raw 802.15.4 frames
+      * USB Ethernet MAC: 02:50:c4:04:00:09
+      * 802.15.4 EUI-64: 02:50:c4:ff:fe:04:00:09
+      * Configuration: 130, USB<->ETH is active
+      * Promiscuous mode is not active
 
 ## Start Wireshark
 
