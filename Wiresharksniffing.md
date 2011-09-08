@@ -33,6 +33,8 @@ Since the traffic is AES128 encrypted the USB stick will discard most of the pac
 
     Jackdaw now in raw mode
 
+Important: for encrypted networks, you need to be both in sniffer mode *and* in raw mode. 
+
 ## Start Wireshark
 
 Wireshark is available from [[http://www.wireshark.org/]]. On my MacOS machine, I need to run the Wireshark software as root. This can easily accomplished by starting the application manually:
