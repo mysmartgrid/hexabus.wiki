@@ -13,9 +13,11 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
 
-The [[Getting Started]] page has a tutorial that helps you to get a working setup. There is also a [[Handbuch]] available, but currently it is written in German.
+The [[Getting Started]] page has a tutorial that helps you to get a working setup.
 
 ### News
+
+08.09.2011 - Production of the hardware has begun.
 
 17.08.2011 - There will be another fieldtest on Sat, Aug 20th. at the TU Kaiserslautern, building 48. The same rules as for the [[Fieldtest]] at the Camp are valid.
 
