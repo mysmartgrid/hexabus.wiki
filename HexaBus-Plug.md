@@ -8,6 +8,20 @@ If you open it, you see this:
 
 Actually, this is a development hardware with a different microcontroller - but you get the idea. Apart from changing the microcontroller, this is the real thing. The LED can glow red and green and signals different states. Each plug comes with a bootloader and can be updated using a small commandline utility.
 
+### LED Status Signals
+
+**LEDs off:** no power supply
+
+**LED glowing green:** normal operation, relay in position "power on"
+
+**LED glowing red:** normal operation, relay in position "power off"
+
+**LED flashing red (slow):** in provisioning state
+
+**LED flashing red (fast):** in bootloader
+
+**LED flashing green (3x slow):** provisioning successfully completed
+
 ### Schematic
 
 The latest schematic of the HexaBus Plug can be found in the HexaBus git repository: 
