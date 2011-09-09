@@ -59,3 +59,20 @@ In my case, ``en6`` is the interface of the usb stick. If your usb stick doesn't
 
 You should be able to observe the traffic on the network. There is a 6LoWPAN syntax highlighting already built into Wireshark.
 
+## Disabling encryption in HexaBus
+
+Usually, you want your production network to be encrypted. But for development it is handy to be able to incercept messages.  To turn encryption off, you have to 
+
+1. edit ``contiki-hexabus-main.c`` in ``firmware/contiki-2.x/platform/Hexabus-Socket``: Replace 
+
+    uint8_t encryption_enabled = 1; //global variable for AES encryption
+
+with
+
+    uint8_t encryption_enabled = 0; //global variable for AES encryption
+
+in the source code (around line 109). There is no run-time switch for this.
+
+2. Recompile the firmware and flash the socket.
+
+Do the same for the USB-Stick. The network is now unencrypted.
