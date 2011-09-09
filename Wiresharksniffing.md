@@ -65,6 +65,7 @@ Usually, you want your production network to be encrypted. But for development i
 
 1. edit ``contiki-hexabus-main.c`` in ``firmware/contiki-2.x/platform/Hexabus-Socket``: Replace 
 
+
     uint8_t encryption_enabled = 1; //global variable for AES encryption
 
 with
