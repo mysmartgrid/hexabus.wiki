@@ -30,9 +30,18 @@ https://github.com/mysmartgrid/hexabus/tree/master/schematics
 
 The schematics for the plug consist of two parts: a low-voltage microcontroller control board and a high-voltage power supply/relay board. The microcontroller control board runs at 2.5V in order to reduce the power consumption. If you want to interface other hardware, it might be easier to work with 3.3V. The necessary modifications are described here: [[Supply modification the Low Voltage board]]
 
-### Pairing a plug with an USB stick
+### Pairing a Plug with an USB stick
 
 Each plug must be paired with the usb stick. To do so, push the button on the usb stick for 2 seconds (± 10%) - the LED will start to flash red. Now you have 30 seconds to pair the socket with the usb stick. To do so, push the button on the plug for another 2 seconds (± 10%). As soon as the two devices are paired, both switch the LED to green. You can now access the plug.
+
+### Calibrating a Plug+ 
+
+All Plug+ came precalibrated with precission of approx. ±1%. Due to aging of components it may be necessary to recalibrate the metering for measuring the correct power consumption. In order to prevent misuse, calibration is disabled by default. You can enable calibration by setting EEPROM value 0x43 to 0xFF or by using the 6switch command set_default
+`` ./6switch socket.local set_default ``
+
+After doing so, the calibration with a 100 W load can be carried out. It is started by pushing the button for 5 seconds - the red and green LED will light up. Calibration will stop after approx. 25 seconds. At the end of calibration the red led is turned off and the calibration is disabled again.
+
+Note: By using the set_default 6switch command other variables are also reseted which necessitates a new paring with the usb stick.
 
 ### Software architecture - a few hints
 
