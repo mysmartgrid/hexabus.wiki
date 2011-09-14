@@ -1,6 +1,6 @@
 # Bootloader Documentation
 ___
-***Important:*** In order the bootloader to function, the BOOTRST Fuse-Bit hast to be set.
+***Important:*** In order the bootloader to function, the BOOTRST Fuse-Bit has to be set.
 ___
 Both, the USB-Stick and the Socket are shipped with a preinstalled bootloader which is used to update the firmware. The update is done on a PC with the "BootloaderFlasher" program which transfers a Intel-Hex file to the appropriate bootloader.
 
@@ -33,6 +33,7 @@ The flashing can be made through the Linux console application „BootloaderFlas
 
 `./BootloaderFlasher -h`
 
+***MacOSX:*** for MacOSX the `/dev/cu.usbmodem?????` device has to be used, since /dev/cu.* is the callout device  contrary to /dev/tty.* which is for incoming traffic only.
 
 ###Flashing the USB stick:
 
