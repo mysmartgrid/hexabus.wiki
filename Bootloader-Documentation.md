@@ -70,6 +70,8 @@ or respectively, for the USB stick:
 
 Thereby, it is important, to put the original MAC address of the device in the EEPROM area of the Bootloader.c.
 
+In case avrdude reports a device signature error, the workaround is, to invoke avrdude with an additional `-F`. This ignores the device signature and flashing will work.
+
 ## Further Information
 
 
