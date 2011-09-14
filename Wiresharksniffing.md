@@ -77,3 +77,5 @@ in the source code (around line 109). There is no run-time switch for this.
 2. Recompile the firmware and flash the socket.
 
 Do the same for the USB-Stick. The network is now unencrypted.
+
+Note: the Sockets still have to be paired with the USB-Stick so that they use the same PAN-ID.
