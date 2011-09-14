@@ -37,6 +37,7 @@ Each plug must be paired with the usb stick. To do so, push the button on the us
 ### Calibrating a Plug+ 
 
 All Plug+ came precalibrated with precission of approx. ±1%. Due to aging of components it may be necessary to recalibrate the metering for measuring the correct power consumption. In order to prevent misuse, calibration is disabled by default. You can enable calibration by setting EEPROM value 0x43 to 0xFF or by using the 6switch command set_default
+
 `` ./6switch socket.local set_default ``
 
 After doing so, the calibration with a 100 W load can be carried out. It is started by pushing the button for 5 seconds - the red and green LED will light up. Calibration will stop after approx. 25 seconds. At the end of calibration the red led is turned off and the calibration is disabled again.
