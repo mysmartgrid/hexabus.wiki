@@ -40,7 +40,7 @@ All Plug+ came precalibrated with precission of approx. ±1%. Due to aging of co
 
 `` ./6switch socket.local set_default ``
 
-After doing so, the calibration with a 100 W load can be carried out. It is started by pushing the button for 5 seconds - the red and green LED will light up. Calibration will stop after approx. 25 seconds. At the end of calibration the red led is turned off and the calibration is disabled again.
+After doing so, the calibration with a 100 W load can be carried out. It is started by pushing the button for 5 seconds - the red and green LED will light up. Calibration will stop after approx. 25 seconds. At the end of calibration the red led turns off and the calibration is disabled again.
 
 Note: By using the set_default 6switch command other variables are also reseted which necessitates a new paring with the usb stick.
 
