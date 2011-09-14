@@ -61,6 +61,7 @@ bzw. für den USB-Stick mit:
 
 neu gebrannt werden. Wichtig hierbei ist es, die ursprüngliche MAC-Adresse des Geräts im EEPROM-Bereich der Bootloader.c eizutragen.
 
+Falls avrdude einen device signature error meldet, gibt es folgenden Workaround: avrdude mit dem zusätzlichen Parameter `-F` aufrufen. Dadurch wird die device signature ignoriert und das Flashen funktioniert.
 ## Weitere Infos
 
 
