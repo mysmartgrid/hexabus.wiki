@@ -33,7 +33,7 @@ The flashing can be made through the Linux console application „BootloaderFlas
 
 `./BootloaderFlasher -h`
 
-***MacOSX:*** for MacOSX the `/dev/cu.usbmodem?????` device has to be used, since /dev/cu.* is the callout device  contrary to /dev/tty.* which is for incoming traffic only.
+***MacOSX:*** for MacOSX the `/dev/cu.*` device has to be used, since /dev/cu.* is the callout device  contrary to /dev/tty.* which is for incoming traffic only.
 
 ###Flashing the USB stick:
 
