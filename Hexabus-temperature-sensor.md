@@ -14,3 +14,5 @@ It's rather simple to fit a temperature sensor to a hexabus plug. Based on the w
 
 ## How it works
 When booting, the plug scans the bus for temperature sensors. If a sensor is found, a process is started to read out the measurement every 10 seconds. At this point, the measurement is printed only on the [serial interface](Hexabusplugserialinterface). In future, the measurements will be available on the network interface as well. If no sensor is found, it behaves like a normal plug.  
+
+![closed hexabus plug with temperature sensor](images/hexabus-socket-temperaturesensor.jpg)![open hexabus plug with temperature sensor](images/hexabus-socket-temperaturesensor-inside.jpg)
