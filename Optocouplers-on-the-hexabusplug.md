@@ -3,11 +3,11 @@
 ![hexbaus-optocoupler-output](https://github.com/mysmartgrid/hexabus/wiki/images/hexabus-optocoupler-output.png)
 
 * Set pin direction to output, e.g. `DDRA |= (1<<PA0);`
-* Setting pin in port register to LOW will turn on the LED; setting it to HIGH will turn it off.
+* Setting pin in port register to HIGH will turn on the LED; setting it to LOW will turn it off.
 
-`PORTA |= (1<<PA0); //Turn LED off`
+`PORTA |= (1<<PA0); //Turn LED on`
 
-`PORTA &= ~(1<<PA0); //Turn LED on`
+`PORTA &= ~(1<<PA0); //Turn LED off`
 
 ### Simple input circuit
 
