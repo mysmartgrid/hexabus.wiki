@@ -4,9 +4,13 @@ If you want to make a new Hexabus device, for basic compatibility the functional
 
 _Note that this document is only an overview and not a complete guide to the Hexabus protocol. For an exact definition of what the different packet types on the Hexabus network do and how to react to them, please refer to [[New Hexabus Packet Format]]. The Hexabus Device software is work in progress, so this document may be out of sync with the code._
 
-## Hexabus Devices
+## Hexabus Devices And Endpoints
 
 A Hexabus device offers several functions called _endpoints_. They consist of a pair (VID (value ID); Value). Everything the device is able to do (Hexabus-wise) is represented as an endpoint.
+
+The endpoint with the VID 0 is a special endpoint containing the device descriptor. From the device descriptor, we can see which endpoints exist on a device. (For a description on how this works, please refer to [[New Hexabus Packet Format]])
+
+Other endpoints may offer access to the device's functionality, for example, the endpoint 1 on a Hexabus Socket is the state of the relay. It can be switched on or off using WRITE packets, or read with a QUERY packet. Endpoint 2 is the power meter reading which can be queried, but not written.
 
 ## Querying / Writing Values
 
