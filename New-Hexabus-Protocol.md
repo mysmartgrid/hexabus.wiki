@@ -1,6 +1,8 @@
 This page is supposed to describe "how stuff should work" in the New Hexabus Protocol.
 
-If you want to make a new Hexabus device, for basic compatibility the functionality described herein should be implemented. Note that this document is not complete. For an exact definition of what the different packet types on the Hexabus network do and how to react to them, please refer to [[New Hexabus Packet Format]]. The Hexabus Device software is work in progress, and while I'm experimenting on stuff, this document may be out of date.
+If you want to make a new Hexabus device, for basic compatibility the functionality described herein should be implemented.
+
+_Note that this document is not complete. For an exact definition of what the different packet types on the Hexabus network do and how to react to them, please refer to [[New Hexabus Packet Format]]. The Hexabus Device software is work in progress. For the changes that will happen in the next days, see [[Hexabus Concepts]]._
 
 ## Hexabus Devices
 
