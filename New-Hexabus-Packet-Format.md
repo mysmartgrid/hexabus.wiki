@@ -1,5 +1,7 @@
 # New Hexabus Packet Format
 
+_This Document is getting out of date. For the changes that will happen to the protocol in the next days, see [[Hexabus Concepts]]._
+
     Byte                 | 0-3    | 4           | 5     | 6++ (variable length) | n-1, n-2
     Field Name / Content | "HX0B" | Packet Type | Flags | Payload               | CRC
 
