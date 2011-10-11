@@ -120,3 +120,12 @@ If you use boost, you can calculate the checksum like this:
       crc.process_bytes(input, length);
       return crc.checksum();
     }
+
+## To Do
+Plans and ideas for the future, but not yet implemented or wikified:
+
+_[[Hexabus Concepts]] and other ideas_
+
+* It is desired to group endpoints that are related close to each other so that a group of 32 endpoints can be queried easily.
+* Endpoints 00 to 63 (Groups starting at 00 and 32) are reserved
+* Do we want to refer to a block of 32 endpoints as a "Group"?
