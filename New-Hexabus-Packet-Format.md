@@ -1,6 +1,6 @@
 # New Hexabus Packet Format
 
-_This Document is getting out of date. For the changes that will happen to the protocol in the next days, see [[Hexabus Concepts]]._
+_This Document may be out of sync with the code, since I'm experimenting with some changes in the format. For the changes that will happen to the protocol in the next days, see [[Hexabus Concepts]]._
 
     Byte                 | 0-3    | 4           | 5     | 6++ (variable length) | n-1, n-2
     Field Name / Content | "HX0B" | Packet Type | Flags | Payload               | CRC
@@ -15,8 +15,9 @@ A Hexabus Device has several functions, which consist of a pair (VID; Value). Th
 On a Hexabus-Socket, the following Values are defined:
 
     VID | Data Type | Description               | R/W
-    0   | BOOL      | Power on / off            | Read and write
-    1   | UINT8     | Power consumption in Watt | Read only
+    0   | UINT32    | Device Descriptor         | Read only
+    1   | BOOL      | Main switch               | Read and Write
+    2   | UINT8     | Power consumption in Watt | Read only
 
 At the moment, a Hexabus-Socket broadcasts its VID 1 every 60 to 90 seconds.
 
