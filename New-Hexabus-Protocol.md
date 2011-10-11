@@ -18,7 +18,7 @@ Each value can be directly set by sending a WRITE packet to the device. The devi
 
 On the Hexabus Socket, WRITE is handled by the `udp_handler` process: Upon receiving a setvalue packet, it checks for VID 1 (the Socket's power switch), and calls `relay_on()` or `relay_off()`. Note that the normally closed contact of the relay is used, to `relay_on()` switches the power to the socket **off**.
 
-QUERY packets are also handled by udp_handler: For VID 0, an INFO packet with the _device descriptor_ is returned. When VID 1 is queried, `relay_get_state()` is used to determine whether the power is switched on or off, and for VID 2, `metering_get_power` is used to get the current power consumption. The `make_value_packet()` function constructs the packet (as defined in [[New Hexabus Packet Format]] and `hexabus_packet.h`), which is then sent by the `send_packet()` function back to the host that sent the QUERY.
+QUERY packets are also handled by `udp_handler`: For VID 0, an INFO packet with the _device descriptor_ is returned. When VID 1 is queried, `relay_get_state()` is used to determine whether the power is switched on or off, and for VID 2, `metering_get_power` is used to get the current power consumption. The `make_value_packet()` function constructs the packet (as defined in [[New Hexabus Packet Format]] and `hexabus_packet.h`), which is then sent by the `send_packet()` function back to the host that sent the QUERY.
 
 ## Broadcasting Values
 
