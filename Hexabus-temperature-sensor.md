@@ -2,8 +2,10 @@
 It's rather simple to fit a temperature sensor to a hexabus plug. Based on the work started by Mathias, I threw together a working prototype.
 
 ## Materials needed
-* hexabus plug
 * DALLAS DS18S20 one-wire temperature sensor
+* Hexabus Plug or at least Hexabus-LV board
+
+Make sure you have modified your Hexabus-LV board to run on 3.3V (see [[Supply-modification-the-Low-Voltage-board]] for reference), otherwise the DS18S20 sensor may give (very!) false readings. At room temperature it seems to work anyhow, so if you intend to stay under circa 50°C, the 3.3V modification is not required.
 
 ## How to
 * Find the header ST1 on the Hexabus-LV board, we'll be using the pins 7, 9, 10.
