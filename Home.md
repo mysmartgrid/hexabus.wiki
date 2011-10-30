@@ -27,7 +27,7 @@ The [[Getting Started]] page has a tutorial that helps you to get a working setu
 
 All components are open-source and available within this github repository. You can clone the repository using
 
-    git clone git@github.com:mysmartgrid/hexabus.git
+    git clone https://github.com/mysmartgrid/hexabus.git
 
 If you want to submit patches, please use the issue tracker.
 
