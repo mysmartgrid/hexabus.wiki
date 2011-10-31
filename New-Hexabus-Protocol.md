@@ -6,9 +6,9 @@ _Note that this document is only an overview and not a complete guide to the Hex
 
 ## Hexabus Devices And Endpoints
 
-A Hexabus device offers several functions called _endpoints_. They consist of a pair (VID (value ID); Value). Everything the device is able to do (Hexabus-wise) is represented as an endpoint.
+A Hexabus device offers several functions called _endpoints_. They consist of a pair (EID (Endpoint ID); Value). Everything the device is able to do (Hexabus-wise) is represented as an endpoint.
 
-The endpoint with the VID 0 is a special endpoint containing the device descriptor. From the device descriptor, we can see which endpoints exist on a device. (For a description on how this works, please refer to [[New Hexabus Packet Format]])
+The endpoint with the EID 0 is a special endpoint containing the device descriptor. From the device descriptor, we can see which endpoints exist on a device. (For a description on how this works, please refer to [[New Hexabus Packet Format]])
 
 Other endpoints may offer access to the device's functionality, for example, the endpoint 1 on a Hexabus Socket is the state of the relay. It can be switched on or off using WRITE packets, or read with a QUERY packet. Endpoint 2 is the power meter reading which can be queried, but not written.
 
@@ -20,7 +20,7 @@ If a QUERY or WRITE packet is received by `udp_handler`, `endpoint_access` is us
 
 The `hxb_value` is a just wrapper for the different datatypes Hexabus packets can contain, so we do not have to care about the datatype too much on higher levels. It's defined in `hexabus_packet.h`, and basically it has a field defining which of the internal values is the one that's relevant.
 
-The `endpoint_read` function is used to query the current value of the endpoint in question, and puts this value into the `hxb_value` struct. On the hexabus Socket, for VID 0, it puts the 32 bit long _device descriptor_ into the struct. for VID 1, `relay_get_state()` is used to determine whether the power is switched on or off, which is then put into the struct as a `HXB_DTYPE_BOOL` (this means the datatype is set to `HXB_DTYPE_BOOL`, and the `int8` value is set to either `HXB_TRUE` or `HXB_FALSE`). For VID 2 we use `metering_get_power()` to read the current power consumption.
+The `endpoint_read` function is used to query the current value of the endpoint in question, and puts this value into the `hxb_value` struct. On the hexabus Socket, for Endpoint 0, it puts the 32 bit long _device descriptor_ into the struct. for Endpoint 1, `relay_get_state()` is used to determine whether the power is switched on or off, which is then put into the struct as a `HXB_DTYPE_BOOL` (this means the datatype is set to `HXB_DTYPE_BOOL`, and the `int8` value is set to either `HXB_TRUE` or `HXB_FALSE`). For Endpoint 2 we use `metering_get_power()` to read the current power consumption.
 
 If `endpoint_read` was used, the `udp_handler` puts the data into a Hexabus Info packet (as defined in [[New Hexabus Packet Format]] and `hexabus_packet.h`), which is then sent by the `send_packet()` function back to the host that sent the QUERY.
 
@@ -34,6 +34,6 @@ For now, each device should broadcast those of its values that may be of interes
 
 ## Reacting On Broadcasts
 
-When `udp_handler` receives a HXB_INFO packet, it posts a `hxb_broadcast_received_event`. The event comes with a pointer to a `hxb_data_...` structure. This structure is defined in `hexabus_packet.h` and contains the IP adress of the broadcast sender, the datatype, VID and value of the data received.
+When `udp_handler` receives a HXB_INFO packet, it posts a `hxb_broadcast_received_event`. The event comes with a pointer to a `hxb_data_...` structure. This structure is defined in `hexabus_packet.h` and contains the IP adress of the broadcast sender, the datatype, Endpoint ID and value of the data received.
 
 This event is caught by `hxb_broadcast_handler`. The software which handles the reaction to events, rule-based switching etc. is yet to be implemented.
