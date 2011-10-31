@@ -122,6 +122,14 @@ If you use boost, you can calculate the checksum like this:
       return crc.checksum();
     }
 
+## On Endpoint IDs
+
+An endpoint is globally identified by its Endpoint ID and the IP address of the device.
+
+When a device sends out an **INFO** packet, either as a reply to a QUERY or as an autonomous broadcast, the packet's endpoint ID refers to the endpoint on the device that **sent** the packet.
+
+When a device sends out a **QUERY** packet or a **WRITE** packet, the packet's Endpoint ID refers to the endpoint on the device that **receives** the packet.
+
 ## To Do
 Plans and ideas for the future, but not yet implemented or wikified:
 
