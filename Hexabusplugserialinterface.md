@@ -12,6 +12,9 @@ The red 8-pin micromatch connector connects to a sparkfun FTDI breakout board. T
 
 Please be careful: You need to use a 3.3V serial interface. The serial communication parameters are 38400 8N1.
 
+Here's a schematic for a Serial+JTAG interface:
+![jtag+serial adapter](images/hexabusplug_jtag_serial.png)
+
 On the host side, you can use screen to access the terminal (for my FTDI adapter):
 
     screen /dev/cu.usbserial-A600e1iO 38400
