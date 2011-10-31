@@ -7,6 +7,7 @@ _Keep in mind that the Hexabus software and the Hexabus protocol are work in pro
 ## Getting Started
 
 You need:
+
 * A Hexabus prototype board or a Hexabus Socket
 * A Hexabus USB-Stick (for over-the-air flashing) or a JTAGICE or somehow compatible device (for flashing via JTAG)
 * A copy of the source tree from the development branch
