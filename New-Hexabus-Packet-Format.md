@@ -17,7 +17,7 @@ On a Hexabus-Socket, the following Values are defined:
     EID | Data Type | Description               | R/W
     0   | UINT32    | Device Descriptor         | Read only
     1   | BOOL      | Main switch               | Read and Write
-    2   | UINT8     | Power consumption in Watt | Read only
+    2   | UINT32    | Power consumption in Watt | Read only
 
 At the moment, a Hexabus-Socket broadcasts its Endpoint 2 every 60 to 90 seconds.
 
