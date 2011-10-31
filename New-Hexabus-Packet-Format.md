@@ -8,7 +8,7 @@ Hexabus Packets are wrapped in UDP Packets. The UDP Data of a Hexabus Packet sta
 The String "HX0B" is defined in `shared/hexabus_packet.h` as `HXB_HEADER`.
 
 ## Hexabus Devices
-A Hexabus Device has several endpoints, which are identified by a _Value ID_. The Endpoint ID (EID) identifies the function on the device. Each endpoint can have a value which can be queried, written or broadcast.
+A Hexabus Device has several endpoints, which are identified by an _Endpoint ID_. The Endpoint ID (EID) identifies the function on the device. Each endpoint can have a value which can be queried, written or broadcast.
 
 The EID 0 has to exist on every Hexabus Device, and it contains the _Device Descriptor_.
 
