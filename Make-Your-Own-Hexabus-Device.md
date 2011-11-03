@@ -13,7 +13,7 @@ You need:
 * A copy of the source tree from the development branch
 * All the related software (avr-gcc, cmake, avrdude, ...)
 
-_Note to Arch Linux users: The avr-gcc version 4.5 that comes with Arch Linux does not compile Contiki. You need avr-gcc version 4.3. Ubuntu and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the folder and run make there._
+_Note to Arch Linux users: The avr-gcc version 4.5 that comes with Arch Linux does not compile Contiki. You need avr-gcc version 4.3. Ubuntu and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the source code folder and run make on your VM._
 
 Make yourself at least somehow familiar with how Contiki works, and how the Hexabus specific things work. Get to know the hardware, and which features you need for your specific application.
 
@@ -24,11 +24,13 @@ Flash it onto the board (as described in [[Hexabusprogramming]] or [[Hexabusplug
 
 You might want to change your Hexabus device's IP address at this point. All the prototype boards default to fe80::50:c4ff:fe04:000a, which becomes a problem if you have multiple ones and forget to change the address. The IP address is generated from the MAC address so it is adjusted by [[changing the device MAC address]].
 
+If you want to connect / send packets from your PC to your Hexabus device, you either need a router setup as the one described in [[Getting Started]], or you put the USB Stick into you PC's USB port and run radvd there. The radvd.conf shown in [[Getting Started]] should also work there, just adjust the prefix if you have to.
+
 Compile hexaswitch, and try out the network functions the Hexabus Socket software offers (get the device descriptor, switch the relay, get the power meter reading, wait for a value broadcast, ...). You might want to hook up an FTDI to your board (see [[Hexabusplugserialinterface]]) to get an idea of what's going on. This also helps a lot during development, PRINTF is your friend.
 
 ## Adding Functionality
 
-The functionality you want to add is most probably best implemented as one or multiple Contiki threads.
+In most cases, the functionality you want to add is best implemented as one or multiple Contiki processes.
 Whether you use a process or just add some functions is up to you.
 
 The connection to the Hexabus world is made through `endpoint_access`. Here's what you have to do to add a new endpoint:
@@ -38,4 +40,4 @@ The connection to the Hexabus world is made through `endpoint_access`. Here's wh
 * Add a case for your endpoint ID in `endpoint_read`. The code that's already there should pretty much explain how it's done.
 
 If your endpoint is some kind of sensor then its reading might be of interest to other Hexabus devices on the network, you can broadcast its value if you want to.
-This is done via the `value_broadcast` process. At the moment, the code there is not too friendly towards new endpoints, but I will change this in future releases. For now, you can just change the `send_packet` function (adjust the datatype (make sure to use the correct struct!), the EID and how the value is read), or copy it and make it broadcast your endpoint's value.
+This is done via the `value_broadcast` process. Just set the variable "eid" declared at the top of `send_packet` to the eid you want to broadcast. If you want to broadcast multiple things, it might be best to adjust `send_packet` for now. In the future, `value_broadcast` might become more flexible. (If you want to write a better version yourself, feel free to contribute!)
