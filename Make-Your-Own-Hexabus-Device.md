@@ -13,9 +13,9 @@ You need:
 * A copy of the source tree from the development branch
 * All the related software (avr-gcc, cmake, avrdude, ...)
 
-_Note to Linux users: The avr-gcc version 4.5 that comes with Arch Linux and Ubuntu 11.10 does not compile Contiki. You need avr-gcc version 4.3. Ubuntu 11.05 and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the source code folder and run make on your VM.
+_Note to Linux users: The avr-gcc version 4.5 that comes with Arch Linux and Ubuntu 11.10 does not compile Contiki. You need avr-gcc version 4.3. Ubuntu 11.05 and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the source code folder and run make on your VM._
 
-A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](https://s3.amazonaws.com/mysmartgrid/AvrgccVM.tar.gz) (User: khaan, Password: h3xabus)_
+_A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](https://s3.amazonaws.com/mysmartgrid/AvrgccVM.tar.gz) (User: khaan, Password: h3xabus)_
 
 Make yourself at least somehow familiar with how Contiki works, and how the Hexabus specific things work. Get to know the hardware, and which features you need for your specific application.
 
