@@ -17,3 +17,5 @@ _**Note:**_ The byte values have to be in decimal format!
 If it does not work, you may have to set the OCDEN fuse:
 
 `avrdude -c jtag2 -P usb -p atmega1284p -U hfuse:w:0x10:m -F`
+
+**Sometimes it does not work when there is no software on the device (??)**
