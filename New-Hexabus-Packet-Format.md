@@ -93,8 +93,9 @@ For easier parsing of the packets, a data type field was included. It is one byt
 * `0x01` (`HXB_DTYPE_BOOL`) - Boolen. The value filed is 1 byte wide, but can only contain HXB_VALUE_TRUE and HXB_VALUE_FALSE.
 * `0x02` (`HXB_DTYPE_UINT8`) - 8 Bit unsigned integer (one byte).
 * `0x03` (`HXB_DTYPE_UINT32`) - 32 bit unsigned integer (four bytes). At the moment it is also used for the device descriptor.
+* `0x04` (`HXB_DTYPE_FLOAT`) - 32 bit float (four bytes).
 
-In the future, more datatypes will be implemented as needed, e.g. 32 bit float, or a fixed length string.
+In the future, more datatypes will be implemented as needed, e.g. a fixed length string.
 
 ## Calculating the Checksum
 The checksum is calculated via the CRC16-Kermit method. There are several names and definitions floating around on the internet, some call it CRC16-CCITT, some CRC-CCITT-True, and sometimes the definitions of CRC16-CCITT contradict each other, so don't get confused.
