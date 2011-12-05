@@ -1,47 +1,43 @@
-Switching rules on the Hexabus Devices will rely on state machines for execution. This page should act as a collection of thoughts on the design / implementation of these.
+This is a brief description of the hexabus state machines as they are implemented in the current development branch.
 
-#### Simple relay switch based on incoming values
-The following example implements a simple switch, that changes the state of the relay, when a broadcast with source EID 1 and value (UINT8) 10 is received.
+# Concept
 
-_Note: An IP with all bits set to 0 indicates, that we don't care for the IP of the broadcaster_
+Set of states, set of transitions, you know the drill...
 
-    /* Definition of an actual state machine. Simple relay-Trigger */
-	condTable = malloc(sizeof(struct condition));
-	transTable = malloc(transLength*sizeof(struct transition));
-	struct hxb_value wData;
-	wData.datatype = HXB_DTYPE_BOOL;
-	wData.int8 = HXB_FALSE;
+Conditions, value-dependent transitions and date/time-dependent transitions (only usable when datetime-service is enabled) are stored in seperate areas in the eeprom, and there are data structures for conditions and transitions defined in state_machine.h
 
-	uint8_t a = 0;
-	for(a = 0;a < 16;a++) {
-		condTable[0].sourceIP[a] = 0;
-	}
-	condTable[0].sourceEID = 1;
-	condTable[0].op = eq;
-	condTable[0].value.datatype = HXB_DTYPE_UINT8;
-	condTable[0].value.int8 = 10;
+## Transitions
 
-	transTable[0].fromState = 0;
-	transTable[0].cond = 0;
-	transTable[0].eid = 1;
-	memcpy(&(transTable[0].data), &wData, sizeof(struct hxb_value));
-	transTable[0].goodState = 1;
-	transTable[0].badState = 0;
-	transTable[1].fromState = 1;
-	transTable[1].cond = 0;
-	transTable[1].eid = 1;
-	wData.int8 = HXB_TRUE;
-	memcpy(&(transTable[1].data), &wData, sizeof(struct hxb_value));
-	transTable[1].goodState = 0;
-	transTable[1].badState = 1;
-	/*----------------------------------------*/
+Each transition has a condition index, giving the index in the array of conditions in the eeprom. This is intended to save some memory since transitions sharing the same conditions can just point to the same entry in the array. It also has a number of state indices: fromState, the state the machine has to be in in order for the transition to be applicable, goodState and badState (described below). Furthermore, it stores an endpoint ID and a data data structure (a data structure named data, see https://github.com/mysmartgrid/hexabus/issues/38). This is the Action of this transition.
 
+## Actions
 
+Every transition has an action (set endpoint to value), a goodState and a badState. When the transition is executed, endpoint_write is called with the endpoint ID and the value. If it succeeds (returns 0), the machine goes into the goodState. If it fails (returns something !=0), the machine goes to the badState.
 
-TODOs and general collection of ideas:
+## Conditions
 
- 
-* time based transitions: todo: comparator for datetime
-* transitions based on variables instead of simple constants
-* protocol for transmission of state machine descriptions. Ideas: New Hexabus packet, HTTP (JSON), Own protocol, ...
-![whiteboard notes of discussion about state machines](images/statemachine-whiteboardshot.jpg)
+The condition data structure describes the conditions: They consist of a source IP, a source endpoint ID, an operator and a constant (value) to compare with.
+
+### Normal (value-dependent) transitions' cpnditions
+
+All value dependent transitions are checked (and executed when indicated) every time a value broadcast is reveived. The first matching transition is executed.
+
+The operators are =, <=, >=, <, >, != encoded into a 8 bit integer value as defined in state_machine.h
+
+To execute a transition, source IP and source EID have to match. The operator and constant are evaluated, and the transition is executed accordingly.
+
+### Date/time-dependent transitions' conditions
+
+All date/time-dependent transitions are checked (and execuded if applicable) periodically (every 5 seconds).
+
+The data/time conditions are checked a bit differently. Source IP and EID do not matter since the conditions are checked against the internal clock provided by datetime-service. The operators are used in a different way, as well. op is an 8-bit value. Bits 0..6 are used to denote the different fields of the datetime structure. When a bit is set to 1, the corresponding field is checked: 0x01 stands for hour, 0x02 for minute, 0x04 for second, and so on. (The first bit that matches is used, so setting multiple bits is not useful.) Bit number 7 (0x80) is the operator: The selected field of the date/time struct in the condition is compared to the current date/time. If the bit number 7 is set to 1, the condition evaluates to true if the corresponding field in the current date/time is greater or equal to that in the conditions. When the bit number 7 is set to 0, >= is used as the operator.
+
+#### Special case: Timestamp transitions
+
+The state machine keeps track of how long it has remained in its current state by means of a variable called inStateSince and a timestamp provided by the datetime-service (counting seconds since the device was booted up). When a transition stored in the date/time transition table uses the HXB_DTYPE_TIMESTAMP datatype, it is a timestamp transition. The 32bit value it carries is checked against the number of seconds the state-machine has remanined in the fromState. If the op is 0x80 (bit 7 set, all others 0) (this was meant as a means of implementing different operators, but none except >= were deemed useful), the transition is executed iff the machine has remained in the current state for at leas the number of seconds indicated by the condition's value field.
+
+# Programming
+
+At the moment, no runtime programming interface is provided. Don't worry, we are working on it. For now, the content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN();
+
+This is tedious, but hopefully halfway self-explanatory...
