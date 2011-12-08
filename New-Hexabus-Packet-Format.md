@@ -1,5 +1,8 @@
 # New Hexabus Packet Format
 
+The Hexabus default port is 61616. Broadcasts and direct messages should be sent to that port.
+
+
     Byte                 | 0-3    | 4           | 5     | 6++ (variable length) | n-1, n-2
     Field Name / Content | "HX0B" | Packet Type | Flags | Payload               | CRC
 
