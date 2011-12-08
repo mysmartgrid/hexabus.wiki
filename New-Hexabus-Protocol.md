@@ -14,6 +14,8 @@ Other endpoints may offer access to the device's functionality, for example, the
 
 ## Querying / Writing Values
 
+_Port 61616_
+
 Each value can be directly set by sending a WRITE packet to the device. The device shall then react accordingly: Either by executing some command, or by sending an error packet if the value is nonexistent or can not be written.
 
 If a QUERY or WRITE packet is received by `udp_handler`, `endpoint_access` is used to read or write the endpoint. Depending on whether it's a QUERY or a WRITE packet, `endpoint_read` or `endpoint_write` is called with the appropriate endpoint ID and a pointer to a `hxb_value` struct.
