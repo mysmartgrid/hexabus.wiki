@@ -16,6 +16,7 @@ Our standards-based, open-source home automation system is now (almost) availabl
 The [[Getting Started]] page has a tutorial that helps you to get a working setup.
 
 ### News
+06.12.2011 - The hardware has been delivered.
 
 08.09.2011 - Production of the hardware has begun.
 
