@@ -1,10 +1,10 @@
 If you want to use Pushbuttons or other switch-like devices on the hexabus, you can simply use the hexapush app:
 
-## 1. Connect your devices to the Hexabusdevice
+# 1. Connect your devices to the Hexabusdevice
 
 Simply hook up your devices between GND and one of the pins PA0 to PA7 on the Hexabusdevice. If the connection between this two pins is open, the "button" is pushed, elsewhere it is released.
 
-## 2. Activate and configure Hexapush
+# 2. Activate and configure Hexapush
 
 In _hexabus/firmware/contiki-2.x/platform/Hexabus-Socket/apps/hexapush/hexapush.h_ only comment the `#define HEXAPUSH_Bx     PAx` corresponding to the pins you used.
 
@@ -21,7 +21,7 @@ The press delay can be configured via **HEXAPUSH_PRESS_DELAY**. The value set he
 
 * If both **HEXAPUSH_CLICK_ENABLE** and **HEXAPUSH_PRESS_RELEASE_ENABLE** are set to 0, nothing will happen.
 
-## 3. Other things you need to know
+# 3. Other things you need to know
 
 Both EID 24 and 25 are 8Bit values with the bits correspondig to the pushed buttons set to 1.
 
