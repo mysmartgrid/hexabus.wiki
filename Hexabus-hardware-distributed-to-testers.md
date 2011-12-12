@@ -6,5 +6,6 @@ Bernd:
 * 2 Prototyping Boards
 
 Dominik:
+
 * 1 USB Stick
 * 6 Plug+
