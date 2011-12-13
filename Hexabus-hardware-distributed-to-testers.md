@@ -9,3 +9,10 @@ Dominik:
 
 * 1 USB Stick
 * 6 Plug+
+
+Stephan:
+
+* 2 USB Sticks
+* 6 Plugs
+* 1 Plug+
+* 3 Prototyping Boards
