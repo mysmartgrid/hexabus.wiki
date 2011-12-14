@@ -3,6 +3,7 @@
 Bernd (CC-B5-5A-0B-04-00 .. -FF)
 
 * CC-B5-5A-0B-04-CA-80-CA: Experimentierboard
+* CC-B5-5A-0B-04-CB-00-00: Hexapong Board
 
 Dominik (CC-B5-5A-0B-02-00 .. -FF)
 
