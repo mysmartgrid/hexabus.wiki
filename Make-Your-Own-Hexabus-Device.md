@@ -15,7 +15,7 @@ You need:
 
 _Note to Linux users: The avr-gcc version 4.5 that comes with Arch Linux and Ubuntu 11.10 does not compile Contiki. You need avr-gcc version 4.3. Ubuntu 11.04 and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the source code folder and run make on your VM._
 
-_A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](https://s3.amazonaws.com/mysmartgrid/AvrgccVM.tar.gz) (User: khaan, Password: h3xabus). Setup your shared folder under the Machine -> Settings -> Shared Folders and mount it using "sudo mount -t vboxsf -o uid=1000,gid=1000 <share name> <mount point>". If you want to ssh to the VM, go to Machine->Settings->Network->Port forwarding create a new entry with Guest Port 22, Host Port 2222 and both IP fields blank. Now use "ssh -p 2222 localhost" to ssh to the VM._
+_A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](https://s3.amazonaws.com/mysmartgrid/AvrgccVM.tar.gz) (User: khaan, Password: h3xabus). Setup your shared folder under Machine -> Settings -> Shared Folders and mount it using "sudo mount -t vboxsf -o uid=1000,gid=1000 <share name> <mount point>". If you want to ssh to the VM, go to Machine->Settings->Network->Port forwarding create a new entry with Guest Port 22, Host Port 2222 and both IP fields blank. Now use "ssh -p 2222 localhost" to ssh to the VM._
 
 Make yourself at least somehow familiar with how Contiki works, and how the Hexabus specific things work. Get to know the hardware, and which features you need for your specific application.
 
