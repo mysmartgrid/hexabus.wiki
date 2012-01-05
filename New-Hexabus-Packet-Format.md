@@ -15,12 +15,7 @@ A Hexabus Device has several endpoints, which are identified by an _Endpoint ID_
 
 The EID 0 has to exist on every Hexabus Device, and it contains the _Device Descriptor_.
 
-On a Hexabus-Socket, the following Values are defined:
-
-    EID | Data Type | Description               | R/W
-    0   | UINT32    | Device Descriptor         | Read only
-    1   | BOOL      | Main switch               | Read and Write
-    2   | UINT32    | Power consumption in Watt | Read only
+[[Currently used EIDs]]
 
 At the moment, a Hexabus-Socket broadcasts its Endpoint 2 every 60 to 90 seconds.
 
