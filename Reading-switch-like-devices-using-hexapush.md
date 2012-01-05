@@ -23,7 +23,7 @@ The press delay can be configured via **HEXAPUSH_PRESS_DELAY**. The value set he
 
 ### 3. Other things you need to know
 
-Both EID 24 and 25 are 8Bit values with the bits correspondig to the pushed buttons set to 1.
+Both EID 24 and 25 are 8Bit values with the bits corresponding to the pushed buttons set to 1.
 
 Examples:
 
