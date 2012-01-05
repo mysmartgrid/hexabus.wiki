@@ -1,15 +1,14 @@
-`
-| EID   | Data Type | Description                       | Read/Write |
-|====================================================================|
-| 0     | UINT32    | Hexabus device descriptor         | R          |
-| 1     | BOOL      | HexabusPlug relay                 | RW         |
-| 2     | UINT32    | HexabusPlug+ power meter          | R          |
-| 3     | FLOAT     | Temperature sensor                | R          |
-| 23    | UINT8     | Window shutter                    | RW         |
-| 24    | UINT8     | Hexapush pressed buttons          | R          |
-| 25    | UINT8     | Hexapush clicked buttons          | R          |
-| 26    | BOOL      | Presence detector                 | RW         |
-| 27    | UINT8     | Hexonoff set                      | RW         |
-| 28    | UINT8     | Hexonoff toggle                   | RW         |
-|====================================================================|
-`
+
+    | EID   | Data Type | Description                       | Read/Write |
+    |====================================================================|
+    | 0     | UINT32    | Hexabus device descriptor         | R          |
+    | 1     | BOOL      | HexabusPlug relay                 | RW         |
+    | 2     | UINT32    | HexabusPlug+ power meter          | R          |
+    | 3     | FLOAT     | Temperature sensor                | R          |
+    | 23    | UINT8     | Window shutter                    | RW         |
+    | 24    | UINT8     | Hexapush pressed buttons          | R          |
+    | 25    | UINT8     | Hexapush clicked buttons          | R          |
+    | 26    | BOOL      | Presence detector                 | RW         |
+    | 27    | UINT8     | Hexonoff set                      | RW         |
+    | 28    | UINT8     | Hexonoff toggle                   | RW         |
+    |====================================================================|
