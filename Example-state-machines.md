@@ -54,7 +54,7 @@ The plug toggles when broadcasts with EID 25 and value 1 from the sourceIP are r
 
 ### Shutter control
 
-Reacts to EIDs 24 and 25, writes EID 23.
+Reacts to EIDs 24 and 25 from both remote and local switches, writes EID 23.
 
     int numberOfTransitions = 10;
     eeprom_write_block(&numberOfTransitions, (void*)EE_STATEMACHINE_TRANSITIONS, 1);
