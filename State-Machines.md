@@ -41,3 +41,5 @@ The state machine keeps track of how long it has remained in its current state b
 At the moment, no runtime programming interface is provided. Don't worry, we are working on it. For now, the content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN();
 
 This is tedious, but hopefully halfway self-explanatory...
+
+Also, [[Example Statemachines]]
