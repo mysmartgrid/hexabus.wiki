@@ -42,4 +42,4 @@ At the moment, no runtime programming interface is provided. Don't worry, we are
 
 This is tedious, but hopefully halfway self-explanatory...
 
-Also, [[Example Statemachines]]
+Also, [[Example state machines]]
