@@ -24,3 +24,7 @@ Mathias:
 * 2x USB Sticks
 * 9x Plug+
 * 3 Prototyping Boards
+
+Sebastian:
+
+* 1x Plug
