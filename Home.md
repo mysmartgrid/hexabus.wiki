@@ -24,6 +24,38 @@ The [[Getting Started]] page has a tutorial that helps you to get a working setu
 
 08.08.2011 - At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
 
+### Development
+
+All of the pages linked below refer to the current development branch:
+
+Protocol
+
+* [[Hexabus Concepts]]
+* [[New Hexabus Protocol]]
+* [[New Hexabus Packet Format]]
+
+Programming
+
+* [[Hexabusprogramming]]
+* [[Hexabusplugjtagprogramming]]
+* [[Hexabusplugserialinterface]]
+
+Applications
+
+* [[Currently used EIDs]]
+* [[Hexabus temperature sensor]]
+* [[Reading switch like devices using hexapush]]
+* [[Switching things using hexonoff]]
+* [[Using the Presence Detector]]
+* [[Using libhexabus]]
+
+State machines
+
+* [[State Machines]]
+* [[Example state machines]]
+
+See the [[Pages|https://github.com/mysmartgrid/hexabus/wiki/_pages]] page for additional information.
+
 ### Available Software
 
 All components are open-source and available within this github repository. You can clone the repository using
