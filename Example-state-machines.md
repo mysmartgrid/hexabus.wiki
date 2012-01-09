@@ -394,7 +394,8 @@ Reacts to EIDs 24 and 25 from both remote and local switches, writes EID 23.
 
 ### Presence detector
 
-    Client, Server and a motion detector attached to hexapush on the same device
+Client, Server and a motion detector attached to hexapush on the same device
+
     int numberOfTransitions = 3;
     eeprom_write_block(&numberOfTransitions, (void*)EE_STATEMACHINE_TRANSITIONS, 1);
 
