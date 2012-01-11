@@ -54,6 +54,12 @@ State machines
 * [[State Machines]]
 * [[Example state machines]]
 
+Hexabus Mods
+
+(descriptions of completed devices implemented using Hexabus hard- and/or software)
+
+* [[Hexabus-AutoOff]]
+
 See the [[Pages|https://github.com/mysmartgrid/hexabus/wiki/_pages]] page for additional information.
 
 ### Available Software
