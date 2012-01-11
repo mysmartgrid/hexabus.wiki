@@ -18,7 +18,7 @@ Every transition has an action (set endpoint to value), a goodState and a badSta
 
 The condition data structure describes the conditions: They consist of a source IP, a source endpoint ID, an operator and a constant (value) to compare with.
 
-### Normal (value-dependent) transitions' cpnditions
+### Normal (value-dependent) transitions' conditions
 
 All value dependent transitions are checked (and executed when indicated) every time a value broadcast is reveived. The first matching transition is executed.
 
@@ -37,9 +37,12 @@ The data/time conditions are checked a bit differently. Source IP and EID do not
 The state machine keeps track of how long it has remained in its current state by means of a variable called inStateSince and a timestamp provided by the datetime-service (counting seconds since the device was booted up). When a transition stored in the date/time transition table uses the HXB_DTYPE_TIMESTAMP datatype, it is a timestamp transition. The 32bit value it carries is checked against the number of seconds the state-machine has remanined in the fromState. If the op is 0x80 (bit 7 set, all others 0) (this was meant as a means of implementing different operators, but none except >= were deemed useful), the transition is executed iff the machine has remained in the current state for at leas the number of seconds indicated by the condition's value field.
 
 # Programming
+## Method 1: Hardcoding
 
-At the moment, no runtime programming interface is provided. Don't worry, we are working on it. For now, the content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN();
+The content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN(); 
+See [[Example state machines]] to get a more detailed impression.
 
-This is tedious, but hopefully halfway self-explanatory...
+## Method 2: Using the WebInterface directly on the device
 
-Also, [[Example state machines]]
+Every Hexabus device has a simple webserver. If you navigate your browser to the IP of the device, there should be something called "State Machine Configurator" in the navigation bar on the left.
+Via this WebInterface it is possible to change the state machine code at runtime - however, no validation whatsoever of the input data is performed, so be careful. 
