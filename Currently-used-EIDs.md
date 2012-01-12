@@ -1,10 +1,10 @@
-
     | EID   | Data Type | Description                       | Read/Write |
     |====================================================================|
     | 0     | UINT32    | Hexabus device descriptor         | R          |
     | 1     | BOOL      | HexabusPlug relay                 | RW         |
     | 2     | UINT32    | HexabusPlug+ power meter          | R          |
     | 3     | FLOAT     | Temperature sensor                | R          |
+    | 4     | BOOL      | internal Button (on board / plug) | R*         |
     | 23    | UINT8     | Window shutter                    | RW         |
     | 24    | UINT8     | Hexapush pressed buttons          | R          |
     | 25    | UINT8     | Hexapush clicked buttons          | R          |
@@ -12,3 +12,5 @@
     | 27    | UINT8     | Hexonoff set                      | RW         |
     | 28    | UINT8     | Hexonoff toggle                   | RW         |
     |====================================================================|
+
+*) In currend software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
