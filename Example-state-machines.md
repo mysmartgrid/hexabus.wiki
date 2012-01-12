@@ -502,3 +502,8 @@ Client, Server and a motion detector attached to hexapush on the same device
     eeprom_write_block(&cond, (void*)EE_STATEMACHINE_CONDITIONS + 2*(sizeof(struct condition)), sizeof(struct condition));
     PROCESS_PAUSE();
 
+### Time Switch
+A Simple time switch, that only responds to packets of a hexapush button between 17pm and 7am.
+Parsed State Machine:
+
+    -fe80000000000000ceb55a0b04de0000.25.2.0.1.00000000000000000000000000000000.0.4.129.17.00000000000000000000000000000000.0.4.129.7.00000000000000000000000000000000.0.4.1.17.00000000000000000000000000000000.0.4.1.7..-0.1.1.1.1.1.0.1.0.1.1.0.3.1.1.3.1.1.1.2.1.0.4.1.1.1.2.2.2.0.1.1.0.3.3.2.2.1.1.1.0.0.3.0.1.1.1.1.1..
