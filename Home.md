@@ -29,6 +29,7 @@ The [[Getting Started]] page has a tutorial that helps you to get a working setu
 ### Contact the developers
 
 We have two mailing lists:
+
   * [HexaBus Anounce](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-anounce): Very low traffic
   * [HexaBus Development](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-dev): The main communication channel for developers.
 
