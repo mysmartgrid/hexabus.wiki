@@ -1,5 +1,7 @@
 ### HexaBus - the Kraken of Home Automation!
 
+_Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
+
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
   * Each device has an unique IPv6 address.
@@ -23,6 +25,14 @@ The [[Getting Started]] page has a tutorial that helps you to get a working setu
 17.08.2011 - There will be another fieldtest on Sat, Aug 20th. at the TU Kaiserslautern, building 48. The same rules as for the [[Fieldtest]] at the Camp are valid.
 
 08.08.2011 - At the [[Chaos Communication Camp 2011|http://events.ccc.de/camp/2011/]], there will be a fieldtest with beta devices. Read more on the [[Fieldtest]] page.
+
+### Contact the developers
+
+We have two mailing lists:
+1. [HexaBus Anounce](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-anounce): Very low traffic
+2. [HexaBus Development](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-dev): The main communication channel for developers.
+
+Some of us also hang out in IRC - join #hexabus on hackint.
 
 ### Development
 
