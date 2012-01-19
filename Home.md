@@ -60,6 +60,7 @@ Applications
 * [[Using the Presence Detector]]
 * [[Using Analogread]]
 * [[Using libhexabus]]
+* [[The Date and Time Service]]
 
 State machines
 
