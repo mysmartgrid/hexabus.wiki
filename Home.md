@@ -58,6 +58,7 @@ Applications
 * [[Reading switch like devices using hexapush]]
 * [[Switching things using hexonoff]]
 * [[Using the Presence Detector]]
+* [[Using Analogread]]
 * [[Using libhexabus]]
 
 State machines
