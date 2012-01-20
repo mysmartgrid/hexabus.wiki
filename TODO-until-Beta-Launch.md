@@ -7,6 +7,7 @@ These things need to be done for the upcoming beta launch:
     * AutoOff with one or multiple plugs, Master/Slave system
     * Temperature sensor
     * Power monitoring your appliances with hexalog
+    * Control Plugs from your PC, view the power meter reading on your PC
   * There are some already described. We should clean them up a little (so that they are comprehendable without prior hexaknowledge) and link them from a nice landing page.
   * Compile stable firmware images
     * A number of images should be provided for different standard use cases, so that the testers only have to modify the state machines in order to get functional devices
