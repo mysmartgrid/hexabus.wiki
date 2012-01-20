@@ -1,7 +1,7 @@
 Bernd:
 
 * 2 USB Sticks
-* 18 Plugs
+* 18 Plugs -- davon sind 16 wieder im ITWM ;)
 * 2 Plug+
 * 2 Prototyping Boards
 
