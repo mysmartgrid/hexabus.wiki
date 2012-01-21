@@ -15,3 +15,4 @@ These things need to be done for the upcoming beta launch:
     * Make sure they work with the bootloader
   * Document which endpoints are reserved
     * Make some example code for device-descriptor with high (non-reserved) endpoints enabled
+  * in case dev-boards are handed out: Make it clear that the MAC adress has to be set before the boards can be used!
