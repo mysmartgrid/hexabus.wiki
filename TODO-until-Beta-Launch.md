@@ -13,3 +13,5 @@ These things need to be done for the upcoming beta launch:
     * A number of images should be provided for different standard use cases, so that the testers only have to modify the state machines in order to get functional devices
     * Determine what images we should provide, and what the config settings on these images are
     * Make sure they work with the bootloader
+  * Document which endpoints are reserved
+    * Make some example code for device-descriptor with high (non-reserved) endpoints enabled
