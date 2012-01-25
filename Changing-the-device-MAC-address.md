@@ -38,4 +38,4 @@ for writing the MAC address `02:b5:5a:ff:fe:0b:03:01`
 
 ## The EEP image write way
 
-Writing the eeprom using `avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep` doesn't seem to work anymore.
+Writing the eeprom using `avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep` doesn't seem to work anymore. TODO: Needs moar evaluation.
