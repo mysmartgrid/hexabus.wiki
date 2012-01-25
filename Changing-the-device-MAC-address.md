@@ -2,10 +2,15 @@ If you have a device without an "official" MAC address, you might want to change
 
 ## The single-byte write eeprom solution (recommended)
 
-If it does not work, you may have to set the OCDEN fuse:
+If you see the message
+
+`warning: OCDEN fuse not programmed, single-byte EEPROM updates not possible`
+
+you have to set the OCDEN fuse in order to enable the EEPROM single-byte updates:
 
 `avrdude -c jtag2 -P usb -p atmega1284p -U hfuse:w:0x10:m -F`
 
+Then, you can use the terminal mode of avrdude to update the values:
 
 `avrdude -p atmega1284p -P usb -c jtagmkII -t -F ` to enter terminal mode
 
