@@ -1,4 +1,11 @@
-If you have a device without an "official" MAC address, you might want to change the preprogrammed MAC address. It is stored in the EEPROM and can be changed like this:
+If you have a device without an "official" MAC address, you might want to change the preprogrammed MAC address. A MAC address is a 48bit identifier and unique to the device. For example, CC:B5:5A:0B:03:01 is an official MAC address of the Fraunhofer ITWM. (Note: If you're with ITWM, you can get a development address from Mathias. All other people: DON'T USE THIS ONE!)
+
+For 6LoWPAN, the MAC address needs to be entered in 64bit-format. Therefore, the MAC address needs to be adjusted as follows:
+
+1. Put the padding bytes 0xFF:0xFE in the middle of the MAC address, i.e. `CC:B5:5A:FF:FE:0B:03:01`
+2. Change the first two bytes to 0x02 (this is defined to be a 6LoWPAN MAC): `02:B5:5A:FF:FE:0B:03:01`
+
+The MAC address is stored in the EEPROM and can be changed like this:
 
 ## The single-byte write eeprom solution (recommended)
 
