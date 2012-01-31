@@ -6,7 +6,7 @@ In order to get up and running, you need the following equipment:
   * One or more HexaBus plugs.
 
 In addition you need a computer, coffee and some time. If you have any
-questions, feel free to ask on the [[mySmartGrid mailing list | http://listserv.mysmartgrid.de/mailman/listinfo/msg-dev]].
+questions, feel free to ask on the [[hexabus mailing list | http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-dev]].
 
 ### 1. Setup of the router
 
