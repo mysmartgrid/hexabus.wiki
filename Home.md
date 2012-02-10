@@ -17,6 +17,8 @@ Our standards-based, open-source home automation system is now (almost) availabl
 
 The [[Getting Started]] page has a tutorial that helps you to get a working setup.
 
+If you want to dive deeper into the inner workings of the Hexabus, [this PDF](resources/project_hexabus.pdf) is a good starting point.
+
 ### News
 06.12.2011 - The hardware has been delivered.
 
