@@ -394,7 +394,12 @@ Reacts to EIDs 24 and 25 from both remote and local switches, writes EID 23.
 
 ### Presence detector
 
-Client, Server and a motion detector attached to hexapush on the same device
+Client, Server and a motion detector attached to hexapush on the same device.
+Parsed State Machine:
+
+    -00000000000000000000000000000001.24.2.0.1.00000000000000000000000000000001.24.2.0.0.00000000000000000000000000000001.26.2.0.2..-0.0.26.2.2.0.0.0.1.26.2.0.0.0.0.2.26.2.1.0.0..
+
+Or alternatively the code:
 
     int numberOfTransitions = 3;
     eeprom_write_block(&numberOfTransitions, (void*)EE_STATEMACHINE_TRANSITIONS, 1);
