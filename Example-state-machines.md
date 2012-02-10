@@ -503,7 +503,12 @@ Client, Server and a motion detector attached to hexapush on the same device
     PROCESS_PAUSE();
 
 ### Time Switch
-A Simple time switch, that only responds to packets of a hexapush button between 17pm and 7am.
+A Simple time switch, that only responds to packets of a hexapush button between 5pm and 7am.
 Parsed State Machine:
 
     -fe80000000000000ceb55a0b04de0000.25.2.0.1.00000000000000000000000000000000.0.4.129.17.00000000000000000000000000000000.0.4.129.7.00000000000000000000000000000000.0.4.1.17.00000000000000000000000000000000.0.4.1.7..-0.1.1.1.1.1.0.1.0.1.1.0.3.1.1.3.1.1.1.2.1.0.4.1.1.1.2.2.2.0.1.1.0.3.3.2.2.1.1.1.0.0.3.0.1.1.1.1.1..
+
+### Staircase Lighting
+A staircase lighting which turns the light on between 7pm and 7am, while the presence detector is triggered.
+     
+    -00000000000000000000000000000000.0.4.129.19.00000000000000000000000000000000.0.4.1.19.00000000000000000000000000000000.0.4.1.7.00000000000000000000000000000000.0.4.129.7.00000000000000000000000000000000.26.2.0.1.00000000000000000000000000000000.26.2.0.0..-1.4.1.1.1.3.3.2.4.1.1.1.3.3.3.5.1.1.0.1.1.0.0.0.0.0.1.1.0.2.0.0.0.2.2.1.1.0.0.0.2.2.2.3.0.0.0.0.0..
