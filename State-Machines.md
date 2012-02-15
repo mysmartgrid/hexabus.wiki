@@ -45,4 +45,15 @@ See [[Example state machines]] to get a more detailed impression.
 ## Method 2: Using the WebInterface directly on the device
 
 Every Hexabus device has a simple webserver. If you navigate your browser to the IP of the device, there should be something called "State Machine Configurator" in the navigation bar on the left.
-Via this WebInterface it is possible to change the state machine code at runtime - however, no validation whatsoever of the input data is performed, so be careful. 
+Via this WebInterface it is possible to change the state machine code at runtime - however, no validation whatsoever of the input data is performed, so be careful.
+The configuration form will output a string, formatted in a certain way. The format is as follows:
+
+    -ConditionTable.-TransitionTable.
+
+A ConditionTable line looks like this:
+
+    SourceIP.SourceEID.DataType.Operator.Value.
+
+a TransitionTable line is very similar:
+
+    FromState.Cond#.Eid.DataType.Value.GoodState.BadState.
