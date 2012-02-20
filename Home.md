@@ -85,6 +85,8 @@ All components are open-source and available within this github repository. You 
 
 If you want to submit patches, please use the issue tracker.
 
+There also a number of third-party software packages on the [[3rdPartySoftware]] page.
+
 ### Available Devices
 
 At the moment an USB network interface and a switchable socket (optional with metering) are available. The USB interface connects the devices to your home network. The sockets can be used to control devices and meter the energy consumption. You can find more information on the following pages:
