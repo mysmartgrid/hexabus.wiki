@@ -17,5 +17,5 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 
 * CC-B5-5A-0B-02-00-00-00: Experimentierboard 1 (Temperaturfühler)
 * CC-B5-5A-0B-02-01-00-00: Experimentierboard 2 (Temperaturfühler + Magnetschalter)
-* CC-B5-5A-0B-02-02: Wasserkocher
-* CC-B5-5A-0B-02-03: Sensor Simulator
+* 02-B5-5A-FF-FE-0B-02-02 (CC-B5-5A-0B-02-02): Wasserkocher
+* 02-B5-5A-FF-FE-0B-02-03 (CC-B5-5A-0B-02-03): DS18S20 Sensor Simulator
