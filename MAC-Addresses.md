@@ -19,3 +19,7 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * CC-B5-5A-0B-02-01-00-00: Experimentierboard 2 (Temperaturfühler + Magnetschalter)
 * 02-B5-5A-FF-FE-0B-02-02 (CC-B5-5A-0B-02-02): Wasserkocher
 * 02-B5-5A-FF-FE-0B-02-03 (CC-B5-5A-0B-02-03): DS18S20 Sensor Simulator
+
+Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
+* HexaDrück 1st Prototype: CC-B5-5A-0B-03-01 
+* HexaDrück 2nd Prototype: CC-B5-5A-0B-03-02
