@@ -25,6 +25,6 @@ When installing a DS18S20 as proposed in this article, you will measure too high
 Extending the leads with some wire (5-10 cm) and placing the sensor outside the plug enclosure helps to reduce the error.
 
 ## How it works
-When booting, the plug scans the bus for temperature sensors. If a sensor is found, a process is started to read out the measurement every 10 seconds. At this point, the measurement is printed only on the [serial interface](Hexabusplugserialinterface). In future, the measurements will be available on the network interface as well. If no sensor is found, it behaves like a normal plug.  
+When booting, the plug scans the bus for temperature sensors. If a sensor is found, the measurement can be queried at EID 3. If configured accordingly, the measurement can be automatically broadcasted. If no sensor is found, it behaves like a normal plug.  
 
 ![closed hexabus plug with temperature sensor](images/hexabus-socket-temperaturesensor.jpg)![open hexabus plug with temperature sensor](images/hexabus-socket-temperaturesensor-inside.jpg)
