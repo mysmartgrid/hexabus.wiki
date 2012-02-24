@@ -49,13 +49,13 @@ Now make a table entry for each transition of your state machine. All states hav
 The parse tables converts the tables into the string representation that's being submitted to the device. If you want the same state machine on several devices, just copy that string. The submit button submits the field, sending you to a page where you can see what's now stored in the device's state machine memory.
 
 ## Method 1: Hardcoding
-** this is deprecated and should only be used for a good reason**
+**this is deprecated and should only be used for a good reason**
 
 The content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN(); 
 See [[Example state machines]] to get a more detailed impression.
 
 ## Method 2: Using the WebInterface directly on the device
-** this is deprecated because the webinterface got much simpler. However, the config strings mentioned here are still in use, they're just build automatically. If you want to work with the strings themselves (e.g. if you generate them from some other tool or want to copy them from device to device), just scroll down all the way in the State Machine Configurator to see the input field**
+**this is deprecated because the webinterface got much simpler. However, the config strings mentioned here are still in use, they're just build automatically. If you want to work with the strings themselves (e.g. if you generate them from some other tool or want to copy them from device to device), just scroll down all the way in the State Machine Configurator to see the input field**
 Every Hexabus device has a simple webserver. If you navigate your browser to the IP of the device, there should be something called "State Machine Configurator" in the navigation bar on the left.
 Via this WebInterface it is possible to change the state machine code at runtime - however, no validation whatsoever of the input data is performed, so be careful.
 The configuration form will output a string, formatted in a certain way. The format is as follows:
