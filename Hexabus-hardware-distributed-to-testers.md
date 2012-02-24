@@ -1,8 +1,8 @@
 Bernd:
 
 * 2 USB Sticks
-* 3 Plugs
-* 2 Plug+
+* 5 Plugs
+* 4 Plug+
 * 2 Prototyping Boards
 
 Dominik:
