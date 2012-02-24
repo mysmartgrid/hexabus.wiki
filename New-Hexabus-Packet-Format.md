@@ -73,7 +73,7 @@ When receiving a Setvalue-packet specifying a data type which does not match the
 Requests a sensor value or state (on/off) of a device.
 
     Byte     | 0-3    | 4                  | 5     | 6   | 7,8
-    Content  | "HX0B" | Packet Type = 0x03 | Flags | EID | CRC
+    Content  | "HX0B" | Packet Type = 0x02 | Flags | EID | CRC
 
 This packet can be constructed using the `hxb_packet_query` struct. The packet type value is defined as `HXB_PTYPE_QUERY`.
 
