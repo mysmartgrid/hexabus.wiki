@@ -24,3 +24,4 @@ Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
 * HexaDrück 1st Prototype: CC-B5-5A-0B-03-01 
 * HexaDrück 2nd Prototype: CC-B5-5A-0B-03-02
+* Demowand Taster: CC-B5-5A-0B-03-03
