@@ -39,3 +39,31 @@ for writing the MAC address `02:b5:5a:ff:fe:0b:03:01`
 ## The EEP image write way
 
 Writing the eeprom using `avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep` doesn't seem to work anymore. TODO: Needs moar evaluation.
+
+## Recovering a board
+
+Sometimes, it happens that the EEPROM of a board cannot be written. Avrdude reports write errors in specific EEPROM cells. To change the EEPROM content on such a board, you have to erase the EEPROM completely and upload a (patched) backup of the previous content. Here's how:
+
+First, you have to make a raw copy of the EEPROM in a local file:
+
+`$ avrdude -p atmega1284p -P usb -c dragon_jtag -F -U eeprom:r:eeprom.raw:r`
+
+You can edit this file using a hex editor, i.e.
+
+`$ ghex2 eeprom.raw`
+
+Then, unset the EESAVE fuse. This fuse protects the EEPROM from being deleted when the chip is erased. By unsetting it, you allow EEPROM deletion.
+
+`$ avrdude -c dragon_jtag -P usb -F -p atmega1284p -U hfuse:w:0x98:m`
+
+Now delete the chip:
+
+`$ avrdude -c dragon_jtag -P usb -F -p atmega1284p -e`
+
+Write the (edited) EEPROM image back into the chip:
+
+`$ avrdude -p atmega1284p -P usb -F -c dragon_jtag -U eeprom:w:eeprom.raw:r`
+
+Last step: Protect the EEPROM from being deleted again.
+
+`$ avrdude -c dragon_jtag -P usb -F -p atmega1284p -U hfuse:w:0x90:m`
