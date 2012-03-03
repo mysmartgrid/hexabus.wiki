@@ -75,6 +75,10 @@ Hexabus Mods
 
 * [[Hexabus-AutoOff]]
 
+Debugging
+
+* [[Wireshark]]
+
 See the [[Pages|https://github.com/mysmartgrid/hexabus/wiki/_pages]] page for additional information.
 
 ### Available Software
