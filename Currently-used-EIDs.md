@@ -13,6 +13,7 @@
     | 28    | UINT8     | Hexonoff toggle                   | RW         |
     | 29    | FLOAT     | Lightsensor                       | R          |
     | 30    | UINT32    | IR Receiver                       | R          |
+    | 31    | UINT8     | Servo controller                  | RW         |
     |====================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
