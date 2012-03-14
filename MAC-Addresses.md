@@ -9,7 +9,7 @@ Bernd (CC-B5-5A-0B-04-00 .. -FF)
 
 * CC-B5-5A-0B-04-DE-00-00: Demo Schalter
 * CC-B5-5A-0B-04-DE-00-01: Rolladen Board (Freddi)
-* CC-B5-5A-0B-04-DE-00-02: IR-Testboard, 3,3V (Freddi)
+* CC-B5-5A-0B-04-DE-00-02: I2C Feuchtigkeitssensor, 3,3V (Freddi)
 * CC-B5-5A-0B-04-5B-00-00: Presence Detector (Simon)
 * CC-B5-5A-0B-04-5B-00-01: Treppenhauslicht (Simon)
 * CC-B5-5A-0B-04-04-0F-00: Bastelboard Bernd Bootloaderexperiment
