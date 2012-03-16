@@ -71,3 +71,7 @@ A ConditionTable line looks like this:
 a TransitionTable line is very similar:
 
     FromState.Cond#.Eid.DataType.Value.GoodState.BadState.
+
+Using curl you can avoid the web interface with the following command:
+
+    curl -d "tables=<state machine string>" -g http://[<ipv6 of your board>]/sm_post.shtml
