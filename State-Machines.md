@@ -73,6 +73,7 @@ a TransitionTable line is very similar:
     FromState.Cond#.Eid.DataType.Value.GoodState.BadState.
 
 Using curl you can avoid the web interface with the following command:
+
 Post:
 
     curl -d "tables=<state machine string>" -g http://[<ipv6 of your board>]/sm_post.shtml
