@@ -22,6 +22,7 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-03 (CC-B5-5A-0B-02-03): DS18S20 Sensor Simulator
 * 02-B5-5A-FF-FE-0B-02-04 (CC-B5-5A-0B-02-04): Temperatursensor Demonstrator
 * 02-B5-5A-FF-FE-0B-02-05 (CC-B5-5A-0B-02-05): Drucksensor Demonstrator
+* 02-B5-5A-FF-FE-0B-02-06 (CC-B5-5A-0B-02-06): Reserve (mit Anschluss für Sensor Simulator)
 
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
