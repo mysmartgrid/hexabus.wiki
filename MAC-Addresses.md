@@ -9,7 +9,6 @@ Bernd (CC-B5-5A-0B-04-00 .. -FF)
 
 * CC-B5-5A-0B-04-DE-00-00: Demo Schalter
 * CC-B5-5A-0B-04-DE-00-01: Rolladen Board (Freddi)
-* CC-B5-5A-0B-04-DE-00-02: I2C Feuchtigkeitssensor, 3,3V (Freddi)
 * CC-B5-5A-0B-04-5B-00-00: Presence Detector (Simon)
 * CC-B5-5A-0B-04-5B-00-01: Treppenhauslicht (Simon)
 * CC-B5-5A-0B-04-04-0F-00: Bastelboard Bernd Bootloaderexperiment
@@ -23,6 +22,7 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-04 (CC-B5-5A-0B-02-04): Temperatursensor Demonstrator
 * 02-B5-5A-FF-FE-0B-02-05 (CC-B5-5A-0B-02-05): Drucksensor Demonstrator
 * 02-B5-5A-FF-FE-0B-02-06 (CC-B5-5A-0B-02-06): Reserve (mit Anschluss für Sensor Simulator)
+* 02-B5-5A-FF-FE-0B-02-07 (CC-B5-5A-0B-02-07): I2C Feuchtigkeitssensor, 3,3V (Freddi)
 
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
