@@ -15,7 +15,6 @@
     | 28    | UINT8     | Hexonoff toggle                   | RW         |
     | 29    | FLOAT     | Lightsensor                       | R          |
     | 30    | UINT32    | IR Receiver                       | R          |
-    | 31    | UINT8     | Servo controller                  | RW         |
     | 40-47 | UINT8     | Hexapush sequence numbers         | R          |
     |====================================================================|
 
