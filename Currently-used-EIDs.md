@@ -5,7 +5,7 @@
     | 2     | UINT32    | HexabusPlug+ power meter          | R          |
     | 3     | FLOAT     | Temperature sensor (°C)           | R          |
     | 4     | BOOL      | internal Button (on board / plug) | R*         |
-    | 5     | FLOAT     | Humidity sensor (%)               | R          |
+    | 5     | FLOAT     | Humidity sensor (%r.h.)           | R          |
     | 6     | FLOAT     | Barometric pressure sensor (hPa)  | R          |
     | 23    | UINT8     | Window shutter                    | RW         |
     | 24    | UINT8     | Hexapush pressed buttons          | R          |
