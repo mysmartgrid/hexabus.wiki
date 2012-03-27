@@ -20,7 +20,7 @@ The memory_debugger process periodically prints the free bytes of the SRAM of th
     state machine: Current state: 0
     MEMDBG: 2693 bytes free
 
-The MEMDBG line will be printed every 10 seconds (configurable in hexabus_config.h). The code just calculates this:
+The MEMDBG line will be printed every 10 seconds (configurable in hexabus_config.h). The code just calculates this [(see also)](http://www.rn-wissen.de/index.php/Speicherverbrauch_bestimmen_mit_avr-gcc):
 
     stack pointer - heap end = free memory.
 
