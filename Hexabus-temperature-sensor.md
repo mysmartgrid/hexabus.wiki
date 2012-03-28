@@ -13,7 +13,7 @@ It's rather simple to fit a temperature sensor to a hexabus plug. Based on the w
   * pin 9 is GND, connect this to pin 3  of the DS18S20
   * pin 10 is VCC, connect this to pin 1 of the DS18S20
 * Check out the branch "development".
-* Edit the file `hexabus/firmware/contiki-2.x/platform/Hexabus-Socket/hexabus_config.h` to set `#define TEMPERATURE_ENABLE 1`.
+* Edit the file `hexabus/firmware/contiki-2.x/platform/Hexabus-Socket/hexabus_config.h` to set `#define TEMPERATURE_ENABLE 1` and `#define TEMPERATURE_SENSOR 0`.
 * Flash the firmware. Have a look at [[Hexabusprogramming]], to see how to do that.
 
 ## Issues
