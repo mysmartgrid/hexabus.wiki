@@ -22,7 +22,7 @@ If both Client and Server are running on the same hexabus device, configure both
 
 ### State machines
 
-On the Client you need a state machine which, if it gets a broadcast from the corresponding sensor, writes a value different from 0 and 1 to EID 26 if the sensor detected presence and a 0 if the sensor does not detects presence anymore.
+On the Client you need a state machine which, if it gets a broadcast from the corresponding sensor, writes a value different from 0 and 1 to EID 26 if the sensor detected presence and a 0 if the sensor does not detect presence anymore.
 
 On the Server you need a state machine which, if it gets a broadcast with EID 26 and the corresponding group id, writes a 1 to EID 26.
 
