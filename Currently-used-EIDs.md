@@ -10,12 +10,11 @@
     | 23    | UINT8     | Window shutter                    | RW         |
     | 24    | UINT8     | Hexapush pressed buttons          | R          |
     | 25    | UINT8     | Hexapush clicked buttons          | R          |
-    | 26    | BOOL      | Presence detector                 | RW         |
+    | 26    | UINT8     | Presence detector                 | RW         |
     | 27    | UINT8     | Hexonoff set                      | RW         |
     | 28    | UINT8     | Hexonoff toggle                   | RW         |
     | 29    | FLOAT     | Lightsensor                       | R          |
     | 30    | UINT32    | IR Receiver                       | R          |
-    | 40-47 | UINT8     | Hexapush sequence numbers         | R          |
     |====================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
