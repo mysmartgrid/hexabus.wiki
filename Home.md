@@ -2,6 +2,8 @@
 
 _Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
 
+**If you just got your Hexabus hardware, please see the [[Hexabus QuickStart Guide]] on how to set it up.**
+
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
   * Each device has an unique IPv6 address.
@@ -15,7 +17,7 @@ Our standards-based, open-source home automation system is now (almost) availabl
   * Both hardware and software are open source.
   * Provides excellent interfaces for hacking (both hardware and software).
 
-The [[Getting Started]] page has a tutorial that helps you to get a working setup.
+See the [[Hexabus QuickStart Guide]] on how to set up your own Hexabus. If you want to use Hexabus with an OpenWRT router, the [[Getting Started]] page has a tutorial that helps you to get a working setup.
 
 If you want to dive deeper into the inner workings of the Hexabus, [this PDF](https://github.com/mysmartgrid/hexabus/wiki/resources/project_hexabus.pdf) is a good starting point.
 
