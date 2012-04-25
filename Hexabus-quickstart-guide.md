@@ -8,11 +8,11 @@ Put your USB stick into your PC. It may take a few seconds until the lights star
 
 The stick will provide your PC with a network interface named usb0. Just type `ifconfig usb0 up` to activate it. Since the USB stick knows its own address, it should just work from now on. If you use an automatic network configuration tool (like NetworkManager which comes with Ubuntu), tell it not to try to get an IPv4 address on the interface, and set the IPv6 address configuration to manual. Choose an address prefix which you want to use (in the screenshot below, I used `caca`.), and enter the address which is printed on the USB stick into the address field of you NetworkManager, replacing `fe80` with your own prefix.
 
-((SCREENSHOT))
+![screenshot from networkmanager](images/networkmanager.png)
 
 Now pair your Hexabus Plugs with your USB stick. To do this, press the button on the stick with a Hexabus PairingDevice until the red light starts flashing. Now press the button on the Plug until the red light starts flashing. After a few seconds, both lights should flash green a few times. Your Hexabus devices are now paired and able to commuincate with each other.
 
-((FOTO))
+![hexabus pairing device](images/pairing_device.jpg)
 
 From your PC, you can ping the Plugs by entering the command `ping6 -Iusb0 fe80::...` (enter the address printed on the bottom of the plug). The `fe80::...`-addresses are link-local addresses. As long as you don't use `radvd`, you can only use those. The problem with them is that you always have to specify an interface when using a link-local address (that's what the `-Iusb0` is for).
 
