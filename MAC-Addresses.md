@@ -24,7 +24,8 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-06 (CC-B5-5A-0B-02-06): Reserve (mit Anschluss für Sensor Simulator)
 * 02-B5-5A-FF-FE-0B-02-07 (CC-B5-5A-0B-02-07): I2C Feuchtigkeitssensor, 3,3V (Freddi)
 * 02-B5-5A-FF-FE-0B-02-08 (CC-B5-5A-0B-02-08): I2C Feuchtigkeitssensor + Türkontakt
-
+* 02-B5-5A-FF-FE-0B-02-09 (CC-B5-5A-0B-02-09):
+* 02-B5-5A-FF-FE-0B-02-0A (CC-B5-5A-0B-02-0A): 
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
