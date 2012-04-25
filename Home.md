@@ -1,8 +1,10 @@
 ### HexaBus - the Kraken of Home Automation!
 
-_Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
-
+***
 **If you just got your Hexabus hardware, please see the [[Hexabus QuickStart Guide]] on how to set it up.**
+***
+
+_Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
 
 Our standards-based, open-source home automation system is now (almost) available. The facts:
 
