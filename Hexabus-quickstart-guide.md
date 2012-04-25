@@ -14,7 +14,7 @@ If you set up your network through the command line interface, you should also a
 
 ![screenshot from networkmanager](images/networkmanager.png)
 
-Now pair your Hexabus Plugs with your USB stick. To do this, press the button on the stick with a Hexabus PairingDevice until the red light starts flashing. Now press the button on the Plug until the red light starts flashing. After a few seconds, both lights should flash green a few times. Your Hexabus devices are now paired and able to commuincate with each other.
+Now pair your Hexabus Plugs with your USB stick. To do this, press the button on the stick with a Hexabus PairingDevice until the red light starts flashing. Now press the button on the Plug until the red light starts flashing. After a few seconds, both the light on the plug and the one on the stick should flash green a few times. Your Hexabus devices are now paired and able to commuincate with each other.
 
 ![hexabus pairing device](images/pairing_device.jpg)
 
