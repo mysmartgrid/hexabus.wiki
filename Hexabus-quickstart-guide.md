@@ -6,7 +6,11 @@ This guide mainly deals with setting up your Hexabus so that it's directly conne
 
 Put your USB stick into your PC. It may take a few seconds until the lights start flashing. When the green light is on constantly, the stick is ready.
 
-The stick will provide your PC with a network interface named usb0. Just type `ifconfig usb0 up` to activate it. Since the USB stick knows its own address, it should just work from now on. If you use an automatic network configuration tool (like NetworkManager which comes with Ubuntu), tell it not to try to get an IPv4 address on the interface, and set the IPv6 address configuration to manual. Choose an address prefix which you want to use (in the screenshot below, I used `caca`.), and enter the address which is printed on the USB stick into the address field of you NetworkManager, replacing `fe80` with your own prefix.
+The stick will provide your PC with a network interface named usb0. Just type `ifconfig usb0 up` to activate it. Since the USB stick knows its own address, it should just work from now on. If you use an automatic network configuration tool (like NetworkManager which comes with Ubuntu), tell it not to try to get an IPv4 address on the interface, and set the IPv6 address configuration to manual.
+
+Choose an address prefix which you want to use (in the screenshot below, I used `caca`.), and enter the address which is printed on the USB stick into the address field of you NetworkManager, replacing `fe80` with your own prefix. Under prefix, you should enter 64.
+
+If you set up your network through the command line interface, you should also add the global IP (the one with your prefix) to the interface.
 
 ![screenshot from networkmanager](images/networkmanager.png)
 
