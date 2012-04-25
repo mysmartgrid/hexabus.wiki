@@ -32,7 +32,7 @@ If you want to make your Hexabus device cooler and have added some hardware to i
 
 ## Broadcasting Values
 
-For now, each device should broadcast those of its values that may be of interest for other devices. The Hexabus Socket broadcasts its power measurement every 60+(rand()%60) seconds. This is done by the `value_broadcast` process. The main part of the process just handles the timers. A function named `send_packet` is called by the timer. This function uses `metering_get_power()` to get the current power consumption of the socket, and sends out a HXB_INFO packet to the link-local multicast address.
+For now, each device should broadcast those of its values that may be of interest for other devices. The Hexabus Socket broadcasts its power measurement every 60+(rand()%60) seconds (30+(rand()%30) for the Plugs given out at Electrocamp 2012.05). This is done by the `value_broadcast` process. The main part of the process just handles the timers. A function named `send_packet` is called by the timer. This function uses `metering_get_power()` to get the current power consumption of the socket, and sends out a HXB_INFO packet to the link-local multicast address.
 
 ## Reacting On Broadcasts
 
