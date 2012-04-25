@@ -26,23 +26,23 @@ From your PC, you can ping the Plugs by entering the command `ping6 -Iusb0 fe80:
 
 In order to use global IPv6 addresses, you have to install the router advertisement daemon radvd. It should be in your distro's packet manager. Set up the configuration file `/etc/radvd.conf` with the following content:
 
-  interface usb0
-  {
-    AdvSendAdvert on;
-    AdvLinkMTU 1280;
-    AdvCurHopLimit 128;
-    AdvReachableTime 360000;
-    MinRtrAdvInterval 100;
-    MaxRtrAdvInterval 150;
-    AdvDefaultLifetime 200;
-    prefix caca::/64
+    interface usb0
     {
-      AdvOnLink on;
-      AdvAutonomous on;
-      AdvPreferredLifetime 4294967295;
-      AdvValidLifetime 4294967295;
+      AdvSendAdvert on;
+      AdvLinkMTU 1280;
+      AdvCurHopLimit 128;
+      AdvReachableTime 360000;
+      MinRtrAdvInterval 100;
+      MaxRtrAdvInterval 150;
+      AdvDefaultLifetime 200;
+      prefix caca::/64
+      {
+        AdvOnLink on;
+        AdvAutonomous on;
+        AdvPreferredLifetime 4294967295;
+        AdvValidLifetime 4294967295;
+      };
     };
-  };
 
 See the line `prefix caca::/64`? Replace the `caca` with the prefix you chose earlier. Now start `radvd` (just enter `sudo radvd` or use some startup script, probably your radvd package came with one).
 
