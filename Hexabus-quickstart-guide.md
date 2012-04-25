@@ -20,11 +20,11 @@ Now pair your Hexabus Plugs with your USB stick. To do this, press the button on
 
 All Plugs paired to the same stick can also communicate amongst each other.
 
-From your PC, you can ping the Plugs by entering the command `ping6 -Iusb0 fe80::...` (enter the address printed on the bottom of the plug). The `fe80::...`-addresses are link-local addresses. As long as you don't use `radvd`, you can only use those. The problem with them is that you always have to specify an interface when using a link-local address (that's what the `-Iusb0` is for).
+From your PC, you can ping the Plugs by entering the command `ping6 -Iusb0 fe80::...` (enter the address printed on the bottom of the plug). The `fe80::...`-addresses are link-local addresses. As long as you don't use radvd, you can only use those. The problem with them is that you always have to specify an interface when using a link-local address (that's what the `-Iusb0` is for).
 
 ## Set up radvd
 
-In order to use "real" IPv6 addresses, you have to install the router advertisement daemon radvd. It should be in your Distro's packet manager. Set up the configuration file `/etc/radvd.conf` with the following content:
+In order to use global IPv6 addresses, you have to install the router advertisement daemon radvd. It should be in your distro's packet manager. Set up the configuration file `/etc/radvd.conf` with the following content:
 
   interface usb0
   {
