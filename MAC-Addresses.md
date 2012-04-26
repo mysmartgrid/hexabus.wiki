@@ -6,9 +6,9 @@ Bernd (CC-B5-5A-0B-04-00 .. -FF)
 * CC-B5-5A-0B-04-CB-00-00: Hexapong Board
 * CC-B5-5A-0B-04-CB-00-01: Hexapong Player 1
 * CC-B5-5A-0B-04-CB-00-02: Hexapong Player 2
-
 * CC-B5-5A-0B-04-DE-00-00: Demo Schalter
 * CC-B5-5A-0B-04-DE-00-01: Rolladen Board (Freddi)
+* CC-B5-5A-0B-04-F1: IR-Sensor Box (Freddi)
 * CC-B5-5A-0B-04-5B-00-00: Presence Detector (Simon)
 * CC-B5-5A-0B-04-5B-00-01: Treppenhauslicht (Simon)
 * CC-B5-5A-0B-04-04-0F-00: Bastelboard Bernd Bootloaderexperiment
