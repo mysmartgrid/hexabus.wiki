@@ -52,7 +52,7 @@ Now you should be able to ping your plugs with the global IP addresses. Just ent
 
 You can now use `hexaswitch` to communicate with your plugs.
 
-If you have compiled and installed hexaswitch correctly, just enter hexaswitch to see what it can do. Here are some examples (assuming caca::50:c4ff:fe08:800e is the address of my socket):
+If you have compiled and installed hexaswitch correctly, just enter `hexaswitch` to see what it can do. Here are some examples (assuming caca::50:c4ff:fe08:800e is the address of my socket):
 
 * To activate a socket's power, enter `hexaswitch caca::50:c4ff:fe08:800e on`. You can switch it off with the command `hexaswitch caca::50:c4ff:fe08:800e off`.
 * To find out how much power is drawn from a socket, enter `hexaswitch caca::50:c4ff:fe08:800e power`.
@@ -61,10 +61,14 @@ There is much more you can do. The features of Hexabus devices are reflected in 
 
 hexalog is a tool which logs Hexabus events to an SQLite database. For instance, you can use it to record the power consumption of a particular appliance connected to a Hexabus Plug+, or to log when a button was pressed.
 
+To set up hexalog you need to install libklio first. TODO: document where to get it. 
+After you installed libklio you can set up a SQLite database for storing the logged readings. To do this, type `klio-store create data.db` where `data.db` is the name your database will have.
+Now you have a database where hexalog can write to. Start hexalog by running `./hexalog data.db`
+
 TODO TODO TODO~~~ (How to setup hexalog and how to plot nice graphs with it. dome and ravinrabbid know more about this)
 
 ## The Webinterface
 
-If you want to program your Plug to do things on its own, you can use the webinterface. Just enter the IP address of your Plug into your web browser. Make sure to use the global one, link-local addresses don't work in most web browsers. And enclose it in square brackets (`[` and `]`) so that the browser knows it's an IP address and doesn't want to google it for you. (It should look something like http://[caca::50:c4ff:fe08:800e]` now.
+If you want to program your Plug to do things on its own, you can use the webinterface. Just enter the IP address of your Plug into your web browser. Make sure to use the global one, link-local addresses don't work in most web browsers. And enclose it in square brackets (`[` and `]`) so that the browser knows it's an IP address and doesn't want to google it for you. (It should look something like `http://[caca::50:c4ff:fe08:800e]` now.
 
 From there, you can program your Plug to automatically do things with a state machine. Please refer to [[State Machines]] and [[Example State Machines]] on how to do this.
