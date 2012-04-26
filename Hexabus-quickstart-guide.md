@@ -65,6 +65,9 @@ To set up hexalog you need to install libklio first. TODO: document where to get
 After you installed libklio you can set up a SQLite database for storing the logged readings. To do this, type `klio-store create data.db` where `data.db` is the name your database will have.
 Now you have a database where hexalog can write to. Start hexalog by running `./hexalog data.db`
 
+To retrieve your data from the database, you can use `klio-sensor`. `klio-sensor list data.db` will list all sensors available in the database. Note the sensor ID which comprises of <IPv6 address>-<interface><sensor ID>. For example: `fe80::50:c4ff:fe04:8009%usb0-3`.
+Via the command `klio-sensor dump test.db fe80::50:c4ff:fe04:8009%usb0-3` you get the readings along with the according time stamps. Write this output to a file to plot it using gnuplot, matlab, octave, excel or something else according to your personal preference. TODO: elaborate octave.
+
 TODO TODO TODO~~~ (How to setup hexalog and how to plot nice graphs with it. dome and ravinrabbid know more about this)
 
 ## The Webinterface
