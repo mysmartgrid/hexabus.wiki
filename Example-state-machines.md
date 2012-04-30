@@ -1,3 +1,11 @@
+***
+*Not all of these have been ported to the string representation that's being used in the web interface. Some are still C code. If you know what you're doing, you can paste that code into state_machine.c for now, or somewhere else where it gets executed once. But since there is some restructuring pending for the state machine code, memory layout may change and they might stop working in a future development firmware.*
+
+*The examples which are in C are mostly for custom hardware anyway, so chances are if you build something where you'd need one of those, you have to customize it anyway.*
+
+**If you make your own useful state machines, feel free to post them here.**
+***
+
 ### Hexapush switched Hexabusplug
 
 The plug toggles when broadcasts with EID 25 and value 1 from the sourceIP are received.
@@ -517,3 +525,4 @@ Parsed State Machine:
 A staircase lighting which turns on the light between 7pm and 7am, while the presence detector is triggered. Parsed State Machine:
      
     -00000000000000000000000000000000.0.4.129.19.00000000000000000000000000000000.0.4.1.19.00000000000000000000000000000000.0.4.1.7.00000000000000000000000000000000.0.4.129.7.00000000000000000000000000000000.26.2.0.1.00000000000000000000000000000000.26.2.0.0..-1.4.1.1.1.3.3.2.4.1.1.1.3.3.3.5.1.1.0.1.1.0.0.0.0.0.1.1.0.2.0.0.0.2.2.1.1.0.0.0.2.2.2.3.0.0.0.0.0..
+
