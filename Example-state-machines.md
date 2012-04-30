@@ -6,6 +6,19 @@
 **If you make your own useful state machines, feel free to post them here.**
 ***
 
+### Master-Slave-Switch
+The "master" is a Hexabus Plug+ which broadcasts its power measurement.
+
+To make the system react more quickly, I modified the Plug+'s firmware to broadcast its power meter reading every 8 seconds (instead of the default 30 or 60). If you want to do this, you have to change the `VALUE_BROADCAST_AUTO_INTERVAL` in hexabus_config.h
+
+I set the "on" threshold to 10W and the "off" threshold to 40W so that the "slave" reacts more quickly. This becomes a problem if the Master draws *between* 10 and 40W. If that's the case, "on" and "off" threshold should be set to the same value, making the system somewhat slower, but more reliable. (Change the 40 and the 10 in the string to something like 25 both)
+
+Here's the state machine for the "slave". Of course you can have as many "slave" Plugs as you like, just give them all the same state machine. My "master"-Plug+'s IP is fe80::50:c4ff:fe04:8218 here, change it to the IP of your own Plug+
+
+    -fe800000000000000050c4fffe048218.2.3.3.40.fe800000000000000050c4fffe048218.2.3.2.10..-0.0.1.1.0.0.0.0.1.1.1.1.0.0..
+
+You should also give the master a state machine which switches the power on when it's plugged in, or just set the default state of the relay to on, so that the master plug is always powered.
+
 ### Time Switch
 A Simple time switch, that only responds to packets of a hexapush button between 5pm and 7am.
 Parsed State Machine:
