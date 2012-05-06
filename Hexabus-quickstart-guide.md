@@ -52,7 +52,7 @@ Now you should be able to ping your plugs with the global IP addresses. Just ent
 
 You can now use `hexaswitch` to communicate with your plugs.
 
-If you have compiled and installed hexaswitch correctly, just enter `hexaswitch` to see what it can do. Here are some examples (assuming caca::50:c4ff:fe08:800e is the address of my socket):
+If you have [[compiled and installed hexaswitch|Compiling and installing hexaswitch]] correctly, just enter `hexaswitch` to see what it can do. Here are some examples (assuming caca::50:c4ff:fe08:800e is the address of my socket):
 
 * To activate a socket's power, enter `hexaswitch caca::50:c4ff:fe08:800e on`. You can switch it off with the command `hexaswitch caca::50:c4ff:fe08:800e off`.
 * To find out how much power is drawn from a socket, enter `hexaswitch caca::50:c4ff:fe08:800e power`.
