@@ -2,7 +2,7 @@
 
 The hexatools depend on the sqlite3 and boost libraries. You have to install them. In the case of boost, you need at least boost version 1.46.1 because the boost filesystem library [(see boost documentation)](http://www.boost.org/doc/libs/1_46_1/libs/filesystem/v3/doc/index.htm). 
 
-In addition, you need to have g++, make and cmake installed.
+In addition, you need to have g++, make and cmake installed. Since Ubuntu 12.04, all relevant libraries are available in this distribution.
 
 ## Linux
 
