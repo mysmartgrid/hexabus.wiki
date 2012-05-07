@@ -6,18 +6,18 @@ In addition, you need to have g++, make and cmake installed. Since Ubuntu 12.04,
 
 ## Linux
 
-        # Install prerequisites as described above, i.e.
-        sudo apt-get install libboost-all-dev sqlite3-dev cmake
-        git clone https://github.com/mysmartgrid/libklio.git
-        cd libklio
-        make
-        make install
+    # Install prerequisites as described above, i.e.
+    sudo apt-get install libboost-all-dev sqlite3-dev cmake
+    git clone https://github.com/mysmartgrid/libklio.git
+    cd libklio
+    make
+    make install
 
-        cd ..
-        git clone https://github.com/mysmartgrid/hexabus.git
-        cd hexabus/hostsoftware
-        make
-        make install
+    cd ..
+    git clone https://github.com/mysmartgrid/hexabus.git
+    cd hexabus/hostsoftware
+    make
+    make install
 
 
 ## Mac OS X
