@@ -9,7 +9,7 @@ In addition, you need to have g++, make and cmake installed. Since Ubuntu 12.04,
 ## Linux
 
     # Install prerequisites as described above, i.e.
-    sudo apt-get install libboost-all-dev sqlite3-dev cmake
+    sudo apt-get install git make g++ libboost-all-dev sqlite3-dev cmake
     git clone https://github.com/mysmartgrid/libklio.git
     cd libklio
     make
