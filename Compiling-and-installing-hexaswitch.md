@@ -13,13 +13,13 @@ In addition, you need to have g++, make and cmake installed. Since Ubuntu 12.04,
     git clone https://github.com/mysmartgrid/libklio.git
     cd libklio
     make
-    make install
+    sudo make install
 
     cd ..
     git clone https://github.com/mysmartgrid/hexabus.git
-    cd hexabus/hostsoftware
+    cd hexabus/hostsoftware/hexaswitch
     make
-    make install
+    sudo make install
 
 
 ## Mac OS X
@@ -31,6 +31,6 @@ In addition, you need to have g++, make and cmake installed. Since Ubuntu 12.04,
 	make install
 	cd ..
 	git clone https://github.com/mysmartgrid/hexabus.git
-	cd hexabus/hostsoftware
+	cd hexabus/hostsoftware/hexaswitch
 	make
 	make install
