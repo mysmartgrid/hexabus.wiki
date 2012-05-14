@@ -2,11 +2,12 @@
     |===========================================================================|
     | 0     | UINT32    | 0x03 | Hexabus device descriptor         | R          |
     | 1     | BOOL      | 0x01 | HexabusPlug relay                 | RW         |
-    | 2     | UINT32    | 0x03 | HexabusPlug+ power meter          | R          |
+    | 2     | UINT32    | 0x03 | HexabusPlug+ power meter (W)      | R          |
     | 3     | FLOAT     | 0x05 | Temperature sensor (°C)           | R          |
     | 4     | BOOL      | 0x01 | internal Button (on board / plug) | R*         |
     | 5     | FLOAT     | 0x05 | Humidity sensor (%r.h.)           | R          |
     | 6     | FLOAT     | 0x05 | Barometric pressure sensor (hPa)  | R          |
+    | 7     | FLOAT     | 0x05 | HexabusPlug+ energy meter (kWh)   | R**        |
     | 23    | UINT8     | 0x02 | Window shutter                    | RW         |
     | 24    | UINT8     | 0x02 | Hexapush pressed buttons          | R          |
     | 25    | UINT8     | 0x02 | Hexapush clicked buttons          | R          |
@@ -18,3 +19,4 @@
     |===========================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
+**) Currently resets when power is lost; Planned: Make permanent, but resettable through WRITE command
