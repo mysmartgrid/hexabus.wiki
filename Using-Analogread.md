@@ -10,10 +10,8 @@ Set **ANALOGREAD_PIN**  to the pin you connect your device.
 
 Set **ANALOGREAD_MULT** to a multiplicator you want to apply to the measured value. The ADC measures a value between 0 and 1023, where 0 is 0V and 1023 is the supply voltage. Which means if you want to have the value in volts and your supply voltage is 2.5V, set the multiplicator to 2.5/1024 = 0024414062.
 
-Set **ANALOGREAD_EID** to the EID the measured value should be available as. (Refer [[Currently used EIDs]]).
-
 ### 3. Use it.
-The value can now be accessed directly via the configured EID or broadcast periodically using the auto broadcast feature of value_broadcast.
+The value can now be accessed directly via EID 22 or broadcast periodically using the auto broadcast feature of value_broadcast.
 
 
 
