@@ -27,6 +27,8 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-08 (CC-B5-5A-0B-02-08): I2C Feuchtigkeitssensor + Türkontakt
 * 02-B5-5A-FF-FE-0B-02-09 (CC-B5-5A-0B-02-09): I2C Feuchtigkeitssensor (Für Außeneinsatz)
 * 02-B5-5A-FF-FE-0B-02-0A (CC-B5-5A-0B-02-0A): kombinierter I2C Feuchtigkeits- und Drucksensor
+* 02-B5-5A-FF-FE-0B-02-0B (CC-B5-5A-0B-02-0B): Messe
+* 02-B5-5A-FF-FE-0B-02-0C (CC-B5-5A-0B-02-0C): Messe
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
