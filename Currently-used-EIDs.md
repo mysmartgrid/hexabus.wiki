@@ -8,6 +8,7 @@
     | 5     | FLOAT     | 0x05 | Humidity sensor (%r.h.)           | R          |
     | 6     | FLOAT     | 0x05 | Barometric pressure sensor (hPa)  | R          |
     | 7     | FLOAT     | 0x05 | HexabusPlug+ energy meter (kWh)   | R+         |
+    | 22    | FLOAT     | 0x05 | Analogread                        | R          |
     | 23    | UINT8     | 0x02 | Window shutter                    | RW         |
     | 24    | UINT8     | 0x02 | Hexapush pressed buttons          | R          |
     | 25    | UINT8     | 0x02 | Hexapush clicked buttons          | R          |
