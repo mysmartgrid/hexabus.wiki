@@ -5,7 +5,7 @@ EID 8 also gives the kWh in float, but can be reset by writing an arbitrary floa
 
 In order to persistently store the energy metering values in the EEPROM (in case of a power outage or should the Plug+ be unplugged), you need to make some hardware modifications.
 
- * Cut the trace going from IC2(the microcontroller)'s pin 43 to R5 (on the dev-boards, R5 is missing, so the trace goes to T1 - cut it anyway). **This disables the ability to toggle the relay** but the analog input is needed for the comparator monitoring the supply voltage.
+ * Cut the trace going from IC2(the microcontroller)'s pin 43 to R5 (on the dev-boards, R5 is missing, so the trace goes to T1 - cut it anyway). **This disables the ability to toggle the relay** but the analog pin is needed for the comparator monitoring the supply voltage.
  * Put an additional 470µF capacitor in parallel to C10.
  * Put a voltage divider with 1kOhm / 8.2kOhm in parallel to the Capacitor (the smaller resistor to ground, the larger one to the supply voltage). Connect the center of the voltage divider to pin 43 of IC2.
 
