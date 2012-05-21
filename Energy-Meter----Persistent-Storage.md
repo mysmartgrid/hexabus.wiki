@@ -9,7 +9,11 @@ In order to persistently store the energy metering values in the EEPROM (in case
  * Put an additional 470µF capacitor in parallel to C10.
  * Put a voltage divider with 1kOhm / 8.2kOhm in parallel to the Capacitor (the smaller resistor to ground, the larger one to the supply voltage). Connect the center of the voltage divider to pin 43 of IC2.
 
-TODO TODO TODO Schmatic / Photo!
+Here's a schematic. The green part are the additions described above:
+![Schematic of the power supply modification](https://github.com/mysmartgrid/hexabus/wiki/images/power_supply_mod_schematic.png)
+
+It could look something like this:![Photo of the power supply modification](https://github.com/mysmartgrid/hexabus/wiki/images/power_supply_mod.jpg)
+The big capacitor has been soldered directly to the pads of C10, in parallel to it. The voltage divider is soldered to the pins of the capacitor. Notice the wire going down to the board in the center of the voltage divider. On a newer Hexabus Plug+, this has to be put a bit further down because of R5, which is missing on the board in the photo. The trace between the added wire and T1 has been cut. On a board with R5 installed, the cut needs to be between the microcontroller and R5.
 
 The capacitor keeps the board running for a short time even when the power is out. The voltage divider breaks the voltage from the rectifier (somewhere between 10 and 15V in normal operation) down to something the microcontroller can handle. Pin 43 is used for the analog comparator, where the voltage from the voltage divider is compared to the internal bandgap voltage (~1.1V). The values of the resistors are chosen so that the divided voltage drops below the reference voltage when the supply voltage goes below approximately 10V. This triggers the analog comparator interrupt, which has the eeprom write code in its interrupt routine.
 
