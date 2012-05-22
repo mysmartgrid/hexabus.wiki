@@ -4,6 +4,7 @@ Bernd:
 * 5 Plugs
 * 4 Plug+
 * 2 Prototyping Boards
+* 2 Sonstige: Plug Vorserienmodell und Unterteil von Plug-Vorserienmodell mit Prototyping Board drin
 
 Dominik:
 
