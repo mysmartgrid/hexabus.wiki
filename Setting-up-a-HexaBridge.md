@@ -1,4 +1,5 @@
-# Using Bridge-Utils (Recommended)
+## Using Bridge-Utils (Recommended)
+
 Combining two (or more) broadcast domains can be established fairly simple by using [bridge-utils](http://www.linuxfoundation.org/collaborate/workgroups/networking/bridge).
 _Note: Bridging with a wireless network is not always possible, as drivers restrict the cards. However, if you are using an openwrt router, this should be no problem._
 
@@ -20,7 +21,7 @@ Now add the interfaces to the bridge:
 
 and your bridge should work just fine.
 
-# Using HexaBridge
+## Using HexaBridge
 After compiling, hexabridge can be started with
 
     ./hexabridge <IPv6 of interface1>%<interface> ... 
