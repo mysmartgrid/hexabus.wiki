@@ -63,6 +63,7 @@ Applications
 * [[Hexabus temperature sensor]]
 * [[Reading switch like devices using hexapush]]
 * [[Switching things using hexonoff]]
+* [[Using a S0 meter]]
 * [[Using the Presence Detector]]
 * [[Using Analogread]]
 * [[Using libhexabus]]
