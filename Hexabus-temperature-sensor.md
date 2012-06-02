@@ -9,7 +9,7 @@ It's rather simple to fit a temperature sensor to a hexabus plug. Based on the w
 
 ## How to
 * Find the header ST1 on the Hexabus-LV board, we'll be using the pins 7, 9, 10.
-  * pin 7 is PD6, this is where the DQ pin (2) of the DS18S20 goes
+  * pin 7 is PA6 (pin 31 at the microcontroller), this is where the DQ pin (2) of the DS18S20 goes
   * pin 9 is GND, connect this to pin 3  of the DS18S20
   * pin 10 is VCC, connect this to pin 1 of the DS18S20
 * Check out the branch "development".
