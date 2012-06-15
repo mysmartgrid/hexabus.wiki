@@ -34,4 +34,6 @@ Simon:
 
 * 1 USB Stick
 * 2 Plugs
-* 2 Prototyping Boards
+* 2 Prototyping Board
+
+* 1 Stick (mit "neuer" FW) an Lurschi rausgegeben zum Probieren
