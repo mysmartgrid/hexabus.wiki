@@ -3,10 +3,15 @@ The firmware in the bl-energymeter branch has two additional endpoints enabled:
 EID 7 gives the kWh in float. It is not resettable.
 EID 8 also gives the kWh in float, but can be reset by writing an arbitrary float value to the endpoint.
 
-In order to persistently store the energy metering values in the EEPROM (in case of a power outage or should the Plug+ be unplugged), you need to make some hardware modifications.
+The branch bl-energy-persistent2 contains a firmware version which can persistently (over power loss) store the amount of energy to the EEPROM. It has an option called `METERING_ENERGY_PERSISTENT` in the `hexabus_config.h` which enables the feature. To save EEPROM write cycles, the value is _only_ written when the board powers down.
 
-_First the board was modified to 3.3V supply voltage. This should not be needed and in fact should be counterproductive since a higher supply voltage means a higher power consumption. But for some reason I have not been able to pinpoint yet it **does not work with a 2.5V board.** In fact, a 2.5V board I tried to modify seems to be broken right now._
+To detect a power outage, you **have to make some hardware modifications** to the board.
 
+__Note:__ The code and the hardware modifications are **experimental!**
+
+Also note that when modifying the board, you will disable the capability to switch the Hexabus Plug's relay off. This is because the Microcontroller pin used to toggle the relay is also the input of the internal analog comparator, which we need.
+
+ * Modify the board to 3.3V internal supply voltage as described [[here|Supply modification the Low Voltage board]].
  * Cut the trace going from IC2(the microcontroller)'s pin 43 to R5 (on the dev-boards, R5 is missing, so the trace goes to T1 - cut it anyway). **This disables the ability to toggle the relay** but the analog pin is needed for the comparator monitoring the supply voltage.
  * Put an additional 470µF capacitor in parallel to C10.
  * Put a voltage divider with 1kOhm / 8.2kOhm in parallel to the Capacitor (the smaller resistor to ground, the larger one to the supply voltage). Connect the center of the voltage divider to pin 43 of IC2.
@@ -21,6 +26,6 @@ The capacitor keeps the board running for a short time even when the power is ou
 
 Between the firing of the interrupt and the supply voltage of IC2 (what comes out of IC3) dropping we have about 150-160ms to go, even with a LED on. So we have enough time to write some values to the EEPROM. In a test without LEDs on 50 to 60 bytes could be written to the EEPROM before the microcontroller shut down.
 
-After modifying the hardware, you can activate the METERING_ENERGY_PERSISTENT setting in your hexabus_config.h
+After modifying the hardware, you can activate the `METERING_ENERGY_PERSISTENT` setting in your `hexabus_config.h`
 
-Then the metering value should be written to the EEPROM every time the power is turned off.
+Then the metering value will be written to the EEPROM every time the power is turned off, and restored when the power comes back on.
