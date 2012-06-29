@@ -5,7 +5,7 @@ Bernd (CC-B5-5A-0B-04-00 .. -FF)
 * CC-B5-5A-0B-04-CA-80-CA: Experimentierboard
 * CC-B5-5A-0B-04-CB-00-00: Hexapong Board
 * CC-B5-5A-0B-04-CB-00-01: Hexapong Player 1
-* CC-B5-5A-0B-04-CB-00-02: Hexapong Player 2
+* CC-B5-5A-0B-04-F4: Hexapong Player 2
 * CC-B5-5A-0B-04-DE-00-00: Demo Schalter
 * CC-B5-5A-0B-04-DE-00-01: Rolladen Board (Freddi)
 * CC-B5-5A-0B-04-F1: IR-Sensor Box (Freddi)
