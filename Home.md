@@ -64,6 +64,7 @@ Applications
 * [[Reading switch like devices using hexapush]]
 * [[Switching things using hexonoff]]
 * [[Using a S0 meter]]
+* [[Energy Meter -- Persistent Storage]]
 * [[Using the Presence Detector]]
 * [[Using Analogread]]
 * [[Using libhexabus]]
