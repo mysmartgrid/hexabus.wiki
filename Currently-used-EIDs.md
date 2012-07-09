@@ -1,23 +1,27 @@
-    | EID   | DataType (in Hex)| Description                       | Read/Write |
-    |===========================================================================|
-    | 0     | UINT32    | 0x03 | Hexabus device descriptor         | R          |
-    | 1     | BOOL      | 0x01 | HexabusPlug relay                 | RW         |
-    | 2     | UINT32    | 0x03 | HexabusPlug+ power meter (W)      | R          |
-    | 3     | FLOAT     | 0x05 | Temperature sensor (°C)           | R          |
-    | 4     | BOOL      | 0x01 | internal Button (on board / plug) | R*         |
-    | 5     | FLOAT     | 0x05 | Humidity sensor (%r.h.)           | R          |
-    | 6     | FLOAT     | 0x05 | Barometric pressure sensor (hPa)  | R          |
-    | 7     | FLOAT     | 0x05 | HexabusPlug+ energy meter (kWh)   | R+         |
-    | 22    | FLOAT     | 0x05 | Analogread                        | R          |
-    | 23    | UINT8     | 0x02 | Window shutter                    | RW         |
-    | 24    | UINT8     | 0x02 | Hexapush pressed buttons          | R          |
-    | 25    | UINT8     | 0x02 | Hexapush clicked buttons          | R          |
-    | 26    | UINT8     | 0x02 | Presence detector                 | RW         |
-    | 27    | UINT8     | 0x02 | Hexonoff set                      | RW         |
-    | 28    | UINT8     | 0x02 | Hexonoff toggle                   | RW         |
-    | 29    | FLOAT     | 0x05 | Lightsensor                       | R          |
-    | 30    | UINT32    | 0x03 | IR Receiver                       | R          |
-    |===========================================================================|
+    | EID   | DataType (in Hex)| Description                               | Read/Write |
+    |===================================================================================|
+    | 0     | UINT32    | 0x03 | Hexabus device descriptor                 | R          |
+    | 1     | BOOL      | 0x01 | HexabusPlug relay                         | RW         |
+    | 2     | UINT32    | 0x03 | HexabusPlug+ power meter (W)              | R          |
+    | 3     | FLOAT     | 0x05 | Temperature sensor (°C)                   | R          |
+    | 4     | BOOL      | 0x01 | internal Button (on board / plug)         | R*         |
+    | 5     | FLOAT     | 0x05 | Humidity sensor (%r.h.)                   | R          |
+    | 6     | FLOAT     | 0x05 | Barometric pressure sensor (hPa)          | R          |
+    | 7     | FLOAT     | 0x05 | HexabusPlug+ energy meter total (kWh)     | R+         |
+    | 8     | FLOAT     | 0x05 | HexabusPlug+ energy meter user resettable | R²         |
+    | 22    | FLOAT     | 0x05 | Analogread                                | R          |
+    | 23    | UINT8     | 0x02 | Window shutter                            | RW         |
+    | 24    | UINT8     | 0x02 | Hexapush pressed buttons                  | R          |
+    | 25    | UINT8     | 0x02 | Hexapush clicked buttons                  | R          |
+    | 26    | UINT8     | 0x02 | Presence detector                         | RW         |
+    | 27    | UINT8     | 0x02 | Hexonoff set                              | RW         |
+    | 28    | UINT8     | 0x02 | Hexonoff toggle                           | RW         |
+    | 29    | FLOAT     | 0x05 | Lightsensor                               | R          |
+    | 30    | UINT32    | 0x03 | IR Receiver                               | R          |
+    |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
-+) resets when power is lost (in current implementation)
+
++) resets when power is lost unless you [[modify the hardware|Energy-Meter----Persistent-Storage]]
+
+²) can be reset to zero by writing an arbitrary value to the endpoint.
