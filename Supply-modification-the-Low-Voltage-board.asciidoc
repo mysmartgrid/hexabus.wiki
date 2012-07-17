@@ -4,7 +4,7 @@ For power saving purpose the supply voltage inside the power socket is 2.5V. In 
 
 image::images/hexabus-lvboard-powermodification.jpg[Where to find the components to modify]
 
-Remove and replace **IC3** with **LP2985AIM5-3.3** by _National Semiconductor_.
-Remove and replace **R22**, **R24** with resistor **82Ω/0603/1%**.
+* Remove and replace **IC3** with **LP2985AIM5-3.3** by _National Semiconductor_.
+* Remove and replace **R22**, **R24** with resistor **82Ω/0603/1%** (or 560Ω/0603, read the note).
 
-
+**Note:** I 82Ω resistors are too small. The current through the LEDs would be 20mA (according to some online tool). The 3.3V regulator runs much hotter than the 2.5V version, and I think the increased LED current could be a reason for this. I tried 560Ω resistors and the board works fine.
