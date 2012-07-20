@@ -21,12 +21,11 @@ Now add the interfaces to the bridge:
 
 and your bridge should work just fine.
 
-## Using HexaBridge
-After compiling, hexabridge can be started with
+### Known issues
 
-    ./hexabridge <IPv6 of interface1>%<interface> ... 
+At the moment it is not possible to bridge unicast packets. This is most likely because the USB-Stick does not listen for all incoming packets or, in other words, it is not in promiscuous mode. However, if set to promiscuous mode manually, the stick will stop sending packages over wireless, so this is not an option.
 
-For example, for bridging between usb0 and wlan0:
+A solution would be to set the stick in some kind of "master" mode in which all packets are received and sent at the same time. However, this is a bit complicated as the code seems to excludes this behaviour by design.
 
-    ./hexabridge fe80::1319:8a2e:0370:7344%wlan0 fe80::1673:1856:de59:d%usb0.
+Another possible solution is to use two USB Sticks for bridging. However setting this up will be painful, as the pan IDs have to be synchronized and the bridge behaviour in this scenario is quite complicated.
 
