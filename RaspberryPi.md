@@ -36,7 +36,7 @@ You can follow the instructions of [Robin](http://blog.rtwilson.com/how-to-set-u
 Then, edit /etc/service to add the services you want unter daemontool's supervision. I added a directory hexalog:
 
     $ mkdir /etc/service/hexalog
-    $ cat <<__EOF__ > ~/etc/run-my-daemon/run
+    $ cat <<__EOF__ > /etc/service/hexalog/run
     #!/bin/sh
     exec hexalog -s <STOREFILE> 2>&1 
     __EOF__
@@ -46,3 +46,23 @@ Then, edit /etc/service to add the services you want unter daemontool's supervis
 And for continuous logging:
 
     $ mkdir /etc/service/hexalog/log
+    $ cat <<__EOF__ > /etc/service/hexalog/run
+    #!/bin/sh
+    exec multilog t /var/log/hexalog
+    __EOF__
+    $ chmod +x /etc/service/hexalog/log/run
+    $ mdir -p /var/log/hexalog
+
+Then, you can start the hexalog service using 
+
+    $ svc -u /etc/service/hexalog
+
+For each process, the daemontools fork a supervisor, which takes care of restarting the service in case of failures. The process list looks like this:
+
+    $ ps faxu
+    22536  0.0  0.2   1720   532 ?        Ss   15:51   0:00 /bin/sh /usr/bin/svscanboot
+    22538  0.0  0.1   1672   372 ?        S    15:51   0:00  \_ svscan /etc/service
+    22688  0.0  0.1   1512   324 ?        S    16:25   0:00      \_ supervise hexalog
+    23410  0.2  0.8   4920  2240 ?        S    16:35   0:00      |   \_ hexalog -s /scratch/itwm.db
+    22689  0.0  0.1   1512   324 ?        S    16:25   0:00      \_ supervise log
+    23408  0.0  0.1   1524   312 ?        S    16:35   0:00          \_ multilog t /var/log/hexalog
