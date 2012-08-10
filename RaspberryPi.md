@@ -28,3 +28,21 @@ It is straighforward to use the RPi as a data logger. The hexaswitch package pro
 ### TODO: Basic usage
 
 ### Using the Daemontools to run hexalog automatically
+
+You can follow the instructions of [Robin](http://blog.rtwilson.com/how-to-set-up-a-simple-service-to-run-in-the-background-on-a-linux-machine-using-daemontools/) to get the daemontools up and running. In short:
+
+    $ apt-get install daemontools daemontools-run
+
+Then, edit /etc/service to add the services you want unter daemontool's supervision. I added a directory hexalog:
+
+    $ mkdir /etc/service/hexalog
+    $ cat <<__EOF__ > ~/etc/run-my-daemon/run
+    #!/bin/sh
+    exec hexalog -s <STOREFILE> 2>&1 
+    __EOF__
+    $ chmod 1755 /etc/service/hexalog
+    $ chmod +x /etc/service/hexalog/run
+
+And for continuous logging:
+
+    $ mkdir /etc/service/hexalog/log
