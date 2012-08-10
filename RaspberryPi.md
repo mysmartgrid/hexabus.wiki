@@ -16,10 +16,10 @@ libklio is necessary for logging values. At the moment, you cannot compile the H
 
 The hexaswitch installation is similar to the libklio one:
 
-   $ git clone https://github.com/mysmartgrid/hexabus
-   $ cd hexabus/hostsoftware/hexaswitch
-   $ make release
-   $ dpkg -i build/hexaswitch-<VERSION>.deb
+    $ git clone https://github.com/mysmartgrid/hexabus
+    $ cd hexabus/hostsoftware/hexaswitch
+    $ make release
+    $ dpkg -i build/hexaswitch-<VERSION>.deb
 
 ## Use the Raspberry Pi as a data logger
 
