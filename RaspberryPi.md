@@ -66,3 +66,19 @@ For each process, the daemontools fork a supervisor, which takes care of restart
     23410  0.2  0.8   4920  2240 ?        S    16:35   0:00      |   \_ hexalog -s /scratch/itwm.db
     22689  0.0  0.1   1512   324 ?        S    16:25   0:00      \_ supervise log
     23408  0.0  0.1   1524   312 ?        S    16:35   0:00          \_ multilog t /var/log/hexalog
+
+The log file is then stored in /var/log/hexalog/current and rotated automatically:
+
+    $ tail /var/log/hexalog/current 
+    @4000000050251ede34f5461c Received a reading from fe80::ceb5:5a0b:200:0%usb0-3, value 25.0625
+    @4000000050251ee22a88fc14 Received a reading from fe80::b5:5aff:fe0b:20a%usb0-3, value 24.5438
+    @4000000050251eef113b9d0c Received a reading from fe80::b5:5aff:fe0b:20a%usb0-6, value 992.74
+
+The @4000.... foo is a TAI64N timestamp. To convert it to an human-readable format, you can do something like this:
+
+    $ tail /var/log/hexalog/current | tai64nlocal 
+    2012-08-10 16:48:45.608689500 Received a reading from fe80::2ce:4200:70:428f%usb0-3, value 23.4375
+    2012-08-10 16:48:57.333629500 Received a reading from fe80::b5:5aff:fe0b:20a%usb0-6, value 992.7
+    2012-08-10 16:48:59.737227500 Received a reading from fe80::ceb5:5a0b:200:0%usb0-3, value 25.125
+
+TAI64N timestamps are more exact than ordinary POSIX timestamps.
