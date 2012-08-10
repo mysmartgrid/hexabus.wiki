@@ -43,6 +43,8 @@ Then, edit /etc/service to add the services you want unter daemontool's supervis
     $ chmod 1755 /etc/service/hexalog
     $ chmod +x /etc/service/hexalog/run
 
+TODO: Use [setuidgid](http://cr.yp.to/daemontools/setuidgid.html) to drop privileges.
+
 And for continuous logging:
 
     $ mkdir /etc/service/hexalog/log
