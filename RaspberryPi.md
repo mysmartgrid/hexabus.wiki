@@ -53,7 +53,7 @@ And for continuous logging:
     exec multilog t /var/log/hexalog
     __EOF__
     $ chmod +x /etc/service/hexalog/log/run
-    $ mdir -p /var/log/hexalog
+    $ mkdir -p /var/log/hexalog
 
 Then, you can start the hexalog service using 
 
