@@ -48,7 +48,7 @@ TODO: Use [setuidgid](http://cr.yp.to/daemontools/setuidgid.html) to drop privil
 And for continuous logging:
 
     $ mkdir /etc/service/hexalog/log
-    $ cat <<__EOF__ > /etc/service/hexalog/run
+    $ cat <<__EOF__ > /etc/service/hexalog/log/run
     #!/bin/sh
     exec multilog t /var/log/hexalog
     __EOF__
