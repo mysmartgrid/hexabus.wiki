@@ -1,4 +1,9 @@
-`Currently this only applies to the fw-sm_upload branch!`
+***
+
+### **Currently this only applies to the fw-sm_upload branch!**
+
+***
+
 
 * Assemble your statemachine with `hbasm -i ../../examples/<hba file> -o output_file_name`
 
