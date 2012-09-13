@@ -39,7 +39,9 @@ The connection to the Hexabus world is made through `endpoint_access`. Here's wh
 
 * Add a `case` for your endpoint ID in `endpoint_get_datatype` returning the datatype of your endpoint.
 * Add a `case` for your endpoint ID in `endpoint_write`. This is executed when someone sends a WRITE packet for your endpoint, or when the state machine executes a switching rule changing your endpoint's value. Feel free to use events, function calls, or whatever you like. If your operation is too complicated, put it in a function somewhere else and call it from `endpoint_write`, so that the list of endpoint IDs doesn't get too cluttered. You can also use an error code if the write fails. The state machine (which is yet to be implemented) will recognize this. Also, make sure to check the `datatype` before actually executing the WRITE.
-* Add a case for your endpoint ID in `endpoint_read`. The code that's already there should pretty much explain how it's done.
+* Add a case for your endpoint ID in `endpoint_read`. The code that's already there should pretty much explain how it's done. Don't forget to add your endpoint to the device descriptor in the beginning of `endpoint_read`.
+* If your firmware already contains the fw_sm_control branch and your application needs initialisation and/or sets default values on boot, do this in a separate function and call it in `hexabus_bootstrap_init_apps` in hexabus_app_bootstrap.c. If your app uses a contiki process, start the process in `hexabus_bootstrap_start_processes`.
+
 
 If your endpoint is some kind of sensor then its reading might be of interest to other Hexabus devices on the network, you can broadcast its value if you want to.
 This is done via the `value_broadcast` process. Just set the variable "eid" declared at the top of `send_packet` to the eid you want to broadcast. If you want to broadcast multiple things, it might be best to adjust `send_packet` for now. In the future, `value_broadcast` might become more flexible. (If you want to write a better version yourself, feel free to contribute!)
