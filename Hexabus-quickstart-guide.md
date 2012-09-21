@@ -52,10 +52,10 @@ Now you should be able to ping your plugs with the global IP addresses. Just ent
 
 You can now use `hexaswitch` to communicate with your plugs.
 
-If you have [[compiled and installed hexaswitch|Compiling and installing hexaswitch]] correctly, just enter `hexaswitch` to see what it can do. Here are some examples (assuming caca::50:c4ff:fe08:800e is the address of my socket):
+If you have [[compiled and installed hexaswitch|Compiling and installing hexaswitch]] correctly, just enter `hexaswitch` to see what it can do. Here are some examples (assuming caca::50:c4ff:fe04:800e is the address of my socket):
 
-* To activate a socket's power, enter `hexaswitch on caca::50:c4ff:fe08:800e`. You can switch it off with the command `hexaswitch off caca::50:c4ff:fe08:800e`.
-* To find out how much power is drawn from a socket, enter `hexaswitch caca::50:c4ff:fe08:800e power`.
+* To activate a socket's power, enter `hexaswitch on caca::50:c4ff:fe04:800e`. You can switch it off with the command `hexaswitch off caca::50:c4ff:fe04:800e`.
+* To find out how much power is drawn from a socket, enter `hexaswitch caca::50:c4ff:fe04:800e power`.
 
 There is much more you can do. The features of Hexabus devices are reflected in endpoints. You can find out more about them by clicking through this wiki, particularly the pages [[New Hexabus Protocol]] and [[New Hexabus Packet Format]]. More details can be found in [this PDF](https://github.com/mysmartgrid/hexabus/wiki/resources/project_hexabus.pdf).
 
