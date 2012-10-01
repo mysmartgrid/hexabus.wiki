@@ -1,6 +1,6 @@
 Now that you have your shiny new Hexabus devices, you need to take some steps in order to set them up.
 
-This guide mainly deals with setting up your Hexabus so that it's directly connected to your Linux PC. If you want to use an OpenWRT router, please refer to the page [[Getting Started]] (which may be slightly out of date, so make sure to read this page here as well).
+This guide mainly deals with setting up your Hexabus so that it's directly connected to your Linux PC. If you want to use an OpenWRT router, please refer to the page [[Getting Started]] (which may be slightly out of date, so make sure to read this page here as well). Please note: There is no native Windows support for HexaBus devices at the moment. However, under [[HexaBus virtual machine]] a workaround using a virtual linux machine can be found.
 
 ## Set up your USB stick
 
