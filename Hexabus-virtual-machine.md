@@ -14,5 +14,4 @@ At the moment, Windows 7 is not directly supported by HexaBus. However, you can 
 
 * **Step 6:** Plug the HexaBus-USB-Stick into your PC or laptop and allow the virtual machine to use it, by clicking in the management bar of Virtual Box on the option „devices“ – „USB devices“ and then on HEXABUS Jackdaw 6LoWPAN Adaptor.
 
-Now, you have a linux environment on your pc which is independent from windows. Inside the virtual machine, please follow the instructions of the HexaBus-Quickstart-Guide 
-https://github.com/mysmartgrid/hexabus/wiki/Hexabus-quickstart-guide
+Now, you have a linux environment on your pc which is independent from windows. Inside the virtual machine, please follow the instructions of the [[Hexabus QuickStart Guide]].
