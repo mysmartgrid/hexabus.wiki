@@ -4,7 +4,7 @@ At the moment, Windows 7 is not directly supported by HexaBus. However, you can 
 
 * **Step 1:** In Windows 7, please install (as administrator) the [Oracle VM Virtual Box for Windows hosts](https://www.virtualbox.org/wiki/Downloads) software.
 
-* **Step 2:** Subsequently, please install [NOracle VM Virtual Box Extension Pack](https://www.virtualbox.org/wiki/Downloads) for USB support. 
+* **Step 2:** Subsequently, please install the [Oracle VM Virtual Box Extension Pack](https://www.virtualbox.org/wiki/Downloads) for USB support. 
 
 * **Step 3:** Please, download Ubuntu 12.04 LTS Desktop i386 (Desktop version) as an .iso file. 
 
