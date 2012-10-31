@@ -56,6 +56,7 @@ Programming
 * [[Hexabusprogramming]]
 * [[Hexabusplugjtagprogramming]]
 * [[Hexabusplugserialinterface]]
+* [Hexabus Hackers' Cheat Sheet](https://github.com/mysmartgrid/hexabus/wiki/resources/hhcs.pdf)
 
 Applications
 
