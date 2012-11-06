@@ -85,6 +85,13 @@ fine. It can be done with radvd alone, but radvd and the kernel produce some
 "interesting" artifacts in the process. Expect to see routes from the device
 to itself via itself if you go with radvd.
 
+In this configuration, controlling all plugs at once (using multicast) is not
+possible from the routing namespaces for every configuration checked here.
+This might be a limitation of mrd6; further tests in this direction might be
+needed. Since hexarouting devices are most likely to be small, embedded
+devices with no other purpose, and controlling all instances at once is
+seldomly useful, investigations are postponed for time being.
+
 ```
 # create a virtual ethernet device pair. move veth0 to usb0, veth1 to usb1
 # this pair of devices is connected by the kernel, via these devices we simulate the switch
