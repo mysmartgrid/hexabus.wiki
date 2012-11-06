@@ -9,6 +9,9 @@
     | 6     | FLOAT     | 0x05 | Barometric pressure sensor (hPa)          | R          |
     | 7     | FLOAT     | 0x05 | HexabusPlug+ energy meter total (kWh)     | R+         |
     | 8     | FLOAT     | 0x05 | HexabusPlug+ energy meter user resettable | RW²        |
+    | 9     | UINT8     | 0x02 | Statemachine control                      | RW         |
+    | 10    | BYTES     | 0x08 | Statemachine upload receiver              | W          |
+    | 11    | BOOL      | 0x01 | Statemachine upload ack/nack              | R          |
     | 22    | FLOAT     | 0x05 | Analogread                                | R          |
     | 23    | UINT8     | 0x02 | Window shutter                            | RW         |
     | 24    | UINT8     | 0x02 | Hexapush pressed buttons                  | R          |
@@ -18,6 +21,7 @@
     | 28    | UINT8     | 0x02 | Hexonoff toggle                           | RW         |
     | 29    | FLOAT     | 0x05 | Lightsensor                               | R          |
     | 30    | UINT32    | 0x03 | IR Receiver                               | R          |
+
     |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
