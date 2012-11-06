@@ -36,5 +36,12 @@ TODO: Integrate playground.hbc
 
 The compiler provides you with the following functions:
 1. You can check the syntax of a `.hbc`-file with `$ hbcomp playground.hbc`. If everything goes well, you will see no error messages. Since you did not request any output, no output files will be generated.
+
 2. In order to debug the state machine, a graphical representation is very helpful. You can use `$ hbcomp playground.hbc -g playground.dot` to generate a DOT file. The program `xdot` can display these files directly. The graph contains the corresponding line numbers in square brackets (`[]`)
+
+Now we will compile the program. Generate a build directory (`mkdir build`) and compile the state machine:
+
+    $ hbcomp playground.hbc -o build/playground_
+
+In the `build` directory, a file named `playground_lamp1.hba` was generated. The hexanode-based device just sends data and has no behavior, so no program was generated --- all devices that do not have write commands will not have a hba-file.
 
