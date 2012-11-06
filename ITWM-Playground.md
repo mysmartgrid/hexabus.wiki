@@ -34,5 +34,7 @@ TODO: Integrate playground.hbc
 
 ### Compiling the state machines
 
-
+The compiler provides you with the following functions:
+1. You can check the syntax of a `.hbc`-file with `$ hbcomp playground.hbc`. If everything goes well, you will see no error messages. Since you did not request any output, no output files will be generated.
+2. In order to debug the state machine, a graphical representation is very helpful. You can use `$ hbcomp playground.hbc -g playground.dot` to generate a DOT file. The program `xdot` can display these files directly. The graph contains the corresponding line numbers in square brackets (`[]`)
 
