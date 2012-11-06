@@ -76,7 +76,14 @@ ip address delete fd01::1/64 dev usb1
 
 ## Routing two hexabus networks into a switch
 
-Create a network namespace for usb0, and a separate namespace for usb1.
+Create a network namespace for usb0, and a separate namespace for usb1. In
+this test, we set explicit routes to the appropriate targets for simplicity.
+Larger installations would want to install a route advertisement for the
+specific hexabus network prefixes on the hexarouting devices, and, to connect
+them among each other, some form of dynamic routing. OSPF or similar should do
+fine. It can be done with radvd alone, but radvd and the kernel produce some
+"interesting" artifacts in the process. Expect to see routes from the device
+to itself via itself if you go with radvd.
 
 ```
 # create a virtual ethernet device pair. move veth0 to usb0, veth1 to usb1
@@ -88,7 +95,7 @@ ip link set dev usb0 up
 ip address add fd00::1/64 dev usb0
 ip link set veth0 up
 ip address add fd10::1/64 dev veth0
-# add a route to the other namespace
+# set route to usb1
 ip route add fd01::/64 via fd10::2
 
 # interface config for usb1
@@ -96,7 +103,7 @@ ip link set dev usb1 up
 ip address add fd01::1/64 dev usb1
 ip link set veth1 up
 ip address add fd10::2/64 dev veth1
-# add a route to the other namespace
+# set route to usb0
 ip route add fd00::/64 via fd10::1
 
 # in both namespaces, start mrd and radvd
