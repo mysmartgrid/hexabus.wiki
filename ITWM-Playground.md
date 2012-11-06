@@ -5,7 +5,7 @@ This page describes the setup of the ITWM playground. This page is currently jus
 
 # Software setup
 
-## Compiling state machines
+## Writing state machines
 The compiler resides in the `bl-hbcomp`. Check it out, then
 
     $ cd hostsoftware/hbc
@@ -21,5 +21,18 @@ The compiler needs several input files - lets create a project directory for the
     $ cd hexabus-playground
 
 In the first step, create a file `devices.hbh`: This file is a header that contains all the device definitions that are part of the playground:
+
+TODO: Integrate devices.hbh
+
+The file `endpoints.hbh` defines the "verbs" that are being used on the devices. It describes the actions that the state machine can refer:
+
+TODO: Integrate endpoints.hbh
+
+
+TODO: Integrate playground.hbc
+
+
+### Compiling the state machines
+
 
 
