@@ -8,13 +8,17 @@ Put your USB stick into your PC. It may take a few seconds until the lights star
 
 The stick will provide your PC with a network interface named usb0. Just type `ifconfig usb0 up` to activate it. Since the USB stick knows its own address, it should just work from now on. If you use an automatic network configuration tool (like NetworkManager which comes with Ubuntu), tell it not to try to get an IPv4 address on the interface, and set the IPv6 address configuration to manual.
 
-Choose an address prefix which you want to use (in the screenshot below, I used `caca`.), and enter the address which is printed on the USB stick into the address field of you NetworkManager, replacing `fe80` with your own prefix. Under prefix, you should enter 64.
-
-If you set up your network through the command line interface, you should also add the global IP (the one with your prefix) to the interface.
+Choose an address prefix which you want to use (`caca` is used in the instructions below) and enter the address which is printed on the USB stick into the address field of your NetworkManager, replacing the default prefix `fe80` with your own. Under prefix, you should enter 64.
 
 ![screenshot from networkmanager](images/networkmanager.png)
 
-Now pair your Hexabus Plugs with your USB stick. To do this, press the button on the stick with a Hexabus PairingDevice until the red light starts flashing. Now press the button on the Plug until the red light starts flashing. After a few seconds, both the light on the plug and the one on the stick should flash green a few times. Your Hexabus devices are now paired and ready to commuincate with each other.
+If you set up your network through the command line interface, you should also add the global IP (the one with your prefix) to the interface. Don't forget to replace the address with the one which is printed on the USB stick.
+
+    ifconfig usb0 add caca::50:c4ff:fe04:13/64
+
+
+
+Now pair your Hexabus Plugs with your USB stick. To do this, press the button on the stick with a Hexabus PairingDevice until the red light starts flashing. Now press the button on the Plug until the red light starts flashing. After a few seconds, both the light on the plug and the one on the stick should flash green a few times. Your Hexabus devices are now paired and ready to communicate with each other.
 
 ![hexabus pairing device](images/pairing_device.jpg)
 

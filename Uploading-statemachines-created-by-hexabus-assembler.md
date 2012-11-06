@@ -1,9 +1,9 @@
-***
+# Concept: Uploading via hexabus packets
 
-### **Currently this only applies to the fw-sm_control branch!**
+The state machine should be replaceable by using ordinary hexabus packets. The contition, transition and datetime-transition tables must be cut in small parts and transferred individually. A CRC-16 checksum is then computed (as for any hexabus packet). If the packet is valid, it can be written into the EEPROM and the next packet will be requested. If it is invalid, a retransmission is requested.
 
-***
 
+# The old, broken, ugly way
 
 * Assemble your statemachine with `hbasm -i <hba file> -o <output_file_name> -d <datatype_definition_file_name>`
 

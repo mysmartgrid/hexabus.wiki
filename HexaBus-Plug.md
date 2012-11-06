@@ -60,7 +60,7 @@ If you want to define a new Contiki process, please look at the existing ones in
 
 ### Related pages
 
- * Use the ``6switch`` commandline tools for controlling the plug remotely, see [[Hexabushostsoftware]].
+ * Use the ``hexaswitch`` commandline tools for controlling the plug remotely, see [[Hexabushostsoftware]].
  * For development and debugging, a serial interface is helpful, see [[HexabusPlugSerialInterface]]. 
  * The plug can be flashed using the JTAG interface, see [[HexabusPlugJtagProgramming]].
  * [[Supply modification the Low Voltage board]]
