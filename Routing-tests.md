@@ -16,6 +16,8 @@ You will often be asked to enter a new network namespace with a specific set of 
 # first, open a new terminal and create a new network namespace
 # you will need root privileges for this, add sudo as required
 unshare -n $SHELL
+# enable routing in the namespace
+echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
 # get the PID of the namespace, you will need this later
 echo $$
 
@@ -42,12 +44,14 @@ ip link set usb1 up
 ip address add fd00::1/64 dev br0
 radvd -d 5 -C bridge-direct.radvd &
 # reboot your plugs here
+# play around with the plug buttons, network sniffer, hexaswitch, ...
+
 # when done, stop radvd and delete the bridge
 ip link set dev br0 down
 brctl delbr br0
 ```
 
-Push the button of each plug and see whether the sent packet appears on the other plug.
+It turns out that all packets sent via the bridge are sent with the primary MAC address of the bridge, not with the MAC address of the device via which the packet will actually be transmitted. This makes bridging useful only for networks that do not need unicast control packets. Sending unicast packets to one of the attached Hexabus networks will work, but all other unicast packets will be sent to that same network as well - regardless of whether they were intended to be sent to that network or not. Because this drastically limits the usefulness of Hexabus, setups with more than one network per bridge are not considered viable.
 
 ## Routing Hexabus networks on a computer
 
@@ -63,7 +67,44 @@ ip address add fd01::1/64 dev usb1
 radvd -d 5 -C route-direct.radvd &
 mrd6 -f route-direct.mrd &
 
-# reboot plugs here
+# reboot plugs, play around, ...
+
+# when done, stop deamons and clean up interfaces
+ip address delete fd00::1/64 dev usb0
+ip address delete fd01::1/64 dev usb1
+```
+
+## Routing two hexabus networks into a switch
+
+Create a network namespace for usb0, and a separate namespace for usb1.
+
+```
+# create a virtual ethernet device pair. move veth0 to usb0, veth1 to usb1
+# this pair of devices is connected by the kernel, via these devices we simulate the switch
+ip link add type veth
+
+# interface config for usb0
+ip link set dev usb0 up
+ip address add fd00::1/64 dev usb0
+ip link set veth0 up
+ip address add fd10::1/64 dev veth0
+# add a route to the other namespace
+ip route add fd01::/64 via fd10::2
+
+# interface config for usb1
+ip link set dev usb1 up
+ip address add fd01::1/64 dev usb1
+ip link set veth1 up
+ip address add fd10::2/64 dev veth1
+# add a route to the other namespace
+ip route add fd00::/64 via fd10::1
+
+# in both namespaces, start mrd and radvd
+radvd -p$(mktemp -u) -d 5 -C bridge-routes.radvd &
+mrd6 -f route-direct.mrd &
+
+# reboot plugs, play around, ...
+
 # when done, stop deamons and clean up interfaces
 ip address delete fd00::1/64 dev usb0
 ip address delete fd01::1/64 dev usb1
