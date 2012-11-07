@@ -64,8 +64,8 @@ ip link set dev usb1 up
 ip address add fd01::1/64 dev usb1
 
 # stats radvd and mrd
-radvd -d 5 -C route-direct.radvd &
-mrd6 -f route-direct.mrd &
+radvd -d 5 -C route.radvd &
+mrd6 -f route.mrd &
 
 # reboot plugs, play around, ...
 
@@ -114,8 +114,8 @@ ip address add fd10::2/64 dev veth1
 ip route add fd00::/64 via fd10::1
 
 # in both namespaces, start mrd and radvd
-radvd -p$(mktemp -u) -d 5 -C bridge-routes.radvd &
-mrd6 -f route-direct.mrd &
+radvd -p$(mktemp -u) -d 5 -C route.radvd &
+mrd6 -f route.mrd &
 
 # reboot plugs, play around, ...
 
