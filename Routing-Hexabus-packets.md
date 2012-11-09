@@ -3,7 +3,7 @@ This document describes how to use your Hexabus network without the need to atta
 By default, hexabus packets are sent from a link-local address to a link-local multicast group, and are thus not routable. The branch `bs-routing` contains the necessary modifications to the hexabus socket firmware for routable multicasting of hexabus packets. Currently, all packets are sent to the site-local multicast group `ff05::114`. The source address of these packets will be set to whatever address the socket has received during autoconfiguration, preferrably a routable address.
 
 
-## OpenWRT
+## Setup with OpenWRT
 
 If your home router is running OpenWRT and has a USB port, follow the instructions here. It will be assumed that your has not yet been configured for use with the Hexabus. If it has been configured previously, some settings will not have to be done.
 
@@ -127,14 +127,14 @@ interfaces disable eth0;
 interfaces disable eth1;
 
 pim {
-        disable bsr-candidate;
-        disable rp-candidate;
+        enable bsr-candidate;
+        enable rp-candidate;
 }
 
 groups {
         ff05::/64 {
                 pim {
-                        disable rp_adv;
+                        enable rp_adv;
                 }
         }
 }
@@ -144,6 +144,85 @@ Wait a while for every plug to synchronize with the network. Typically, this sho
 
 
 
-## Multiple Hexabus networks
+## Setup on a PC
 
-`TODO`
+While the title says "regular PC", this part of the guide is applicable to any platform that supports the Hexabus USB stick and is capable of running a recent Debian GNU/Linux. Also, this guide will assume that the computer you want to use as a hexarouting device has one network interface, named eth0, and one Hexabus USB stick, named usb0.
+
+First of all, choose an IPv6 prefix for the Hexanetwork you want to connect to. This guide will use the prefix `fd10::/64`, change this if you want to use a different prefix. Since the hexarouter you are building will be integrated into a network, it will need an IPv6 address as well. We will assume that your network already has IPv6 addresses for every device, and that the prefix used by the network is `fd00::/64`. Again, if you want to have or you are already using something different, exchange this for the prefix you want.
+
+Now open a terminal on the PC you want to set up.
+
+In order to function as a hexarouting device, your device will need a static IPv6 address. We will configure the device to have the address `fd00::42`, but any address that you have not yet given to another device would work. The Hexabus USB stick will also need an address not yet used in the hexabus network. We will use `fd10::1`, since this address is most likely unused and easy to remember. To add these addresses, open `/etc/network/interfaces` as root and add the following:
+```
+iface eth0 inet6 static
+	address fd00::42
+	netmask 64
+
+auto usb0
+allow-hotplug usb0
+iface usb0 inet6 static
+	address fd10::1
+	netmask 64
+```
+If you are running Raspbian, you will have to explicitly enable IPv6 support. Do this by deleting `/etc/modprobe.d/ipv6.conf`, since this file disables IPv6 by default on a Raspbian installation. After this file is gone, run `modprobe ipv6` to enable IPv6 on the running system. If you are running a standard Debian, you are probably fine.
+
+Install radvd and create a file named `/etc/radvd.conf` with the following contents:
+```
+interface usb0
+{
+        AdvSendAdvert on;
+        IgnoreIfMissing on;
+        prefix fd10::/64
+        {
+                AdvOnLink on;
+                AdvAutonomous on;
+        };
+};
+
+interface eth0
+{
+        AdvSendAdvert on;
+        AdvDefaultLifetime 0;
+        route fd10::/64
+        {
+        };
+};
+```
+Again, if you do not want to use `fd00::/64` or `fd10::/64` for your networks, change as appropriate.
+
+Install mrd6 and create a file named `/etc/mrd6.conf` with the following contents:
+```
+pim {
+        enable bsr-candidate;
+        enable rp-candidate;
+}
+
+groups {
+        ff05::/64 {
+                pim {
+                        enable rp_adv;
+                }
+        }
+}
+```
+
+Enable IPv6 routing with the following commands, run each of them as root:
+```
+```
+
+Now reboot your device to apply the changes. After ten minutes about half an hour (an hour at most) your devices should have reconfigured themselves to use addresses from `fd10::/64`. Note that this might happen signifantly faster, up to nearly instanteneous if you power-cycle your devices. Once all devices have configured themselves, you should be able to access your hexadevices from any device attached to your LAN.
+
+
+## Using multiple Hexanetworks
+
+For each network you want to configure, follow the `Setup on a PC` guide. Use distinct prefixes for every Hexanetwork (say, `fd10::/64` for one and `fd11::/64` for the other) and connect each device to the same LAN. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
+
+
+## Problems with Linux
+
+If you want to use a Linux box to control your plugs, you will have to run these two as root and restart your computer:
+```
+sysctl net.ipv6.conf.all.accept_ra_rt_info_max_plen=64
+echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
+```
+This is because a Linux box in default configuration will not accept routes from Hexarouting devices.
