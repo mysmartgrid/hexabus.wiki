@@ -1,6 +1,6 @@
 This document describes how to use your Hexabus network without the need to attach the Hexabus USB stick to every device that should be able to control your Hexabus network. 
 
-By default, hexabus packets are sent from a link-local address to a link-local multicast group, and are thus not routable. The branch `bs-routing` contains the necessary modifications to the hexabus socket firmware for routable multicasting of hexabus packets. Currently, all packets are sent to the site-local multicast group `ff05::1`. The source address of these packets will be set to whatever address the socket has received during autoconfiguration, preferrably a routable address.
+By default, hexabus packets are sent from a link-local address to a link-local multicast group, and are thus not routable. The branch `bs-routing` contains the necessary modifications to the hexabus socket firmware for routable multicasting of hexabus packets. Currently, all packets are sent to the site-local multicast group `ff05::114`. The source address of these packets will be set to whatever address the socket has received during autoconfiguration, preferrably a routable address.
 
 
 ## OpenWRT
