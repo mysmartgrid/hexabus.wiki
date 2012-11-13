@@ -24,7 +24,24 @@ The compiler needs several input files - lets create a project directory for the
 
 In the first step, create a file `devices.hbh`: This file is a header that contains all the device definitions that are part of the playground:
 
-TODO: Integrate devices.hbh
+`
+alias hexanode {
+  # The IP of the machine on which hexanode is running.
+  ip fe80::50:c4ff:fe04:20c;
+  eids {25};
+}
+
+alias lamp1 {
+  # this is a plug which controls a lamp.
+  ip fe80::50:c4ff:fe04:83f6;
+  eids {1};
+}
+
+alias localhost {
+  ip ::1;
+  eids {4};
+}
+`
 
 The file `endpoints.hbh` defines the "verbs" that are being used on the devices. It describes the actions that the state machine can refer:
 
