@@ -13,7 +13,7 @@ The compiler resides in the `development`. Check it out, then
 
 The compiler should build and you now have the binary `build/src/hbcomp`. Let's build this simple state machine:
 
-TODO: Bild
+![The simple state machine we build.](images/playground-small.png)
 
 The compiler needs several input files - lets create a project directory for them:
 
