@@ -24,28 +24,47 @@ The compiler needs several input files - lets create a project directory for the
 
 In the first step, create a file `devices.hbh`: This file is a header that contains all the device definitions that are part of the playground:
 
-`
-alias hexanode {
-  # The IP of the machine on which hexanode is running.
-  ip fe80::50:c4ff:fe04:20c;
-  eids {25};
-}
+    alias hexanode {
+      # The IP of the machine on which hexanode is running.
+      ip fe80::50:c4ff:fe04:20c;
+      eids {25};
+    }
+    
+    alias lamp1 {
+      # this is a plug which controls a lamp.
+      ip fe80::50:c4ff:fe04:83f6;
+      eids {1};
+    }
 
-alias lamp1 {
-  # this is a plug which controls a lamp.
-  ip fe80::50:c4ff:fe04:83f6;
-  eids {1};
-}
+    alias localhost {
+      ip ::1;
+      eids {4};
+    }
 
-alias localhost {
-  ip ::1;
-  eids {4};
-}
-`
+Think of the `devices.hbh` file as a descriptor which devices are available in your HexaBus network. The hexanode is a program running on my PC, while lamp1 is a Socket device with a lamp plugged into it. In this file, you also link IP addresses and available IDs to the devices. Later on, it will be possible to automatically detect the devices etc. in your network -- stay tuned.
 
 The file `endpoints.hbh` defines the "verbs" that are being used on the devices. It describes the actions that the state machine can refer:
 
-TODO: Integrate endpoints.hbh
+    endpoint power {
+      eid 1;
+      datatype BOOL;
+      access {write};
+    }
+    
+    endpoint button {
+      eid 4;
+      datatype BOOL;
+      access {broadcast};
+    }
+    
+    endpoint button_pressed {
+      eid 25;
+      datatype UINT8;
+      access {broadcast};
+    }
+
+For example, the `power` endpoint describes a HexaPlug's ability to switch something on or off. The state machine finally links devices and endpoints together by providing a graph that describes the dependencies:
+
 
 
 TODO: Integrate playground.hbc
