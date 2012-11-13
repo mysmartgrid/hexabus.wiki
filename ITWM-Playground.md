@@ -65,10 +65,47 @@ The file `endpoints.hbh` defines the "verbs" that are being used on the devices.
 
 For example, the `power` endpoint describes a HexaPlug's ability to switch something on or off. The state machine finally links devices and endpoints together by providing a graph that describes the dependencies:
 
+    include devices.hbh;
+    include endpoints.hbh;
+    
+    machine light_switch {
+      states {
+        init, on, off
+      };
+    
+      in(init) {
+        if (true) {
+          write lamp1.power:=0;
+          goto off;
+        }
+      }
+    
+      in(on) {
+        # TODO: Check value
+        if (ep hexanode.button_pressed == 1) {
+          write lamp1.power:=0;    
+          goto off;
+        }
+        if (ep localhost.button == 1) {
+          write lamp1.power := 0;
+          goto off;
+        }
+      }
+    
+      in(off) {
+        # TODO: Check value
+        if (ep hexanode.button_pressed == 1) {
+          write lamp1.power:=1;    
+          goto on;
+        }
+        if (ep localhost.button == 1) {
+          write lamp1.power:=1;    
+          goto on;
+        }
+      }
+    }
 
-
-TODO: Integrate playground.hbc
-
+First, this file includes the `devices.hbh` and `endpoints.hbh` header files. It then defines a state machine `light_switch`, which has three states: `init` (the state directly after boot), `on` and `off`. If either a hexanode button or the button of the HexaPlug itself is pressed, the attached light should be toggled. 
 
 ### Compiling the state machines
 
