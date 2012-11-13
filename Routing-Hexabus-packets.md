@@ -216,7 +216,15 @@ Now reboot your device to apply the changes. After ten minutes about half an hou
 
 ## Using multiple Hexanetworks
 
-For each network you want to configure, follow the `Setup on a PC` guide. Use distinct prefixes for every Hexanetwork (say, `fd10::/64` for one and `fd11::/64` for the other) and connect each device to the same LAN. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
+For each network you want to configure, follow the `Setup on a PC` guide. Use distinct prefixes for every Hexanetwork (say, `fd10::/64` for one and `fd11::/64` for the other), make sure that they use distinct LAN addresses (say, `fd00::1` and `fd00::2`) and connect each device to the same LAN.
+
+On every Hexarouting device, make sure the `ip` program exists. If it does not, install the `iproute2` package. Also, open the `/etc/network/interfaces` file and find the `iface eth0 inet6 static` section. For all other Hexarouting device, find the prefix of the attached Hexanetwork (say, `fd11::/64`), the LAN address of the device (say, `fd00::2`), and add a line like this to the `interfaces` file:
+```
+        post-up ip route add fd11::/64 via fd00::2
+```
+Of course you will have to replace `fd11::/64` and `fd00::2` with the appropriate prefix and LAN address of the other devices. In the end you should have added, for every Hexanetwork that is not attached to your device directly, one line of this form, and no prefix or LAN address should have been used twice.
+
+When done, save the configuration files and restart the services or the entire device. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
 
 
 ## Problems with Linux
