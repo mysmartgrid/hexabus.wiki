@@ -9,12 +9,14 @@ This page describes the setup of the ITWM playground. This page is currently jus
 The compiler resides in the `development`. Check it out, then
 
     $ cd hostsoftware/hbc
-    $ make
+    $ make release
+    $ sudo dpkg -i build/<releasefile>
 
-The compiler should build and you now have the binary `build/src/hbcomp`. Let's build this simple state machine:
+The compiler should build and you now have the binary `/usr/bin/hbcomp`. Let's build this simple state machine:
 
 ![The simple state machine we build.](images/playground-small.png)
 
+A [larger version](images/playground.png) is also available. The
 The compiler needs several input files - lets create a project directory for them:
 
     $ mkdir hexabus-playground
