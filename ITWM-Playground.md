@@ -12,7 +12,20 @@ The compiler resides in the `development`. Check it out, then
     $ make release
     $ sudo dpkg -i build/<releasefile>
 
-The compiler should build and you now have the binary `/usr/bin/hbcomp`. Let's build this simple state machine:
+The compiler should build and you now have the binary `/usr/bin/hbcomp`. Do the same with the assembler:
+
+    $ cd hostsoftware/hba
+    $ make release
+    $ sudo dpkg -i build/<releasefile>
+
+and for the upload tool, you need to install the libhexabus tools:
+
+    $ cd hostsoftware/libhexabus
+    $ make release
+    $ sudo dpkg -i build/<releasefile>
+
+
+Let's build this simple state machine:
 
 ![The simple state machine we build.](images/playground-small.png)
 
