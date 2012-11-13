@@ -66,6 +66,8 @@ https://github.com/mysmartgrid/hexabus-playground
 
 A simple 
 
+    git clone git@github.com:mysmartgrid/hexabus-playground.git
+    cd hexabus-playground
     make upload
 
 should compile, assemble and upload the state machine onto a given plug. Please note that the infrastructure does not generate dependency information, which is why the make file is rather crude.
