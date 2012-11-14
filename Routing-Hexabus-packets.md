@@ -167,11 +167,24 @@ fe80::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
 
 ## Accessing your HexaBus devices from a Linux machine
 
-If you want to use a Linux box to control your plugs, you need to accept the router advertisements that are sent by your OpenWRT devices. This is usually disabled by most Linux distributions. You will have to run these two commands as root:
+If you want to use a Linux box to control your plugs, you need to accept the router advertisements that are sent by your OpenWRT devices. You need to make sure that you have forwarding disabled on the interface which is connected to the OpenWRT router:
+
+    # sysctl -a | grep forwarding
+    ....
+    net.ipv6.conf.eth1.forwarding = 0
+
+
+TODO: This is only relevant when you use more than one router - move somewhere else
+This is usually disabled by most Linux distributions. You will have to run these two commands as root:
 ```
 sysctl net.ipv6.conf.all.accept_ra_rt_info_max_plen=64
 echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
 ```
+
+Now, the anouncements for the `fd01::/64`-route should be set automatically. If you list the routing table, you should find something like this:
+
+    # ip -6 r 
+    default via fe80::224:a5ff:feda:fa25 dev eth1  proto kernel  metric 1024  expires 1795sec
 
 Now, the following ping should work:
 
@@ -263,4 +276,3 @@ On every Hexarouting device, make sure the `ip` program exists. If it does not, 
 Of course you will have to replace `fd11::/64` and `fd00::2` with the appropriate prefix and LAN address of the other devices. In the end you should have added, for every Hexanetwork that is not attached to your device directly, one line of this form, and no prefix or LAN address should have been used twice.
 
 When done, save the configuration files and restart the services or the entire device. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
-
