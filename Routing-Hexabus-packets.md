@@ -146,6 +146,24 @@ groups {
 
 Wait a while for every plug to synchronize with the network. Typically, this should take no longer than half an hour, but it can be drastically sped up by resetting the plugs. Once the plugs have synchronized, you should be able to receive Hexabus packets on any computer in your network. Sending packets to the plugs via unicast addresses will continue to work.
 
+You should be able to ping6 the plug directly from the router using different IPv6 addresses. For the link-local IP, try
+
+    # ping6 -Iusb0 fe80::50:c4ff:fe04:810c
+
+Of course, you need to adjust the IPv6 address to match your device's address. Now, in addition, the device should also respond to a site-local unicast address:
+
+    # ping6 fd01::50:c4ff:fe04:810c
+
+Please note that you don't need to specify the outgoing interface -- the router has now routes defined for them. If you install the `ip` command (`opkg install ip`) you can also check the routes:
+
+```
+# ip -6 r
+fd00::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
+fd01::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
+fe80::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
+fe80::/64 dev eth0  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
+fe80::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
+```
 
 
 ## Setup on a Debian Machine
