@@ -145,7 +145,7 @@ Wait a while for every plug to synchronize with the network. Typically, this sho
 
 
 
-## Setup on a PC
+## Setup on a Debian Machine
 
 While the title says "regular PC", this part of the guide is applicable to any platform that supports the Hexabus USB stick and is capable of running a recent Debian GNU/Linux. Also, this guide will assume that the computer you want to use as a hexarouting device has one network interface, named eth0, and one Hexabus USB stick, named usb0.
 
