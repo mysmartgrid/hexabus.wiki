@@ -75,6 +75,9 @@ groups {
         }
 }
 
+# Now, save this config into the flash memory of the router
+uci commit
+
 # Now, enable and start both mrd6 and radvd
 /etc/init.d/radvd enable
 /etc/init.d/mrd6 enable
