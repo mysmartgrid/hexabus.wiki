@@ -165,6 +165,19 @@ fe80::/64 dev eth0  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
 fe80::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
 ```
 
+## Accessing your HexaBus devices from a Linux machine
+
+If you want to use a Linux box to control your plugs, you need to accept the router advertisements that are sent by your OpenWRT devices. This is usually disabled by most Linux distributions. You will have to run these two commands as root:
+```
+sysctl net.ipv6.conf.all.accept_ra_rt_info_max_plen=64
+echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
+```
+
+Now, the following ping should work:
+
+# ping6 fd01::50:c4ff:fe04:810c
+
+
 
 ## Setup on a Debian Machine
 
@@ -251,12 +264,3 @@ Of course you will have to replace `fd11::/64` and `fd00::2` with the appropriat
 
 When done, save the configuration files and restart the services or the entire device. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
 
-
-## Problems with Linux
-
-If you want to use a Linux box to control your plugs, you will have to run these two as root and restart your computer:
-```
-sysctl net.ipv6.conf.all.accept_ra_rt_info_max_plen=64
-echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
-```
-This is because a Linux box in default configuration will not accept routes from Hexarouting devices.
