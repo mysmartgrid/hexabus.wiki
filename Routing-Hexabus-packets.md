@@ -9,6 +9,7 @@ If your home router is running OpenWRT and has a USB port, follow the instructio
 
 First, you will need to install some software that is not installed in the default OpenWRT configuration. Open your router's configuration interface, go to Administration/System/Software and update your package lists. A long list of packages you have not installed will appear; search for a package named "mrd6" and install it. If the following packages are not listed as installed, install them, too:
 ```
+mrd6       # HA!
 radvd
 kmod-usb-net-cdc-ether
 kmod-usb2
