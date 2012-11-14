@@ -209,6 +209,9 @@ groups {
 Enable IPv6 routing with the following command:
 ```
 echo net.ipv6.conf.all.forwarding=1 >> /etc/sysctl.conf
+# this is assuming that you are running a Debian-like system
+# if you are not, make sure the ipv6 module is loaded at boot
+echo ipv6 >> /etc/modules
 ```
 
 Now reboot your device to apply the changes. After ten minutes about half an hour (an hour at most) your devices should have reconfigured themselves to use addresses from `fd10::/64`. Note that this might happen signifantly faster, up to nearly instanteneous if you power-cycle your devices. Once all devices have configured themselves, you should be able to access your hexadevices from any device attached to your LAN.
