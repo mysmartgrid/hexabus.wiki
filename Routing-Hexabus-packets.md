@@ -175,7 +175,7 @@ echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
 
 Now, the following ping should work:
 
-# ping6 fd01::50:c4ff:fe04:810c
+    # ping6 fd01::50:c4ff:fe04:810c
 
 
 
