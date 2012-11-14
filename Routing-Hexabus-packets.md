@@ -157,7 +157,7 @@ Of course, you need to adjust the IPv6 address to match your device's address. N
 Please note that you don't need to specify the outgoing interface -- the router has now routes defined for them. If you install the `ip` command (`opkg install ip`) you can also check the routes:
 
 ```
-# ip -6 r
+$ ip -6 r
 fd00::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
 fd01::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
 fe80::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
