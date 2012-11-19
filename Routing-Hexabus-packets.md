@@ -1,61 +1,134 @@
-This document describes how to use your Hexabus network without the need to attach the Hexabus USB stick to every device that should be able to control your Hexabus network. 
+The traditional HexaBus setup is usually very simplistic. Your network consists of your home router, which is in a network with your PC; both have an IPv6 address. Your PC is equipped with a HexaBus USB stick and is directly connected to the HexaBus network, as are a few other devices (in our example, two plugs). Your PC will give out IPv6 addresses to the plugs, and will be able to communicate with them. Your PC will also be able to receive broadcasts from the plugs.
 
-By default, hexabus packets are sent from a link-local address to a link-local multicast group, and are thus not routable. The branch `bs-routing` contains the necessary modifications to the hexabus socket firmware for routable multicasting of hexabus packets. Currently, all packets are sent to the site-local multicast group `ff05::114`. The source address of these packets will be set to whatever address the socket has received during autoconfiguration, preferrably a routable address.
-
-
-## Setup with OpenWRT
-
-If your home router is running OpenWRT and has a USB port, follow the instructions here. It will be assumed that your has not yet been configured for use with the Hexabus. If it has been configured previously, some settings will not have to be done.
-
-First, you will need to install some software that is not installed in the default OpenWRT configuration. Open your router's configuration interface, go to Administration/System/Software and update your package lists. A long list of packages you have not installed will appear; search for a package named "mrd6" and install it. If the following packages are not listed as installed, install them, too:
-```
-mrd6       # HA!
-radvd
-kmod-usb-net-cdc-ether
-kmod-usb2
-kmod-usb-acm
-nano - if you can use vi, just skip this one
-```
-
-For the next steps, you will need shell access to the router. For simplicity, assume that the IP address of the router is `192.168.1.1`; if your router has a different address, substitute as needed. You will need a terminal now.
+So the traditional HexaBus setup looks a little bit like this: (TODO: imagify)
 
 ```
-# Open a shell on the router
-ssh root@192.168.1.1
-root@192.168.1.1's password: # Enter password
+|----------|        |-------------|             |----------|
+| Internet |========| Home router |=============| Computer |
+|----------|        |-------------|  fd00::/64  |----------|
+                                                    /
+                    |-------------|                /
+                    | HexaBus USB |===============/
+                    |-------------|   fd10::1/64
+                      /     \
+                     /       \
+           |----------|     |-----------|
+           | HexaPlug |     | HexaPlug+ |
+           |----------|     |-----------|
+            fd10::XXXX       fd10::YYYY
+            fe80::XXXX       fe80::YYYY
+```
 
-#
-# Place long greeter message here
-#
+On the upper left there is the interet, to which your router is connected.  Behind your router lies your home network with one (or more) computers, and behind your computer lies the HexaBus network. Note that your router has nothing to do with the HexaBus network, and that it does not even know that the HexaBus network exists at all.
 
-# Choose a prefix for the hexabus networt and for the rest of your network
-# This guide will use fd01::/64 for the hexabus network, and fd00::/64 for the rest
-# If you want to use different prefixes, substitute as required.
 
-# Open /etc/config/network in your editor (vi or nano, I'll use vi)
-vi /etc/config/network
-# in the 'lan' section, add an entry like this:
-	option 'ip6addr' 'fd00::1/64'
-# add this at the end of the file
-                                        
-config 'interface' 'hxb'                
-        option 'ifname' 'usb0'
-        option 'proto' 'static'
-        option 'ip6addr' 'fd01::1/64'
-# Save and close this configuration file
-# Open /etc/config/radvd now
-# In the 'prefix' section for 'lan', make sure a 'prefix' line like this exists
-        option 'prefix' 'fd00::/64'
-# Delete the 'ignore' lines for the 'interface' and 'prefix' sections
-# Then add this                           
-config 'interface'         
-        option 'interface' 'hxb'
-        option 'AdvSendAdvert' '1'
-                                  
-config 'prefix'
-        option 'interface' 'hxb'
-        option 'AdvOnLink' '1'  
-        option 'AdvAutonomous' '1'
+### The Problem™ with this setup
+
+HexaBus broadcasts are actually link-local multicasts. "Multicast" means that every device connected to the same domain can see these packets. Usual domains are a single HexaBus PAN, all device connected to one WiFi access point, or all devices connected to one switch you probably have at home. "Link-local" means that _only_ devices connected to that domain may receive these packets at all, it is explicitly forbidden to forward these packets to other domains.
+
+Which means that you are pretty much stuck with the one computer that controls the HexaBus USB stick. No other computer on the network can, with any reasonable amount of work, talk to the hexadevices and actually receive everything they send. The same thing holds for every device on your WiFi, which is usually connected to your router - you just can't talk to HexaBus devices in a reasonable way.
+
+
+### The solution
+
+Link-local multicast obviously is not the right choice if every device on your network, wired or wireless, should talk to your HexaBus installation.  For this reason, link-local multicast has been deprecated in favour of site-local multicast, which is similar, but different. It is still multicast in that every device connected to a given domain may receive such packets, but site-local multicast packets may be forwarded to other domains. In our example: from the HexaBus network on the airwaves to your wired LAN or WiFi on different airwaves. Speaking in terms of the picture drawn above, the new HexaBus network looks more like this: (TODO: imagify as well)
+
+```
+|----------|        |-------------|             |----------|
+| Internet |========| Home router |=============| Computer |
+|----------|        |-------------|  fd00::/64  |----------|
+                          ||         
+                          ||
+                          ||         
+                    |-------------|
+                    | HexaBus USB | fd00:1::1
+                    |-------------|
+                       /   \
+                    fd00:1::/64
+                     /       \
+                    /         \
+          |----------|       |-----------|
+          | HexaPlug |       | HexaPlug+ |
+          |----------|       |-----------|
+          fd00:1::XXXX        fd00:1::YYYY
+           fe80::XXXX         fe80::YYYY
+```
+
+As you can see, the HexaBus USB stick is now attached to your home router.  Obviously, the router must now know that the network exists and route packets between the domains it is responsible for. Usually, one of these domains will be your HexaBus network, and another will be your wired LAN and your WiFi.
+
+With the setup pictured above and the new firmware, every device on your LAN or WiFi can talk to the HexaBus devices, and those devices can actually talk back to the LAN. Where previously it wasn't possible to run, say, a logger on any other device than the computer the HexaBus USB stick was attached to, you could now run such a logger on any device connected to your LAN.
+
+Unfortunately, simply plugging the USB stick into your router will not be enough. This guide will explain how to set up a network as pictured above, how the network works, and how to test whether or not it works. Also, some possible sources of problems and solutions to these problems will be given.
+
+
+
+## Setting up a HexaRouter on OpenWRT
+
+This part of the guide will assume that you have an OpenWRT device with a USB port at your disposal. For simplicity of explanation, it will be assumed that the device has been flashed with a fresh image of OpenWRT Backfire 10.03.1 and has not been touched since. The device used to create this guide is a Buffalo WZR-HP-G300NH, the procedure should be similar for other devices with the same OpenWRT firmware version.
+
+First, you will have to install a number of packages on your router. You can do this from the web interface or from some ssh session on the router. Since console access to the router will be required anyway, this guide will use the console exclusively. Make sure your package lists on the router are up to date by running `opkg update` on the router. These are the packages you will have to install, if they are not installed yet:
+
+  * mrd6
+  * radvd
+  * kmod-usb-net-cdc-ether
+  * kmod-usb2
+  * kmod-usb-acm
+
+To install them, just run
+
+    opkg install mrd6 radvd kmod-usb-net-cdc-ether kmod-usb2 kmod-usb-acm
+
+`opkg` will also install dependencies as required by each of the packages and not overwrite packages that are already installed, so you'll be fine with just this command.
+
+Now that all required packages are installed, you will need to configure some services on the router.
+
+### Configuring basic IPv6 on OpenWRT
+
+Remember the second network diagram from above: the network between your router and your PC (and other devices) has the IPV6 prefix `fd00::/64`, while the HexaBus network has the prefix `fd00:1::/64`. `radvd`, the route advertising daemon, is the program that assigns these prefixes to their respective networks, and enables devices on the network to aquire an IPv6 address that is not `fe80::something/64`, and thus actually useful without jumping hoops.
+
+Devices on the network acquire addresses by a process call _stateless address autoconfiguration_. Because the router (the device running radvd) has an integral role in this process, it cannot assign itself an address from the prefix it manages. Thus, we have to assign an address to the router by hand before we can do anything else. Assigning an address is simple: open the file `/etc/config/network`, find the section named `lan`, and add this line:
+
+    option 'ip6addr' 'fd00::abcd/64'
+
+This assigns the address `fd00::abcd` to the device, and it will happily talk to you lateron. As implied by the name of the section you have just changed, this does nothing for the HexaBus network. In fact, the network is not even known to the router yet, so you will have to add it. Go to the end of the file and add this:
+
+    config 'interface' 'hxb'                
+            option 'ifname' 'usb0'
+            option 'proto' 'static'
+            option 'ip6addr' 'fd00:1::abcd/64'
+
+Save the file, close it, and run `uci commit` and `/etc/init.d/network reload`. This adds a new network interface to the configuration system, named `hxb`, for the physical network device `usb0`. `usb0` is the name your HexaBus USB stick will have once you have plugged it into your router. The rest of the section sets the USB stick to have a static network configuration, and assigns to it the IPv6 address `fd00::1::abcd` from the network `fd00:1::/64` as listed in the network diagram above. This concludes the local configuration for interfaces on the router, but interplay between the router and every other device on the network remains to be set up. This is what `radvd` is actually in charge of.
+
+To configure `radvd`, open the file `/etc/config/radvd`. Locate the `prefix` section for the interface `lan` and make sure a line like this exists:
+
+    list 'prefix' 'fd00::/64'
+
+This will tell `radvd` to assign the prefix `fd00::/64` to the network interface `lan`, which contains the ethernet and WiFi domains. Devices attached to these domains will from now on automatically have IPv6 addresses in the `fd00::64` network.
+
+Also, if you can find such a line in the `interface` or `prefix` sections, remove them or change the `1` to a `0` each time:
+
+    option ignore 1
+
+Now your usual networks are configured, but the HexaBus network isn't. You will have to add an `interface` section to tell radvd that the HexaBus network exists at all and that it should take care of it, and a `prefix` section to assign a network prefix to the HexaBus network, similar to how you assigned a prefix to your local networks. The sections required are these:
+
+    config 'interface'
+            option 'interface' 'hxb'
+            option 'AdvSendAdvert' '1'     # advertise the router's knowledge to the HexaBus network
+                                      
+    config 'prefix'
+            option 'interface' 'hxb'
+            list 'prefix' 'fd00:1::/64'
+            option 'AdvOnLink' '1'         # the prefix listed here is used on the network
+            option 'AdvAutonomous' '1'     # enable address autoconfiguration
+
+Now save this file, close it, and run `uci commit` once more. To start radvd now and every time the router is rebooted, run these:
+
+    /etc/init.d/radvd enable
+    /etc/init.d/radvd start
+
+Now wait a little bit, a minute or so. If everything worked out, you should be able to `ping6 fd00::abcd` and `ping6 fd00:1::abcd`. If you aren't, skip ahead to (TODO: troubleshooting) and return here when everything works.
+
+
 # Save and close this configuration file
 
 # Open /etc/mrd6.conf and replace it's contents with this
@@ -79,9 +152,7 @@ groups {
 uci commit
 
 # Now, enable and start both mrd6 and radvd
-/etc/init.d/radvd enable
 /etc/init.d/mrd6 enable
-/etc/init.d/radvd start
 /etc/init.d/mrd6 start
 ```
 
