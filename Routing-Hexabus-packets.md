@@ -9,13 +9,13 @@ So the traditional HexaBus setup looks a little bit like this: (TODO: imagify)
                                                     /
                     |-------------|                /
                     | HexaBus USB |===============/
-                    |-------------|   fd10::1/64
+                    |-------------| fd01:1::1/64
                       /     \
                      /       \
            |----------|     |-----------|
            | HexaPlug |     | HexaPlug+ |
            |----------|     |-----------|
-            fd10::XXXX       fd10::YYYY
+           fd01:1::XXXX      fd01:1::YYYY
             fe80::XXXX       fe80::YYYY
 ```
 
@@ -41,7 +41,7 @@ Link-local multicast obviously is not the right choice if every device on your n
                           ||
                           ||         
                     |-------------|
-                    | HexaBus USB | fd00:1::1
+                    | HexaBus USB | fd01:1::1
                     |-------------|
                        /   \
                     fd00:1::/64
@@ -50,7 +50,7 @@ Link-local multicast obviously is not the right choice if every device on your n
           |----------|       |-----------|
           | HexaPlug |       | HexaPlug+ |
           |----------|       |-----------|
-          fd00:1::XXXX        fd00:1::YYYY
+          fd01:1::XXXX        fd01:1::YYYY
            fe80::XXXX         fe80::YYYY
 ```
 
@@ -95,7 +95,7 @@ This assigns the address `fd00::abcd` to the device, and it will happily talk to
     config 'interface' 'hxb'                
             option 'ifname' 'usb0'
             option 'proto' 'static'
-            option 'ip6addr' 'fd00:1::abcd/64'
+            option 'ip6addr' 'fd01:1::abcd/64'
 
 Save the file, close it, and run `uci commit` and `/etc/init.d/network reload`. This adds a new network interface to the configuration system, named `hxb`, for the physical network device `usb0`. `usb0` is the name your HexaBus USB stick will have once you have plugged it into your router. The rest of the section sets the USB stick to have a static network configuration, and assigns to it the IPv6 address `fd00::1::abcd` from the network `fd00:1::/64` as listed in the network diagram above. This concludes the local configuration for interfaces on the router, but interplay between the router and every other device on the network remains to be set up. This is what `radvd` is actually in charge of.
 
@@ -117,7 +117,7 @@ Now your usual networks are configured, but the HexaBus network isn't. You will 
                                       
     config 'prefix'
             option 'interface' 'hxb'
-            list 'prefix' 'fd00:1::/64'
+            list 'prefix' 'fd01:1::/64'
             option 'AdvOnLink' '1'         # the prefix listed here is used on the network
             option 'AdvAutonomous' '1'     # enable address autoconfiguration
 
@@ -126,78 +126,19 @@ Now save this file, close it, and run `uci commit` once more. To start radvd now
     /etc/init.d/radvd enable
     /etc/init.d/radvd start
 
-Now wait a little bit, a minute or so. If everything worked out, you should be able to `ping6 fd00::abcd` and `ping6 fd00:1::abcd`. If you aren't, skip ahead to (TODO: troubleshooting) and return here when everything works.
+Now wait a little bit, a minute or so. If everything worked out, you should be able to `ping6 fd00::abcd`, `ping6 fd00:1::abcd` and the HexaDevices paired to the USB sticks - just replace the `fe80` used previously to address them with `fd01:1`. If you can't ping any device, skip ahead to (TODO: troubleshooting) and return here when everything works.
 
+### Configuring multicast routing on OpenWRT
 
-# Save and close this configuration file
+Once a basic IP setup has been put in place, all HexaDevices and all other devices on the network can talk to each other via unicast messages. This is of little utility, though, since HexaDevices mostly act on packets sent by other devices to the whole network. In the basic setup, HexaDevices can receive these broadcast packets from other devices only if they are in the same domain.
 
-# Open /etc/mrd6.conf and replace it's contents with this
-interfaces disable eth0;
-interfaces disable eth1;
+First, some background on how all of this actually works. Imagine that you have just unpacked a new HexaDevice, powered it up and paired it to a HexaBus network. Shortly after, the device will send a packet to the network inidicating that it is listening on `ff05::114`, the multicast address all informational HexaBus packets are sent to. It does this via a special protocol called MLD. In fact, every HexaDevice, and every other device on your network interested in HexaBus packets, does this. These MLD packets are sent to a link-local destination address, as the HexaBus packets originally were. This means that a router attached to two networks, each having devices listening on the address `ff05::114`, knows which network has listeners for this address.
 
-pim {
-        enable bsr-candidate;
-        enable rp-candidate;
-}
+Now imagine that both networks are large. _Large_ large. A lot of traffic to the address `ff05::114` will appear on each network. Further, there are not only two networks, but twenty. Obviously one would not want to forward traffic from one network to all other networks if the other networks are not interested in that traffic at all, or only in a small fraction of it. This is why MLD exists: the router knows which networks has interest in a given multicast address, and since every packet to a given multicast address will be seen by the router, it can selectively forward traffic to networks that are interested.
 
-groups {
-        ff05::/64 {
-                pim {
-                        enable rp_adv;
-                }
-        }
-}
+As with basic IP, we will need a dedicated program to take care of this. The program in this case is called `mrd6`, the multicast routing daemon for IPv6. To configure mrd6, open the file `/etc/mrd6.conf` on your OpenWRT device and replace it's contents with this:
 
-# Now, save this config into the flash memory of the router
-uci commit
-
-# Now, enable and start both mrd6 and radvd
-/etc/init.d/mrd6 enable
-/etc/init.d/mrd6 start
 ```
-
-When you are done, your files should look a bit like this:
-```
-# /etc/config/network
-
-# ...
-config 'interface' 'lan'
-# ...
-	option 'ip6addr' 'fd00::1/64'
-
-# ...
-
-config 'interface' 'hxb'
-	option 'ifname' 'usb0'
-	option 'proto' 'static'
-	option 'ip6addr' 'fd01::1/64'
-
-
-# /etc/config/radvd
-config 'interface'
-	option 'interface' 'lan'
-	option 'AdvSendAdvert' '1'
-	option 'AdvManagedFlag' '0'
-	option 'AdvOtherConfigFlag' '0'
-
-config 'prefix'
-	option 'interface' 'lan'
-	option 'AdvOnLink' '1'
-	option 'AdvAutonomous' '1'
-	option 'AdvRouterAddr' '0'
-	option 'prefix' 'fd00::/64'
-
-config 'interface'
-	option 'interface' 'hxb'
-	option 'AdvSendAdvert' '1'
-	
-config 'prefix'
-	option 'interface' 'hxb'
-	option 'AdvOnLink' '1'
-	option 'AdvAutonomous' '1'
-
-
-# /etc/mrd6.conf
 interfaces disable eth0;
 interfaces disable eth1;
 
@@ -215,34 +156,24 @@ groups {
 }
 ```
 
-Wait a while for every plug to synchronize with the network. Typically, this should take no longer than half an hour, but it can be drastically sped up by resetting the plugs. Once the plugs have synchronized, you should be able to receive Hexabus packets on any computer in your network. Sending packets to the plugs via unicast addresses will continue to work.
+This file will tell mrd6 to not do anything on the interface `eth0` and `eth1`, because one of these is the WAN port connected to the internet, and the other one is an internal interface we need not concern ourselves with. The interfaces to your wired and wireless networks, as well as the USB interface to the HexaBus, are automatically enabled. It then tells mrd6 to do some magic (the "pim" sections), and to handle multicast groups matching the `ff05:/114` netmask. Since our HexaBus multicast address matches, mrd6 will feel responsible for it and ensure that traffic is forwarded from one network to all other interested networks.
 
-You should be able to ping6 the plug directly from the router using different IPv6 addresses. For the link-local IP, try
+To enable mrd6, run `uci commit`, `/etc/init.d/mrd6 enable` and `/etc/init.d/mrd6 start`.
 
-    # ping6 -Iusb0 fe80::50:c4ff:fe04:810c
+Wait a little while for the network to settle, a minute or two should suffice. If you now run `hexaswitch log` on your computer, you should periodically receive packets from both HexaBus networks.
 
-Of course, you need to adjust the IPv6 address to match your device's address. Now, in addition, the device should also respond to a site-local unicast address:
-
-    # ping6 fd01::50:c4ff:fe04:810c
-
-Please note that you don't need to specify the outgoing interface -- the router has now routes defined for them. If you install the `ip` command (`opkg install ip`) you can also check the routes:
-
-```
-$ ip -6 r
-fd00::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
-fd01::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
-fe80::/64 dev br-lan  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
-fe80::/64 dev eth0  proto kernel  metric 256  mtu 1500 advmss 1440 hoplimit 0
-fe80::/64 dev usb0  proto kernel  metric 256  mtu 1284 advmss 1224 hoplimit 0
-```
 
 ## Accessing your HexaBus devices from a Linux machine
 
-If you want to use a Linux box to control your plugs, you need to accept the router advertisements that are sent by your OpenWRT devices. You need to make sure that you have forwarding disabled on the interface which is connected to the OpenWRT router:
+If you want to use a Linux box to control your plugs, your machine has to accept the router advertisements sent by your OpenWRT devices. If you have IPv6 forwarding enabled on your machine, it will want to be a router, not listen to one, so you will have to make sure forwarding is disabled - otherwise router advertisements will be silently rejected by your machine. To check whether forwarding is disabled, run
 
     # sysctl -a | grep forwarding
     ....
-    net.ipv6.conf.eth1.forwarding = 0
+    net.ipv6.conf.eth0.forwarding = 0
+
+If forwarding is enabled (`... = 1`), you will have to disable it. To do this, run `sysctl net.ipv6.conf.all.forwarding = 0`. This disables forwarding on all interfaces. From now on, your machine should accept router advertisements on the network automatically, setting routes and acquiring addresses as required. This may take a while, up to a few minutes.
+
+
 
 
 TODO: This is only relevant when you use more than one router - move somewhere else
