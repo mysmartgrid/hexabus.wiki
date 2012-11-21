@@ -272,12 +272,27 @@ To apply this configuration, simply restart mrd6 with `/etc/init.d/mrd6 restart`
 
 ## Using multiple Hexanetworks
 
-For each network you want to configure, follow the `Setup on a PC` guide. Use distinct prefixes for every Hexanetwork (say, `fd10::/64` for one and `fd11::/64` for the other), make sure that they use distinct LAN addresses (say, `fd00::1` and `fd00::2`) and connect each device to the same LAN.
+For each network you want to configure, follow the appropriate guide - it does not matter whether you use OpenWRT or Debian to handle any given HexaBus network. Keep in mind that every HexaBus network will need a distinct prefix. The easiest way to ensure this is to assign a distinct number `x` to every USB stick, and to use `fd01:x::/64` for that network. You will also need a distinct static IPv6 address for every routing device. For simplicity, it will be assumed that the routing device handling the HexaBus network `fd01:x/64` has the unicast address `fd00::x:abcd`.
 
-On every Hexarouting device, make sure the `ip` program exists. If it does not, install the `iproute2` package. Also, open the `/etc/network/interfaces` file and find the `iface eth0 inet6 static` section. For all other Hexarouting device, find the prefix of the attached Hexanetwork (say, `fd11::/64`), the LAN address of the device (say, `fd00::2`), and add a line like this to the `interfaces` file:
-```
-        post-up ip route add fd11::/64 via fd00::2
-```
-Of course you will have to replace `fd11::/64` and `fd00::2` with the appropriate prefix and LAN address of the other devices. In the end you should have added, for every Hexanetwork that is not attached to your device directly, one line of this form, and no prefix or LAN address should have been used twice.
+The only thing we have to do now is set up routes between every pair of routing devices.
 
-When done, save the configuration files and restart the services or the entire device. After about an hour (or significantly less, as noted above) all devices should have configured themselves to use your network. Hexadevices associated to different USB sticks can now talk to each other, and you can talk to all devices from any point within your LAN.
+### Static routes on Debian
+
+Add one line to the "eth0 static" static section configured above. Assuming you want to set a route to `fd01:3::/64` on a device that handles `fd01:1::/64`, the line to add would be this:
+
+    post-up ip route add fd01:3::/64 via fd00::3:abcd
+
+For other routes, simply change the addresses accordingly. Run `/etc/init.d/networking restart` to apply the changes.
+
+### Static routes on OpenWRT
+
+Add a new section to `/etc/config/network`. Assuming you want to set a route to `fd01:3::/64` on a device that handles `fd01:1::/64`, the line to add would be this:
+
+```
+config 'route6'
+    option 'interface' 'lan'
+    option 'target' 'fd01:3::/64'
+    option 'gateway' 'fd00:3::abcd'
+```
+
+Run `uci commit` and `/etc/init.d/network restart` to apply the changes.
