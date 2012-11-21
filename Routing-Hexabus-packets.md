@@ -9,7 +9,7 @@ So the traditional HexaBus setup looks a little bit like this: (TODO: imagify)
                                                     /
                     |-------------|                /
                     | HexaBus USB |===============/
-                    |-------------| fd01:1::1/64
+                    |-------------| fd01:1::abcd/64
                       /     \
                      /       \
            |----------|     |-----------|
@@ -41,7 +41,7 @@ Link-local multicast obviously is not the right choice if every device on your n
                           ||
                           ||         
                     |-------------|
-                    | HexaBus USB | fd01:1::1
+                    | HexaBus USB | fd01:1::abcd
                     |-------------|
                        /   \
                     fd00:1::/64
@@ -174,73 +174,84 @@ If you want to use a Linux box to control your plugs, your machine has to accept
 If forwarding is enabled (`... = 1`), you will have to disable it. To do this, run `sysctl net.ipv6.conf.all.forwarding = 0`. This disables forwarding on all interfaces. From now on, your machine should accept router advertisements on the network automatically, setting routes and acquiring addresses as required. This may take a while, up to a few minutes.
 
 
+## Setup on a Debian machine
 
+This part of the guide assumes that you are running some recent version of Debian GNU/Linux, and that your machine has two network interfaces - `eth0`, which connects to the wired network, and `usb0`, provided by the HexaBus USB stick. We will use the same prefixes and addresses as above, and since the greatest difference between OpenWRT and Debian in this case is the syntax of some configuration files, these differences will be the focus of this section. It will also be assumed that the device you have already configured an OpenWRT router as. Owing to this, we will configure the Debian machine to not be the default router for your network, and to not announce any prefixes from which devices attached to the wired network can take addresses at their liking.
 
-TODO: This is only relevant when you use more than one router - move somewhere else
-This is usually disabled by most Linux distributions. You will have to run these two commands as root:
-```
-sysctl net.ipv6.conf.all.accept_ra_rt_info_max_plen=64
-echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
-```
+First, you will have to install these packages:
 
-Now, the anouncements for the `fd01::/64`-route should be set automatically. If you list the routing table, you should find something like this:
+  * radvd
+  * mrd6
 
-    # ip -6 r 
-    default via fe80::224:a5ff:feda:fa25 dev eth1  proto kernel  metric 1024  expires 1795sec
+### Basic IPv6 setup
 
-Now, the following ping should work:
+As above, your device will need a static IPv6 address. On Debian, network configuration is handled by the file `/etc/network/interfaces`. Open this file and add this:
 
-    # ping6 fd01::50:c4ff:fe04:810c
-
-
-
-## Setup on a Debian Machine
-
-While the title says "regular PC", this part of the guide is applicable to any platform that supports the Hexabus USB stick and is capable of running a recent Debian GNU/Linux. Also, this guide will assume that the computer you want to use as a hexarouting device has one network interface, named eth0, and one Hexabus USB stick, named usb0.
-
-First of all, choose an IPv6 prefix for the Hexanetwork you want to connect to. This guide will use the prefix `fd10::/64`, change this if you want to use a different prefix. Since the hexarouter you are building will be integrated into a network, it will need an IPv6 address as well. We will assume that your network already has IPv6 addresses for every device, and that the prefix used by the network is `fd00::/64`. Again, if you want to have or you are already using something different, exchange this for the prefix you want.
-
-Now open a terminal on the PC you want to set up.
-
-In order to function as a hexarouting device, your device will need a static IPv6 address. We will configure the device to have the address `fd00::42`, but any address that you have not yet given to another device would work. The Hexabus USB stick will also need an address not yet used in the hexabus network. We will use `fd10::1`, since this address is most likely unused and easy to remember. To add these addresses, open `/etc/network/interfaces` as root and add the following:
 ```
 iface eth0 inet6 static
-	address fd00::42
+	address fd00::abcd
 	netmask 64
 
 auto usb0
 allow-hotplug usb0
 iface usb0 inet6 static
-	address fd10::1
+	address fd01:1::abcd
 	netmask 64
 ```
-If you are running Raspbian, you will have to explicitly enable IPv6 support. Do this by deleting `/etc/modprobe.d/ipv6.conf`, since this file disables IPv6 by default on a Raspbian installation. After this file is gone, run `modprobe ipv6` to enable IPv6 on the running system. If you are running a standard Debian, you are probably fine.
 
-Install radvd and create a file named `/etc/radvd.conf` with the following contents:
+This statically assigns the IPv6 address `fd00::abcd` to `eth0`, and `fd01:1::abcd` to `usb0`.
+
+We will also have to ensure that IPv6 routing is enabled at every reboot. This of course requires that IPv6 be available at all, so the ipv6 module will have to be loaded, first.
+
+    echo ipv6 >> /etc/modules
+    echo net.ipv6.conf.all.forwarding=1 >> /etc/sysctl.conf
+    sysctl -p
+
+The first line ensures that the ipv6 module is loaded at every reboot, the second enables forwarding, and the third applies the setting now.
+
+Unfortunately, some variants of Debian disable IPv6 by default, notably Raspbian, a Debian variant commonly used on the Raspberry Pi. On Raspbian, you will have to delete the file `/etc/modprobe.d/ipv6.conf`, on a plain Debian installation from official install media, everything should just work.
+
+To finalize address setup, simply restart the network with `/etc/init.d/networking restart`.
+
+Radvd remains unconfigured. To configure radvd, create the file `/etc/radvd.conf` and use this for it's contents:
 ```
 interface usb0
 {
-        AdvSendAdvert on;
-        IgnoreIfMissing on;
-        prefix fd10::/64
-        {
-                AdvOnLink on;
-                AdvAutonomous on;
-        };
+    AdvSendAdvert on;
+    prefix fd01:1::/64
+    {
+            AdvOnLink on;
+            AdvAutonomous on;
+    };
 };
 
 interface eth0
 {
-        AdvSendAdvert on;
-        AdvDefaultLifetime 0;
-        route fd10::/64
-        {
-        };
+    AdvSendAdvert on;
+    AdvDefaultLifetime 0;
+    route fd01:1::/64
+    {
+    };
 };
 ```
-Again, if you do not want to use `fd00::/64` or `fd10::/64` for your networks, change as appropriate.
 
-Install mrd6 and create a file named `/etc/mrd6.conf` with the following contents:
+The first section configures the HexaBus network manually as OpenWRT did automatically from the configuration options given there. The second section configures radvd to send a route advertisement for `fd01:1::/64`, which is the HexaBus network, onto the wired network - and nothing else, to not disturb the rest of the network.
+
+Save and close this file and run `/etc/init.d/radvd restart`. Your Debian machine will now route unicast packets between the wired network and the HexaBus network. You can check this by pinging addresses as listed above in the OpenWRT section.
+
+### Accessing your devices from a Linux machine
+
+If you try to oing devices from a Linux machine, you will probably find out that ping6 fails. This happens because Linux, in the default configuration, rejects route advertisements for anything except the default, so the advertisement for `fd01:1::/64` will be silently dropped. To accept route advertisements for not only the default route, but also for the route we have just configured, run these as root:
+
+    echo net.ipv6.conf.all.accept_ra_rt_info_max_plen=64 >> /etc/sysctl.conf
+    sysctl -p
+
+This first allows route advertisements for network prefixes up to 64 bits in length, so our HexaBus route will be accepted. The second applies this setting.
+
+### Multicast routing on Debian
+
+For Debian, we can almost use the mrd configuration file we created on OpenWRT. Since our Debian machine has no interface `eth1`, disabling it will be of no use, and since our wired interface is `eth0` this time, we may not disable it at all. Simply deleting the two offending lines yields the configuration for Debian:
+
 ```
 pim {
         enable bsr-candidate;
@@ -256,15 +267,7 @@ groups {
 }
 ```
 
-Enable IPv6 routing with the following command:
-```
-echo net.ipv6.conf.all.forwarding=1 >> /etc/sysctl.conf
-# this is assuming that you are running a Debian-like system
-# if you are not, make sure the ipv6 module is loaded at boot
-echo ipv6 >> /etc/modules
-```
-
-Now reboot your device to apply the changes. After ten minutes about half an hour (an hour at most) your devices should have reconfigured themselves to use addresses from `fd10::/64`. Note that this might happen signifantly faster, up to nearly instanteneous if you power-cycle your devices. Once all devices have configured themselves, you should be able to access your hexadevices from any device attached to your LAN.
+To apply this configuration, simply restart mrd6 with `/etc/init.d/mrd6 restart`. After a few minutes, the network should have stabilized and you should be able to check your setup as in the OpenWRT case above.
 
 
 ## Using multiple Hexanetworks
