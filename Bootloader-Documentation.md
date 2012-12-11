@@ -57,17 +57,17 @@ In case the bootloader is not functioning, it has to be rewritten via JTAG. In c
 
 `make` 
 
-`make program`
+`sudo make program`
 
 in the respective folder `firmware/bootloader/Socket/` for the socket and `firmware/bootloader/USB/` for the USB stick.
 
 If due to writing the bootloader, the EEPROM is accidentally deleted, it can be rewritten by using the command:
 
-`avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+`sudo avrdude -p atmega1284p -P usb -c jtagmkII -U eeprom:w:Bootloader.eep -F`
 
 or respectively, for the USB stick:
 
-`avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep`
+`sudo avrdude -p at90usb1287 -P usb -c jtagmkII -U eeprom:w:Bootloader.eep -F`
 
 Thereby, it is important, to put the original MAC address of the device in the EEPROM area of the Bootloader.c.
 
