@@ -41,7 +41,7 @@ _programming and communicating with a Hexabus network from your PC_
 
 * [[Basic PC tools|Libhexabus]] -- Tools for the PC for direct device control and packet viewing.
 * [[ITWM Playground]] -- Short description of how to use the Hexabus compiler and Assembler.
-* [[Using libhexabus]] -- What you need to make your own Hexabus compatible PC programs.
+* [[Programming with Libhexabus|Using libhexabus]] -- Make your own Hexabus compatible PC programs.
 
 ### Networking
 _interfacing the Hexabus with other devices_
