@@ -46,74 +46,74 @@ Some of us also hang out in IRC - join #hexabus on hackint.
 
 _Low Level_ -- documents you need for development and hardware hacking
 
-* [[Bootloader Documentation]]
-* [[Changing the device MAC address]]
-* [[Debugging]]
-* [[HexaBus Plug]]
-* [[Hexabusplugjtagprogramming]]
-* [[Hexabusplugserialinterface]]
-* [[Hexabusprogramming]]
-* [[Hexabususbstick]]
-* [[Make Your Own Hexabus Device]]
-* [[Supply Modification the Low Voltage board]]
+* [[Bootloader Documentation]] -- Hexabus Device Bootloader: It starts Contiki and can be used to upgrade the firmware.
+* [[Changing the device MAC address]] -- Has to be done on development boards before using them!
+* [[Debugging]] -- Notes about the memdbg Contiki app, and GDB+JTAG.
+* [[HexaBus Plug]] -- Description and pictures of the Hexabus Plug.
+* [[Hexabusplugjtagprogramming]] -- Flashing the firmware using a JTAG adapter.
+* [[Hexabusplugserialinterface]] -- Connecting a serial interface for debugging purposes.
+* [[Hexabusprogramming]] -- How to flash a socket over the air using the bootloader.
+* [[Hexabususbstick]] -- Description and pictures of the Hexabus USB Stick.
+* [[Make Your Own Hexabus Device]] -- How to add functionality to the firmware (custom endpoints etc.).
+* [[Supply Modification the Low Voltage board]] -- Modifying the power supply to 3.3V so that more hardware components (DS18S20, ...) can be attached directly.
 
 _PC Software_ -- programming and communicating with a Hexabus network from your PC
 
-* [[Compiling and installing Hexaswitch]]
-* [[ITWM Playground]]
-* [[Using libhexabus]]
+* [[Compiling and installing Hexaswitch]] -- The program used to directly control Hexabus devices and to see network broadcasts.
+* [[ITWM Playground]] -- Short description of how to use the Hexabus compiler and Assembler.
+* [[Using libhexabus]] -- What you need to make your own Hexabus compatible PC programs.
 
 _Networking_ -- Interfacing the Hexabus with other devices
 
-* [[3rdpartysoftware]]
-* [[Hexabushostsoftware]]
-* [[iomega iconnect]]
-* [[RaspberryPi]]
-* [[Routing Hexabus Packets]]
-* [[Tcpdumpsniffing]]
-* [[Wireshark]]
-* [[Wiresharksniffing]]
+* [[3rdpartysoftware]] -- Collection of links to Hexabus software made by other people.
+* [[iomega iconnect]] -- Notes on installing Hexabus software on an iomega iconnect.
+* [[RaspberryPi]] -- Notes on installing Hexabus software on the Raspberry Pi.
+* [[Routing Hexabus Packets]] -- Setup necessary for multicast routing (connecting Hexabus to other IP networks)
+* [[Tcpdumpsniffing]] -- Watching what's going on in your Hexabus using tcpdump.
+* [[Wiresharksniffing]] -- Watching what'g goint on in your Hexabus using Wireshark.
 
 _Applications_ -- useful(?) things built using Hexabus hardware
 
-* [[Energy-Meter----Persistent-Storage]]
-* [[Hexabus autooff]]
-* [[Hexabus temperature sensor]]
-* [[Optocouplers on the hexabusplug]]
-* [[Proposed Hexabus Devices]]
-* [[Reading switch like devices using hexapush]]
-* [[Using a S0 Meter]]
-* [[Using analogread]]
-* [[Using the BMP085 Pressure Sensor]]
-* [[Using the HYT321 humidity sensor]]
-* [[Using the IR Receiver]]
-* [[Using the Presence Detector]]
-* [[Switching things using hexonoff]]
+* [[Energy-Meter----Persistent-Storage]] -- Store energy meter readings through a power outage.
+* [[Hexabus autooff]] -- Hexabus device used to cut stand-by power consumption.
+* [[Hexabus temperature sensor]] -- Measure temperature using Hexabus and a DS18S20 temperature sensor.
+* [[Optocouplers on the hexabusplug]] -- Galvanically separating Hexabus boards and the devices they control.
+* [[Proposed Hexabus Devices]] -- List of things that could be done with Hexabus.
+* [[Reading switch like devices using hexapush]] -- Input for your Hexabus network.
+* [[Using a S0 Meter]] -- Connecting a Hexabus board to an S0 energy meter.
+* [[Using analogread]] -- Measure analog things (voltages) using Hexabus.
+* [[Using the BMP085 Pressure Sensor]] -- Build a Hexabus barometer.
+* [[Using the HYT321 humidity sensor]] -- Build a Hexabus hygrometer.
+* [[Using the IR Receiver]] -- Control Hexbaus devices using a TV remote control.
+* [[Using the Presence Detector]] -- Connect one or more PIR sensors to your Hexabus.
+* [[Switching things using hexonoff]] -- Control more than one device from one Hexabus board.
 
 _Protocol_ -- protcol definition and design
 
-* [[Currently used EIDs]]
-* [[New Hexabus Packet Format]]
-* [[New Hexabus Protocol]]
-* [[The Date and Time Service]]
-* [[State Machines]]
+* [[Currently used EIDs]] -- Official list of EIDs and their purposes.
+* [[New Hexabus Packet Format]] -- Description of the network packet format.
+* [[New Hexabus Protocol]] -- Description of the network protocol.
+* [[The Date and Time Service]] -- Control Hexabus devices based on what time it is.
+* [[State Machines]] -- They run the home automation programs!
 
 _Tracking_ -- keeping track of things
 
-* [[Hexabus hardware distributed to testers]]
-* [[MAC Addresses]]
-
-_Loose Ends_ -- orphaned documents that need to be updated and merged into something more useful
-
-* [[Getting Started]]
-* [[Example state machines]]
-* [[Hexabus quickstart guide]]
+* [[Hexabus hardware distributed to testers]] -- List of Hexabus devices and who has them.
+* [[MAC Addresses]] -- MAC addresses of Hexabus development boards.
 
 _Archive_ -- old news...
 
-* [[Hexabus Concepts]]
-* [[Fieldtest]]
-* [[Routing tests]]
+* [[Hexabus Concepts]] -- Brain dump from the network protocol development.
+* [[Fieldtest]] -- Field test done at Chaos Communication Camp 2011.
+* [[Routing tests]] -- Documentation from the routing software development.
+
+_Loose Ends_ -- orphaned documents that need to be updated and merged into something more useful
+
+* [[Hexabushostsoftware]] -- Controlling a Plug from your Computer
+* [[Getting Started]]
+* [[Example state machines]]
+* [[Hexabus quickstart guide]]
+* [[Wireshark]]
 
 ### Helpful pages
 <!-- TODO merge links into "Hacking" section -->
