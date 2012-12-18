@@ -114,6 +114,7 @@ _Loose Ends_ -- orphaned documents that need to be updated and merged into somet
 * [[Example state machines]]
 * [[Hexabus quickstart guide]]
 * [[Wireshark]]
+* [[Hexabus virtual machine]]
 
 ### Helpful pages
 <!-- TODO merge links into "Hacking" section -->
