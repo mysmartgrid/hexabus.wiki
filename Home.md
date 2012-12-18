@@ -36,27 +36,6 @@ Some of us also hang out in IRC - join #hexabus on hackint.
 
 ## Documentation
 
-### Low Level
-_documents you need for development and hardware hacking_
-
-* [[Bootloader Documentation]] -- Hexabus Device Bootloader: It starts Contiki and can be used to upgrade the firmware.
-* [[Changing the device MAC address]] -- Has to be done on development boards before using them!
-* [[Debugging]] -- Notes about the memdbg Contiki app, and GDB+JTAG.
-* [[HexaBus Plug]] -- Description and pictures of the Hexabus Plug.
-* [[Hexabusplugserialinterface]] -- Connecting a serial interface for debugging purposes.
-* [[Hexabususbstick]] -- Description and pictures of the Hexabus USB Stick.
-* [[Make Your Own Hexabus Device]] -- How to add functionality to the firmware (custom endpoints etc.).
-* [[Supply Modification the Low Voltage board]] -- Modifying the power supply to 3.3V so that more hardware components (DS18S20, ...) can be attached directly.
-* [Hexabus Hackers' Cheat Sheet](https://github.com/mysmartgrid/hexabus/wiki/resources/hhcs.pdf)
-
-More documentation can be found here:
-  * Description of the first and second prototype (over at the mySmartGrid wiki):
-    * [[http://developer.mysmartgrid.de/doku.php?id=project_octobus]]
-    * [[http://developer.mysmartgrid.de/doku.php?id=hexabusdemosetup]]
-  * Home of the [[Contiki Operating System | http://www.sics.se/contiki/]]
-  * Helpful hints about hacking Contiki applications: http://senstools.gforge.inria.fr/doku.php?id=contiki:examples
-  * [[Beej's Guide to Network Programming | http://beej.us/guide/bgnet/]]
-
 ### PC Software
 _programming and communicating with a Hexabus network from your PC_
 
@@ -90,6 +69,27 @@ _useful(?) things built using Hexabus hardware_
 * [[Using the IR Receiver]] -- Control Hexbaus devices using a TV remote control.
 * [[Using the Presence Detector]] -- Connect one or more PIR sensors to your Hexabus.
 * [[Switching things using hexonoff]] -- Control more than one device from one Hexabus board.
+
+### Low Level
+_documents you need for development and hardware hacking_
+
+* [[Bootloader Documentation]] -- Hexabus Device Bootloader: It starts Contiki and can be used to upgrade the firmware.
+* [[Changing the device MAC address]] -- Has to be done on development boards before using them!
+* [[Debugging]] -- Notes about the memdbg Contiki app, and GDB+JTAG.
+* [[HexaBus Plug]] -- Description and pictures of the Hexabus Plug.
+* [[Hexabusplugserialinterface]] -- Connecting a serial interface for debugging purposes.
+* [[Hexabususbstick]] -- Description and pictures of the Hexabus USB Stick.
+* [[Make Your Own Hexabus Device]] -- How to add functionality to the firmware (custom endpoints etc.).
+* [[Supply Modification the Low Voltage board]] -- Modifying the power supply to 3.3V so that more hardware components (DS18S20, ...) can be attached directly.
+* [Hexabus Hackers' Cheat Sheet](https://github.com/mysmartgrid/hexabus/wiki/resources/hhcs.pdf)
+
+More documentation can be found here:
+  * Description of the first and second prototype (over at the mySmartGrid wiki):
+    * [[http://developer.mysmartgrid.de/doku.php?id=project_octobus]]
+    * [[http://developer.mysmartgrid.de/doku.php?id=hexabusdemosetup]]
+  * Home of the [[Contiki Operating System | http://www.sics.se/contiki/]]
+  * Helpful hints about hacking Contiki applications: http://senstools.gforge.inria.fr/doku.php?id=contiki:examples
+  * [[Beej's Guide to Network Programming | http://beej.us/guide/bgnet/]]
 
 ### Protocol
 _protcol definition and design_
