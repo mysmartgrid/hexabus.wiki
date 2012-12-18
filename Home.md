@@ -39,7 +39,7 @@ Some of us also hang out in IRC - join #hexabus on hackint.
 ### PC Software
 _programming and communicating with a Hexabus network from your PC_
 
-* [[Compiling and installing Hexaswitch]] -- The program used to directly control Hexabus devices and to see network broadcasts.
+* [[Basic PC tools|Libhexabus]] -- Tools for the PC for direct device control and packet viewing.
 * [[ITWM Playground]] -- Short description of how to use the Hexabus compiler and Assembler.
 * [[Using libhexabus]] -- What you need to make your own Hexabus compatible PC programs.
 
