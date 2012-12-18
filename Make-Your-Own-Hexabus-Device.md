@@ -19,9 +19,7 @@ _A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](htt
 
 Make yourself at least somehow familiar with how Contiki works, and how the Hexabus specific things work. Get to know the hardware, and which features you need for your specific application.
 
-TODO: Put some pointers to more information here, and maybe some specific things people need to know.
-
-Compile the firmware: Go to firmware/Hexabus-Socket and run make there.
+Compile the firmware: Go to firmware/Hexabus-Socket and run make there. (Use the VM for this if necessary)
 Flash it onto the board (as described in [[Hexabusprogramming]] or [[Hexabusplugjtagprogramming]]).
 
 You might want to change your Hexabus device's IP address at this point. All the prototype boards default to fe80::50:c4ff:fe04:000a, which becomes a problem if you have multiple ones and forget to change the address. The IP address is generated from the MAC address so it is adjusted by [[changing the device MAC address]].
@@ -37,11 +35,18 @@ Whether you use a process or just add some functions is up to you.
 
 The connection to the Hexabus world is made through `endpoint_access`. Here's what you have to do to add a new endpoint:
 
-* Add a `case` for your endpoint ID in `endpoint_get_datatype` returning the datatype of your endpoint.
+* Add your endpoint ID to shared/endpoints.h -- use the NAME defined there instead of the literal EID everywhere else.
+* Add a `case` for your endpoint ID in `endpoint_get_datatype` returning the data type of your endpoint.
+* Add a `case` for your endpoint ID in `endpoint_get_name` which writes the name of your endpoint into the buffer.
 * Add a `case` for your endpoint ID in `endpoint_write`. This is executed when someone sends a WRITE packet for your endpoint, or when the state machine executes a switching rule changing your endpoint's value. Feel free to use events, function calls, or whatever you like. If your operation is too complicated, put it in a function somewhere else and call it from `endpoint_write`, so that the list of endpoint IDs doesn't get too cluttered. You can also use an error code if the write fails. The state machine (which is yet to be implemented) will recognize this. Also, make sure to check the `datatype` before actually executing the WRITE.
-* Add a case for your endpoint ID in `endpoint_read`. The code that's already there should pretty much explain how it's done. Don't forget to add your endpoint to the device descriptor in the beginning of `endpoint_read`.
-* If your firmware already contains the fw_sm_control branch and your application needs initialisation and/or sets default values on boot, do this in a separate function and call it in `hexabus_bootstrap_init_apps` in hexabus_app_bootstrap.c. If your app uses a contiki process, start the process in `hexabus_bootstrap_start_processes`.
+* Add a case for your endpoint ID in `endpoint_read`. You need to add code in two places:
+  * The part building the bit vector for the device descriptor.
+  * The part where the reading of the entpoint's value is actually done.
 
+If your firmware already contains the fw_sm_control branch and your application needs initialisation and/or sets default values on boot, do this in a separate function and call it in `hexabus_bootstrap_init_apps` in hexabus_app_bootstrap.c. If your app uses a contiki process, start the process in `hexabus_bootstrap_start_processes`.
+
+If the functionality you added is somehow optional, use #defines in hexabus-config.h and #if... constructs wherever your optional code is (you will see those throughout the codebase, especially in endpoint-access.c).
 
 If your endpoint is some kind of sensor then its reading might be of interest to other Hexabus devices on the network, you can broadcast its value if you want to.
-This is done via the `value_broadcast` process. Just set the variable "eid" declared at the top of `send_packet` to the eid you want to broadcast. If you want to broadcast multiple things, it might be best to adjust `send_packet` for now. In the future, `value_broadcast` might become more flexible. (If you want to write a better version yourself, feel free to contribute!)
+If you want to broadcast it periodically, you can set this up in hexabus_config.h -- just add it to the VALUE_BROADCAST_AUTO_EIDS (and don't forget to update VALUE_BROADCAST_NUMBER_OF_AUTO_EIDS).
+If the endpoint's value should be broadcast whenever some event occurs, you can do this by calling broadcast_value from the value_broadcast module.
