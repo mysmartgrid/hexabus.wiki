@@ -52,7 +52,7 @@ _Low Level_ -- documents you need for development and hardware hacking
 * [[HexaBus Plug]]
 * [[Hexabusplugjtagprogramming]]
 * [[Hexabusplugserialinterface]]
-* [[How to flash socket over the air using the bootloader]]
+* [[Hexabusprogramming]]
 * [[Hexabususbstick]]
 * [[Make Your Own Hexabus Device]]
 * [[Supply Modification the Low Voltage board]]
@@ -66,23 +66,23 @@ _PC Software_ -- programming and communicating with a Hexabus network from your 
 _Networking_ -- Interfacing the Hexabus with other devices
 
 * [[3rdpartysoftware]]
-* [[Controlling a plug from your computer]]
+* [[Hexabushostsoftware]]
 * [[iomega iconnect]]
 * [[RaspberryPi]]
 * [[Routing Hexabus Packets]]
-* [[Using TCPDump]]
+* [[Tcpdumpsniffing]]
 * [[Wireshark]]
 * [[Wiresharksniffing]]
 
 _Applications_ -- useful(?) things built using Hexabus hardware
 
-* [[Energy Meter Persistent Storage]]
+* [[Energy-Meter----Persistent-Storage]]
 * [[Hexabus autooff]]
 * [[Hexabus temperature sensor]]
 * [[Optocouplers on the hexabusplug]]
 * [[Proposed Hexabus Devices]]
 * [[Reading switch like devices using hexapush]]
-* [[Using a S 0 Meter]]
+* [[Using a S0 Meter]]
 * [[Using analogread]]
 * [[Using the BMP085 Pressure Sensor]]
 * [[Using the HYT321 humidity sensor]]
