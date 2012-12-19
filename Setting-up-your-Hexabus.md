@@ -49,3 +49,5 @@ With those tools, you can control your Hexabus devices from your PC, or record t
 If you want to use the Hexabus as a home automation system, you might want to have a look at the Hexabus Compiler and Hexabus Assembler.
 These tools can be used to write programs which run on the Hexabus devices themselves, making them autonomously react to network broadcasts.
 Their use is described under [[ITWM Playground]].
+
+If you have an Android phone or tablet connected to your WLAN, you could have a look at the Hexabus Android client located in the `sb-hexadroid` branch of the git repo!

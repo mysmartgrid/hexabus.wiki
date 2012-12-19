@@ -13,8 +13,8 @@ Our open-source wireless home automation system is now (almost) available. The f
   * Each device has a globally unique IPv6 address
   * Communication can be routed into existing IP networks (WLAN, Internet, ...)
 * No central control instance!
-  * Inputs to the network are broadcast, each device decides what to do based on its internatl programming.
-  * Control programs can be uploaded to devices wirelessly.
+  * Inputs to the network are broadcast, each device decides what to do based on its internal programming.
+  * Control programs can be created on a PC and uploaded to devices wirelessly.
 * Embedded devices running Contiki, a nice little operating system with support for networking (UDP, TCP, ICMP, ...) and processes.
 * Network traffic is encrypted using AES128, implemented in hardware.
 * Both hardware and software are open source and provide excellent interfaces for hacking (both hardware and software).
