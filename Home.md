@@ -37,6 +37,8 @@ Some of us also hang out in IRC - join #hexabus on hackint.
 
 ## Documentation
 
+*If you want to add information here, by all means feel free to do so. But please read the article on "[[Editing]]" first.*
+
 ### PC Software
 _programming and communicating with a Hexabus network from your PC_
 

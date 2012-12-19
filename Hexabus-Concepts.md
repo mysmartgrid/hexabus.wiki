@@ -1,3 +1,5 @@
+*This page is a brain dump from the early protocol development phase!*
+
 ## Endpoint
 * ID
 * Value
