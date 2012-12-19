@@ -10,14 +10,19 @@ Hexabus devices communicate on a wireless network using 6LoWPAN on 868MHz.
 This network is not compatible with the WLAN you might already be using, that's why you need the Hexabus USB Stick.
 This stick gives a PC or router the capability to communicate with a Hexabus network.
 
+### Quick-and-Dirty: Direct connection from a PC
+
 You can plug the stick directly into your PC.
 The steps necessary for such an installation are described under "[[Connect PC Directly]]".
 
-Such a setup has several disadvantages:
+*Such a setup has several disadvantages:*
+
 Only this one PC has direct access to the Hexabus network.
 If you have more than one PC or other devices connected to your home network (say, a Raspberry Pi, an Android phone, ...) you need to set up routing software on your PC, and the PC has to be up and running whenever some device wants to communicate with the Hexabus.
 
 Therefore, plugging a Hexabus USB Stick directly into a PC or laptop is only recommended for testing and debugging purposes.
+
+### More sophisticated: Connect via an OpenWRT router
 
 A more convenient Hexabus setup involves a wireless router.
 Read on how to set this on the page "[[Routing Hexabus packets]]".

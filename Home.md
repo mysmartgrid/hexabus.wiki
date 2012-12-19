@@ -2,7 +2,7 @@
 ## Home Page
 
 ***
-**If you just got your Hexabus hardware, please see the [[Setting up your Hexabus]] on how to set it up.**
+**If you just got your Hexabus hardware, please have a look at the article "[[Setting up your Hexabus]]" on how to set it up.**
 ***
 
 _Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
