@@ -1,3 +1,8 @@
+**This page is out of date**, and only here for reference.
+If you want to set up a new Hexabus network, please refer to [[Routing Hexabus Packets]].
+
+***
+
 ### 0. Prerequisites
 In order to get up and running, you need the following equipment:
 

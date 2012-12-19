@@ -51,7 +51,8 @@ _interfacing the Hexabus with other devices_
 * [[RaspberryPi]] -- Notes on installing Hexabus software on the Raspberry Pi.
 * [[Routing Hexabus Packets]] -- Setup necessary for multicast routing (connecting Hexabus to other IP networks)
 * [[Tcpdumpsniffing]] -- Watching what's going on in your Hexabus using tcpdump.
-* [[Wiresharksniffing]] -- Watching what'g goint on in your Hexabus using Wireshark.
+* [[Wiresharksniffing]] -- Watching what's going on in your Hexabus using Wireshark.
+* [[Connect PC Directly]] -- Connect your PC directly to Hexabus.
 
 ### Applications
 _useful(?) things built using Hexabus hardware_
@@ -114,14 +115,12 @@ _old documents..._
 * [[Hexabus Concepts]] -- Brain dump from the network protocol development.
 * [[Fieldtest]] -- Field test done at Chaos Communication Camp 2011.
 * [[Routing tests]] -- Documentation from the routing software development.
+* [[OpenWRT Guide]] -- old guide on how to set up an OpenWRT router for use with Hexabus.
 
 ### Loose Ends
 _orphaned documents that need to be updated and merged into something more useful_
 
-* [[Hexabushostsoftware]] -- Controlling a Plug from your Computer
-* [[Getting Started]]
 * [[Example state machines]]
-* [[Hexabus quickstart guide]]
 * [[Wireshark]]
 * [[Hexabus virtual machine]]
 
