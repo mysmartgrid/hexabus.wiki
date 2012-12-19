@@ -12,6 +12,9 @@ Our open-source wireless home automation system is now (almost) available. The f
 * Devices communicate using 6LoWPAN on 868MHz.
   * Each device has a globally unique IPv6 address
   * Communication can be routed into existing IP networks (WLAN, Internet, ...)
+* No central control instance!
+  * Inputs to the network are broadcast, each device decides what to do based on its internatl programming.
+  * Control programs can be uploaded to devices wirelessly.
 * Embedded devices running Contiki, a nice little operating system with support for networking (UDP, TCP, ICMP, ...) and processes.
 * Network traffic is encrypted using AES128, implemented in hardware.
 * Both hardware and software are open source and provide excellent interfaces for hacking (both hardware and software).
@@ -51,6 +54,7 @@ _interfacing the Hexabus with other devices_
 * [[Tcpdumpsniffing]] -- Watching what's going on in your Hexabus using tcpdump.
 * [[Wiresharksniffing]] -- Watching what's going on in your Hexabus using Wireshark.
 * [[Connect PC Directly]] -- Connect your PC directly to Hexabus.
+* [[Hexabus virtual machine]] -- How to connect to Hexabus from a VM.
 
 ### Applications
 _useful(?) things built using Hexabus hardware_
@@ -119,8 +123,6 @@ _old documents..._
 _orphaned documents that need to be updated and merged into something more useful_
 
 * [[Example state machines]]
-* [[Wireshark]]
-* [[Hexabus virtual machine]]
 
 ### Old news
 

@@ -26,7 +26,7 @@ You will see a blank screen window. To get help, just press the ``h`` key. This 
     ***********************************
 
 Obviously, by pressing ``s``, you can activate the sniffer mode. The USB stick responds with
-  
+
     Jackdaw now in sniffer mode
 
 Since the traffic is AES128 encrypted the USB stick will discard most of the packets. However, to capture all packets it is needed to set the USB stick in raw mode by pressing ``r``. The response will be
@@ -65,7 +65,6 @@ Usually, you want your production network to be encrypted. But for development i
 
 1. edit ``contiki-hexabus-main.c`` in ``firmware/contiki-2.x/platform/Hexabus-Socket``: Replace 
 
-
     uint8_t encryption_enabled = 1; //global variable for AES encryption
 
 with
@@ -79,3 +78,10 @@ in the source code (around line 109). There is no run-time switch for this.
 Do the same for the USB-Stick. The network is now unencrypted.
 
 Note: the Sockets still have to be paired with the USB-Stick so that they use the same PAN-ID.
+
+## The Hexabus Packet Dissector
+
+As searching for the right byte in a packet is quite annoying there is also a dissector for the hexabus protocol.
+The code can be found at <http://github.com/paalsteek/wireshark>.
+Unfortunately, the dissector is only able to read the 8bit-EID-format (current ``master`` branch).
+32bit EID functionality (packet format used in `development` and newer branches) will be added soon.
