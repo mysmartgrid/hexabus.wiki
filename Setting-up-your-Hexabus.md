@@ -22,6 +22,8 @@ If you have more than one PC or other devices connected to your home network (sa
 
 Therefore, plugging a Hexabus USB Stick directly into a PC or laptop is only recommended for testing and debugging purposes.
 
+*Note:* The PC with the USB stick does not have to be running if the Hexabus devices only want to communicate *amongst each other*. It is only needed for sending packets to the Hexabus network from the outside, or receiving Hexabus packets outside of the Hexabus.
+
 ### More sophisticated: Connect via an OpenWRT router
 
 A more convenient Hexabus setup involves a wireless router.
