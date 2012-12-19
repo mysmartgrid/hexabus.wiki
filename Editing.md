@@ -17,7 +17,7 @@ Long version:
 * Don't be afraid to change, delete or move stuff!
   * If you made a change that makes some information obsolete (say, you implemented a new version of hexaswitch that's much cooler than the current one), then change the pages about the old version, or write a page about the new version and remove the old pages.
       * If you really think the old information is still necessary, add a note to the old page:
-      "This page is obsolete. Please read (link to my new page) to find out how things are done now"
+        "This page is obsolete. Please read (link to my new page) to find out how things are done now"
   * If anything you do changes the order in which things are done, move stuff around.
     Cut and paste paragraphs, change links, do whatever is necessary to keep things in the right order!
       * For example, you made a new wireless router that makes the USB Stick in the PC obsolete in default setups, but still useful in some cases.
@@ -37,12 +37,11 @@ Long version:
   * If the page you added is only needed in a very special case, then you can put a link to it on one of the sub pages.
   * Please don't make "orphan" pages which can only be found through the "Pages" page!
 * Think about the reader.
-  * Look at what you wrote and try to imagine how a visitor to the Wiki sees it.
-      * Will they understand what you wrote?
-      * Will they be able to use the information you provided?
-  * Also---more importantly---think about this when you place links to a new article.
-      * How will a new user find the article?
-      * Will they find the information *when* it's relevant for them?
+  * At the moment, this Wiki is the only source of information about the Hexabus. It is used by first-time visitors trying to find out what Hexabus is about, by users who have just got their first Hexabus toys, and by people who have been playing with their toys for a while.
+      * Keep this in mind.
+      * What group of readers is your target audience?
+      * Does this target audience understand what you are writing?
+      * Do they *find* the article when they should read it?
       * For example, it's no use throwing articles about the inner workings of the firmware at a user who has not figured out how to ping their Hexabus devices yet.
 * The Wiki *can* be used as an idea dump, sketchbook, brainstorming tool as well. But don't confuse visitors!
   * It's nice to just dump ideas onto a page so you can arrange your thoughts, find out what you *really* want to implement, how to do things, etc.
