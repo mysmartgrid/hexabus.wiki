@@ -42,7 +42,7 @@ It contains some pieces of information you might find useful in order to keep th
     * How will a new user find the article?
     * Will they find the information *when* it's relevant for them?
     * For example, it's no use throwing articles about the inner workings of the firmware at a user who has not figured out how to ping their Hexabus devices yet.
-* The Wiki *can* be used as an idea dump, sketchbook, brainstorming tool as well.
+* The Wiki *can* be used as an idea dump, sketchbook, brainstorming tool as well. But don't confuse visitors!
   * It's nice to just dump ideas onto a page so you can arrange your thoughts, find out what you *really* want to implement, how to do things, etc.
   * But if you do so, please mark the pages you used for this accordingly. ("This page contains some brainstorming notes from the development of Hexafisch")
       * A new user might stumble upon your page and be very confused by your noncontiguous notes if they look like or are linked to like "real" documentation.
