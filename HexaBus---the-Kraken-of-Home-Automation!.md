@@ -1,5 +1,4 @@
 # HexaBus - the Kraken of Home Automation!
-## Home Page
 
 ***
 **If you just got your Hexabus hardware, please have a look at the article "[[Setting up your Hexabus]]" on how to set it up.**
