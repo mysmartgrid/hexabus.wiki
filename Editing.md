@@ -10,8 +10,10 @@ Share your knowledge in this Wiki using the power of **editing**!
 But please read this article before doing so.
 It contains some pieces of information you might find useful in order to keep the wiki nice and tidy.
 
-*tl;dr* (Re)move outdated information, link to new articles so people see them, use git and grep.
-
+***
+**tl;dr** *(Re)move outdated information, link to new articles so people see them, use git and grep.*
+***
+Long version:
 * Don't be afraid to change, delete or move stuff!
   * If you made a change that makes some information obsolete (say, you implemented a new version of hexaswitch that's much cooler than the current one), then change the pages about the old version, or write a page about the new version and remove the old pages.
       * If you really think the old information is still necessary, add a note to the old page:
@@ -36,12 +38,12 @@ It contains some pieces of information you might find useful in order to keep th
   * Please don't make "orphan" pages which can only be found through the "Pages" page!
 * Think about the reader.
   * Look at what you wrote and try to imagine how a visitor to the Wiki sees it.
-    * Will they understand what you wrote?
-    * Will they be able to use the information you provided?
+      * Will they understand what you wrote?
+      * Will they be able to use the information you provided?
   * Also---more importantly---think about this when you place links to a new article.
-    * How will a new user find the article?
-    * Will they find the information *when* it's relevant for them?
-    * For example, it's no use throwing articles about the inner workings of the firmware at a user who has not figured out how to ping their Hexabus devices yet.
+      * How will a new user find the article?
+      * Will they find the information *when* it's relevant for them?
+      * For example, it's no use throwing articles about the inner workings of the firmware at a user who has not figured out how to ping their Hexabus devices yet.
 * The Wiki *can* be used as an idea dump, sketchbook, brainstorming tool as well. But don't confuse visitors!
   * It's nice to just dump ideas onto a page so you can arrange your thoughts, find out what you *really* want to implement, how to do things, etc.
   * But if you do so, please mark the pages you used for this accordingly. ("This page contains some brainstorming notes from the development of Hexafisch")
