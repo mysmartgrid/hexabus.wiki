@@ -21,7 +21,7 @@
     | 28    | UINT8     | 0x02 | Hexonoff toggle                           | RW         |
     | 29    | FLOAT     | 0x05 | Lightsensor                               | R          |
     | 30    | UINT32    | 0x03 | IR Receiver                               | R          |
-
+    | 31    | BOOL      | 0x01 | Node liveness                             | R          |
     |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
