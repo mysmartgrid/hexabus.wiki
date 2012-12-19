@@ -1,4 +1,4 @@
-# HexaBus - the Kraken of Home Automation!
+## HexaBus - the Kraken of Home Automation!
 
 ***
 **If you just got your Hexabus hardware, please have a look at the article "[[Setting up your Hexabus]]" on how to set it up.**
