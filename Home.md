@@ -1,9 +1,8 @@
 # HexaBus - the Kraken of Home Automation!
 ## Home Page
 
-<!-- TODO : Upgrade this! -->
 ***
-**If you just got your Hexabus hardware, please see the [[Hexabus QuickStart Guide]] on how to set it up.**
+**If you just got your Hexabus hardware, please see the [[Setting up your Hexabus]] on how to set it up.**
 ***
 
 _Interested in buying hardware? [Register to be notified](http://signup.hexabus.net) as soon as we have devices available for sale._
@@ -17,8 +16,7 @@ Our open-source wireless home automation system is now (almost) available. The f
 * Network traffic is encrypted using AES128, implemented in hardware.
 * Both hardware and software are open source and provide excellent interfaces for hacking (both hardware and software).
 
-<!-- TODO : Upgrade this! -->
-See the [[Hexabus QuickStart Guide]] on how to set up your own Hexabus. If you want to use Hexabus with an OpenWRT router, the [[Getting Started]] page has a tutorial that helps you to get a working setup.
+Have a look at the article "[[Setting up your Hexabus]]" on how to set up your own Hexabus.
 
 ### News
 
