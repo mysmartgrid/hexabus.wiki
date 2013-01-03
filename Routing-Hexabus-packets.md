@@ -139,8 +139,16 @@ Now imagine that both networks are large. _Large_ large. A lot of traffic to the
 As with basic IP, we will need a dedicated program to take care of this. The program in this case is called `mrd6`, the multicast routing daemon for IPv6. To configure mrd6, open the file `/etc/mrd6.conf` on your OpenWRT device and replace it's contents with this:
 
 ```
-interfaces disable eth0;
-interfaces disable eth1;
+interfaces {
+	disable eth0;
+	disable eth1;
+	
+	br-lan pim data-timeout 172800000;
+	usb0 pim {
+		data-timeout 172800000;
+		hello-interval 172800000;
+	}
+}
 
 pim {
         enable bsr-candidate;
@@ -156,7 +164,8 @@ groups {
 }
 ```
 
-This file will tell mrd6 to not do anything on the interface `eth0` and `eth1`, because one of these is the WAN port connected to the internet, and the other one is an internal interface we need not concern ourselves with. The interfaces to your wired and wireless networks, as well as the USB interface to the HexaBus, are automatically enabled. It then tells mrd6 to do some magic (the "pim" sections), and to handle multicast groups matching the `ff05:/114` netmask. Since our HexaBus multicast address matches, mrd6 will feel responsible for it and ensure that traffic is forwarded from one network to all other interested networks.
+This file will tell mrd6 to not do anything on the interface `eth0` and `eth1`, because one of these is the WAN port connected to the internet, and the other one is an internal interface we need not concern ourselves with. The interfaces to your wired and wireless networks, as well as the USB interface to the HexaBus, are automatically enabled. For all relevant interfaces, it tells mrd to not assume a sending node to be gone unless it hasn't seen any multicast packet for two days, and it instructs mrd to not attempt to find another mrd instance on the Hexabus network.
+It then tells mrd6 to do some magic (the "pim" sections), and to handle multicast groups matching the `ff05:/114` netmask. Since our HexaBus multicast address matches, mrd6 will feel responsible for it and ensure that traffic is forwarded from one network to all other interested networks.
 
 To enable mrd6, run `uci commit`, `/etc/init.d/mrd6 enable` and `/etc/init.d/mrd6 start`.
 
@@ -250,9 +259,17 @@ This first allows route advertisements for network prefixes up to 64 bits in len
 
 ### Multicast routing on Debian
 
-For Debian, we can almost use the mrd configuration file we created on OpenWRT. Since our Debian machine has no interface `eth1`, disabling it will be of no use, and since our wired interface is `eth0` this time, we may not disable it at all. Simply deleting the two offending lines yields the configuration for Debian:
+For Debian, we can almost use the mrd configuration file we created on OpenWRT. Since our Debian machine has no interface `eth1`, disabling it will be of no use, and since our wired interface is `eth0` this time, we may not disable it at all. Simply deleting the two offending lines and replacing "br-lan" with "eth0" yields the configuration for Debian:
 
 ```
+interfaces {
+	eth0 pim data-timeout 172800000;
+	usb0 pim {
+		data-timeout 172800000;
+		hello-interval 172800000;
+	}
+}
+
 pim {
         enable bsr-candidate;
         enable rp-candidate;
