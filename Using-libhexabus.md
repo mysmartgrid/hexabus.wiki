@@ -1,8 +1,8 @@
-**This document refers to the _development_ branch of the repo.**
+**This document refers to the _development_ branch of the repo. There is currently a re-write of the libhexabus underway which will give it a much nicer interface (asynchronous network actions, filtering, ...). This documentation will be updated as soon as the new version is ready. In the mean time, you can check out the new version in the _bs-libhexabusfixes_ branch.**
 
 _libhexabus_ provides an abstraction layer that can help you if you want to develop your own software that communicates with _Hexabus_ devices. It can build packets to be sent over a UDP link and it can get the data out of received packets.
 
-If you are uncertain about how to use _libhexabus_, just look into the code for _hexaswitch_, this should explain most things.
+If you are uncertain about how to use _libhexabus_, just look into the code for _hexaswitch_, this should explain most of the basics you need to get started.
 
 ## The Packet Making Machine
 

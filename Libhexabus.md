@@ -26,7 +26,7 @@ Then you have to install libklio, because libhexabus depends on this.
     make release
     cd ..
 
-Make release builds packages for several linux distros, which can be installed using your package manager. If there is no package for your distro available or you don't want to use a package manager, just use make install.
+`make release` builds packages for several linux distros, which can be installed using your package manager. If there is no package for your distro available or you don't want to use a package manager, just use `make install`.
 After libklio is installed, you can grab a copy of the hexabus git repo:
 
     git clone https://github.com/mysmartgrid/hexabus.git
@@ -35,6 +35,8 @@ This repo contains all the hexabus software as well as the Hexabus device firmwa
 Feel free to look through the repo and browse the code.
 There are several branches containing different (mostly experimental) versions of the software.
 Most likely everything you need is in the `development` branch though.
+
+*Note: If you are looking for compatibility with older Hexabus devices, you might want to check out the `master` branch.*
 
 At the moment, we are only interested in `libhexabus`, so check out the development branch and go to the libhexabus directory.
 
