@@ -12,7 +12,7 @@ Our open-source wireless home automation system is now (almost) available. The f
 
 * Devices communicate using 6LoWPAN on 868MHz.
   * Each device has a globally unique IPv6 address
-  * Communication can be routed into existing IP networks (WLAN, Internet, ...)
+  * Communication can be routed to, from, and through existing IP networks (WLAN, Internet, ...)
 * No central control instance!
   * Inputs to the network are broadcast, each device decides what to do based on its internal programming.
   * Control programs can be created on a PC and uploaded to devices wirelessly.
@@ -31,10 +31,13 @@ Have a look at the article "[[Setting up your Hexabus]]" on how to set up your o
 ### Contact the developers
 
 We have two mailing lists:
-  * [HexaBus Anounce](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-anounce): Very low traffic
+  * [HexaBus Announce](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-announce): Very low traffic
   * [HexaBus Development](http://listserv.mysmartgrid.de/mailman/listinfo/hexabus-dev): The main communication channel for developers.
 
-Some of us also hang out in IRC - join #hexabus on hackint.
+
+You can follow Hexabus on Twitter: [@6bus](http://twitter.com/6bus)!
+
+Some of us also hang out on IRC - join #hexabus on hackint.
 
 ## Documentation
 
