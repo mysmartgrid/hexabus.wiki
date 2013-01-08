@@ -1,55 +1,75 @@
-This page describes the setup of the ITWM playground. This page is currently just a scratchpad, so be careful! Keywords etc. might change as the compiler is being developed.
+This page describes how to set up and use the Hexabus Compiler.
 
-# Hardware setup
+# Preliminaries
 
+We assume here that you have your Hexabus already up and running, can ping all your devices, and that your computer can send packets to them and receive broadcasts from them. If this is not the case, please have a look at [[Setting up your Hexabus]]. If you have problems with your setup, please contact us on our mailing list or through any other communication channel listed on the [[Home]] page.
 
-# Software setup
+You should also have the libhexabus toolset already installed, because the hexaupload tool contained in it is needed to upload programs to your Hexabus devices. Installation instructions for libhexabus can be found [here](Libhexabus).
 
-## Writing state machines
-The compiler resides in the `development`. Check it out, then
+Afterwards you can install the Hexabus Assembler and Hexabus compiler:
+
+Both programs reside in the development branch. Let's check it out, and install the Hexabus Assembler (also called *hba* or *hbasm*) first.
+
+    $ git checkout development
+    $ cd hostsoftware/hba
+    $ make release
+    $ sudo dpkg -i build/<releasefile>
+
+The assembler should build and you will have the binary `/usr/bin/hbasm` on your computer. You can check this with `hbasm --version`.
+
+The installation of the Hexbabus Compiler (also called *hbc* or *hbcomp*) works similarly:
 
     $ cd hostsoftware/hbc
     $ make release
     $ sudo dpkg -i build/<releasefile>
 
-The compiler should build and you now have the binary `/usr/bin/hbcomp`. Do the same with the assembler:
+This installs the binary `/usr/bin/hbcomp`, and if everything worked correctly it should report its version number when called with `hbcomp --version`.
 
-    $ cd hostsoftware/hba
-    $ make release
-    $ sudo dpkg -i build/<releasefile>
+# The first state machine
 
-and for the upload tool, you need to install the libhexabus tools:
+## The Playground Project on Github
 
-    $ cd hostsoftware/libhexabus
-    $ make release
-    $ sudo dpkg -i build/<releasefile>
+The source files and a make file for the project above are maintained as a separate project on github:
 
+https://github.com/mysmartgrid/hexabus-playground
+
+A simple 
+
+    git clone git@github.com:mysmartgrid/hexabus-playground.git
+    cd hexabus-playground
+    make upload
+
+should compile, assemble and upload the state machine onto a given plug. Please note that the infrastructure does not generate dependency information, which is why the make file is rather crude.
+
+This project can be used as a template for your own experiments.
+
+## Step-by-Step introduction
 
 Let's build this simple state machine:
 
 ![The simple state machine we build.](images/playground-small.png)
 
-A [larger version](images/playground.png) is also available. The
-The compiler needs several input files - lets create a project directory for them:
+A [larger version](images/playground.png) of the picture is also available. The
+The compiler needs several input files - let's create a project directory for them:
 
     $ mkdir hexabus-playground
     $ cd hexabus-playground
 
-In the first step, create a file `devices.hbh`: This file is a header that contains all the device definitions that are part of the playground:
+In the first step, create a file `devices.hbh`: This file is a header that contains all the device definitions that are part of the project:
 
-    alias hexanode {
+    device hexanode {
       # The IP of the machine on which hexanode is running.
       ip fe80::50:c4ff:fe04:20c;
       eids {25};
     }
-    
-    alias lamp1 {
+
+    device lamp1 {
       # this is a plug which controls a lamp.
       ip fe80::50:c4ff:fe04:83f6;
       eids {1};
     }
 
-    alias localhost {
+    device localhost {  # This is a hack which should not be needed in future versions of hbcomp!
       ip ::1;
       eids {4};
     }
@@ -63,13 +83,13 @@ The file `endpoints.hbh` defines the "verbs" that are being used on the devices.
       datatype BOOL;
       access {write};
     }
-    
+
     endpoint button {
       eid 4;
       datatype BOOL;
       access {broadcast};
     }
-    
+
     endpoint button_pressed {
       eid 25;
       datatype UINT8;
@@ -80,21 +100,20 @@ For example, the `power` endpoint describes a HexaPlug's ability to switch somet
 
     include devices.hbh;
     include endpoints.hbh;
-    
+
     machine light_switch {
       states {
         init, on, off
       };
-    
+
       in(init) {
         if (true) {
           write lamp1.power:=0;
           goto off;
         }
       }
-    
+
       in(on) {
-        # TODO: Check value
         if (ep hexanode.button_pressed == 1) {
           write lamp1.power:=0;    
           goto off;
@@ -104,9 +123,8 @@ For example, the `power` endpoint describes a HexaPlug's ability to switch somet
           goto off;
         }
       }
-    
+
       in(off) {
-        # TODO: Check value
         if (ep hexanode.button_pressed == 1) {
           write lamp1.power:=1;    
           goto on;
@@ -132,7 +150,7 @@ Now we will compile the program. Generate a build directory (`mkdir build`) and 
 
     $ hbcomp playground.hbc -o build/playground_
 
-In the `build` directory, a file named `playground_lamp1.hba` was generated. The hexanode-based device just sends data and has no behavior, so no program was generated --- all devices that do not have write commands will not have a hba-file.
+In the `build` directory, a file named `playground_lamp1.hba` was generated. The hexanode-based device just sends data and has no behavior, so no program was generated---all devices that do not have write commands will not have a hba-file.
 
 ### Assembling the state machines
 
@@ -146,18 +164,3 @@ The datatype definition file will be generated by the compiler in the future. Th
 
 The state machine is now ready to be used.
 
-## The Playground Project on Github
-
-The source files and a make file for the project above are maintained as a separate project on github:
-
-https://github.com/mysmartgrid/hexabus-playground
-
-A simple 
-
-    git clone git@github.com:mysmartgrid/hexabus-playground.git
-    cd hexabus-playground
-    make upload
-
-should compile, assemble and upload the state machine onto a given plug. Please note that the infrastructure does not generate dependency information, which is why the make file is rather crude.
-
-This project can be used as a template for your own experiments. 
