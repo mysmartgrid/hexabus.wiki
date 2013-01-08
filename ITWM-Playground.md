@@ -6,6 +6,8 @@ We assume here that you have your Hexabus already up and running, can ping all y
 
 You should also have the libhexabus toolset already installed, because the hexaupload tool contained in it is needed to upload programs to your Hexabus devices. Installation instructions for libhexabus can be found [here](Libhexabus).
 
+## Installing the Hexabus Compiler and Assembler
+
 Afterwards you can install the Hexabus Assembler and Hexabus compiler:
 
 Both programs reside in the development branch. Let's check it out, and install the Hexabus Assembler (also called *hba* or *hbasm*) first.
@@ -27,13 +29,15 @@ This installs the binary `/usr/bin/hbcomp`, and if everything worked correctly i
 
 # The first state machine
 
+We will now build and install a simple demonstration state machine.
+
 ## The Playground Project on Github
 
-The source files and a make file for the project above are maintained as a separate project on github:
+The source files and a make file for the project below are maintained as a separate project on github:
 
 https://github.com/mysmartgrid/hexabus-playground
 
-A simple 
+A simple
 
     git clone git@github.com:mysmartgrid/hexabus-playground.git
     cd hexabus-playground
