@@ -48,6 +48,7 @@ _programming and communicating with a Hexabus network from your PC_
 
 * [[Basic PC tools|Libhexabus]] -- Tools for the PC for direct device control and packet viewing.
 * [[Hexabus Compiler]] -- Short description of how to use the Hexabus compiler and Assembler.
+* [[Hexabus Assembler]] -- The Hexabus Assembler, low-level language to program a single Hexabus device.
 * [[Programming with Libhexabus|Using libhexabus]] -- Make your own Hexabus compatible PC programs.
 
 ### Networking
