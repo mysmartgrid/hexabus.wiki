@@ -92,17 +92,16 @@ If you want to write nothing, you have to issue a write to endpoint 0 (or use da
 
 The assembler uses a data type file which has to be given at the command line.
 This data type definition file is *necessary*.
-If it is not given, all the data type in the resulting byte code are set to 0, which means nothing ever gets written.
+If it is not given, the data types of all the WRITEs in the resulting byte code are set to 0, which means nothing ever gets written.
 
 After the set command, the target states of the transition follow.
 There is a ``goodstate`` and a ``badstate``.
 The good state is entered if a the WRITE to the endpoint given in the set command succeeds, the bad state is entered if it fails.
 
 *Note: At the moment there is no application which makes use of the badstate mechanism.
-The badstate therefore is not relevant with current firmware versions.
-It is sufficient to define the goodstate.*
+The badstate therefore is not relevant with current firmware versions.*
 
-After the goodstate and badstate keywords, state names can be given.
+After the goodstate and badstate keywords, (valid) state names have to be given.
 
 ### Assembling and upload
 
@@ -113,6 +112,8 @@ Hexabus Assembler can be used to generate a transition graph of a program.
 The graph of the above program (which can be found in under examples/switchonoff.hba) looks like this:
 
 ![graph of program switchonoff.hba](images/switchonoff.png)
+
+(conditions are rectangles. Black arrows point from a state to an outgoing transition's condition. Red arrows point from a condition to a badstate, green arrows point to a goodstate.)
 
 It can be assembled into bytecode with the command
 
