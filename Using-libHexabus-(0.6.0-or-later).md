@@ -39,7 +39,7 @@ Represents a packet with contents of some specified type. Provides one extra acc
 
 #### template class ValuePacket&lt;TValue&gt; : TypedPacket
 
-Represents a packet that contains a value. Provides on extra accessor: `TValue value()`, which contains the value of the packet. Valid template parameters for `TValue`, with the equivalent hexabus datatype identifiers, are:
+Represents a packet that contains a value. Provides one extra accessor: `TValue value()`, which contains the value of the packet. Valid template parameters for `TValue`, with the equivalent hexabus datatype identifiers, are:
 
 <table>
  <thead>
@@ -91,7 +91,7 @@ Represents a packet that contains a value. Provides on extra accessor: `TValue v
  </tr>
 <table>
 
-Please note that this class cannot be instantiated with parameters of TValue not listed above. Attempting to instantiate anyway will result in a compile-time assertion.
+Please note that this class cannot be instantiated with parameters of TValue not listed above. Attempting to instantiate anyway will result in a compile-time assertion failure.
 
 #### template class InfoPacket&lt;TValue&gt; : ValuePacket&lt;TValue&gt;
 
@@ -110,3 +110,55 @@ Valid instantiatons (as defined by ValuePacket) provide a constructor `WritePack
 Represents an endpoint info packet (packet type HXB_PTYPE_EPINFO). Note that, according to the hexabus packet format, the `datatype` member of this class need not correlate with the actual `value`. In fact, the `datatype` member contains the data type of the endpoint, while `value` contains a textual description of the endpoint.
 
 Provides a constructor `EndpointInfoPacket(uint32_t eid, uint8_t datatype, const std::string& value, uint8_t flags = 0)`.
+
+#### class PacketVisitor
+
+As mentioned earlier, all packet classes are visitable. The PacketVisitor class provides the visitor interface for these purposes. One abstract `visit` method is provided for each valid packet type, where valid packet types are the leaves of the inheritance tree described above. Additionally, a method `visitPacket(const Packet&)` is provided, the default implementation simply defers to `packet.accept`.
+
+## Network handling
+
+You should now have a rough idea of how packets are represented and what you can do with their representations. Packets alone are not very useful, though, with a method to send and receive them, usually to and from the hexabus network. The `hexabus::Socket` class takes care of this, converting Packet instances to packets on the network and vice versa.
+
+### class Socket
+
+Two constructors are provided:
+
+* `Socket(boost::asio::io_service& io)`: intialize a socket and bind it to a given boost::asio::io_service.
+* `Socket(boost::asio::io_service& io, const std::string& interface)`: intialize a socket and bind it to a given boost::asio::io_service. Additionally, for all packets sent to a multicast address, use the network interface named `interface` for egress.
+
+Both constructors may throw instances of `NetworkException`.
+The second constructor will usually only be useful if (a) your computer has more than one network interface, (b) at least one of these interfaces has no unicast path to the target hexabus network, and (c) you want to send hexabus broadcasts.
+
+#### Sending packets
+
+Packets can be sent with the `send()` overloads, all of which receive a `const Packet&` as first parameter:
+
+* `send(const Packet& packet)` send the packet to the hexabus multicast address and port
+* `send(const Packet& packet, const boost::asio::ip::address_v6& dest)`: send the packet to the given IP address on the default port
+* `send(const Packet& packet, const boost::asio::ip::udp::endpoint& dest)`: send the packet to the given endpoint. An endpoint holds both an IP address and a port.
+
+The send methods may throw instances of `NetworkException`.
+
+Sending packets may bind the socket to a random unused port, if the socket was not previously bound.
+
+#### Receiving packets
+
+By default, a socket is bound to the unspecified address and unspecified port, so no packets can be received. The socket must first be bound to a valid address before packets can be received, the `bind` and `listen` methods are provided to do this:
+
+* `bind(const boost::asio::ip::address_v6& addr)`: bind the socket to the given IP address and a random unused port
+* `bind(const boost::asio::ip::udp::endpoint& ep)`: binds the socket to the given endpoint.
+* `listen(const boost::asio::ip::address_v6& addr)`: bind the socket to the given IP address and the hexabus default port. This is a convenience method, the same effect can be achieved with `bind` and the correct port number.
+
+These methods may throw instances of `NetworkException`.
+
+Receiving packets can now be done in two ways, synchronously and asynchronously.
+
+For synchronous receive, the method `receive(const filter_t& filter = filtering::any())` is provided. The `filter` parameter will be explained later. Calling `receive()` on a socket will listen on the bound address and return a `std::pair<Packet::Ptr, boost::asio::ip::udp::endpoint>` for the first packet received. The `first` member of the pair behaves like a pointer to a Packet instance, the `second` member holds the IP address and port the packet was sent from.
+
+This method may throw instances of `GenericException`.
+
+For asynchronous receive, use the method `onPacketReceived(const on_packet_received_slot_t& callback, const filter_t& filter = filtering::any())`. `callback` accepts any argument that can be called with a `const Packet&` as first parameter, and a `boost::asio::ip::udp::endpoint` as second parameter. Again, please ignore the second parameter for now. This method registers a receive handler and returns a `boost::signals2::connection`, which may be used to cancel the receive handler. As long as the handler is active, and the underlying IO service is running, packets received by the socket will be passed to all registered handlers.
+
+Receiving a packet may still yield an error, as in the synchronous case, but throwing exceptions is not an option to pass these errors. If you are interested in these errors, use the method `onAsyncError(const on_async_error_slot_t& callback)` to register an error handler. When async packet receive sees an error, all active error handlers will be called with the appropriate exception as it would be thrown by the synchronous receive method.
+
+Receive handlers and error handlers may be registered and cancelled seperately.
