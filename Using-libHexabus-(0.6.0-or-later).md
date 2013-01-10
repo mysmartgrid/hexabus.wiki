@@ -1,4 +1,4 @@
-## Packet handling
+## Packet handling (libhexabus/packet.hpp)
 
 Since every interaction in and with a Hexabus network hinges on the packets, packet handling will be discussed first.
 
@@ -115,7 +115,7 @@ Provides a constructor `EndpointInfoPacket(uint32_t eid, uint8_t datatype, const
 
 As mentioned earlier, all packet classes are visitable. The PacketVisitor class provides the visitor interface for these purposes. One abstract `visit` method is provided for each valid packet type, where valid packet types are the leaves of the inheritance tree described above. Additionally, a method `visitPacket(const Packet&)` is provided, the default implementation simply defers to `packet.accept`.
 
-## Network handling
+## Network handling (libhexabus/socket.hpp)
 
 You should now have a rough idea of how packets are represented and what you can do with their representations. Packets alone are not very useful, though, with a method to send and receive them, usually to and from the hexabus network. The `hexabus::Socket` class takes care of this, converting Packet instances to packets on the network and vice versa.
 
@@ -162,3 +162,86 @@ For asynchronous receive, use the method `onPacketReceived(const on_packet_recei
 Receiving a packet may still yield an error, as in the synchronous case, but throwing exceptions is not an option to pass these errors. If you are interested in these errors, use the method `onAsyncError(const on_async_error_slot_t& callback)` to register an error handler. When async packet receive sees an error, all active error handlers will be called with the appropriate exception as it would be thrown by the synchronous receive method.
 
 Receive handlers and error handlers may be registered and cancelled seperately.
+
+#### Receive filtering (libhexabus/filtering.hpp)
+
+Recall the `filter` parameter to the receive methods mentioned above. A filter is anything that returns a boolean value when called as `f(packet, source)` with a `const Packet& packet` and a `const boost::asio::ip::udp::endpoint source`. Returning a `true` value indicates a packet match, meaning that the packet should be passed to you. Accordingly, returning `false` indicates a mismatch, meaning that the packet will not be returned to you. Since any function with a valid signature is acceptable here, you could write a filter that matches only packets with EID 42 as follows:
+
+```cpp
+bool eidMatch(const Packet& packet, const boost::asio::ip::udp::endpoint& from)
+{
+  hexabus::EIDPacket* p = dynamic_cast<hexabus::EIDPacket*>(&packet);
+  return p && p->eid() == 42;
+}
+```
+
+Writing filters like this is rather cumbersome, so libhexabus provides a nice way to write simple filters: *filter expressions*. Filter expressions live in the namespace `hexabus::filtering`. For brevity, this section will assume that `namespace hf = hexabus::filtering` holds.
+
+Filter expressions have two distinct properties: **match** and **value**. When evaluated as a filter, a non-matching filter expression is equivalent to filter returning `false`. A matching filter expression is equivalent to a filter returning the value of the filter expression. Note that filter expression values are not restricted to boolean type, but more on this later.
+
+There are a number of atomic filter expressions:
+
+<table>
+ <thead>
+  <tr>
+   <td>name</td>
+   <td>Matches when</td>
+   <td>Value</td>
+  </tr>
+ </thead>
+ <tr>
+  <td>`hf::isError()`</td>
+  <td>always</td>
+  <td>bool (packet is an error packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::isQuery()`</td>
+  <td>always</td>
+  <td>bool (packet is a query packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::isEndpointQuery()`</td>
+  <td>always</td>
+  <td>bool (packet is an endpoint query packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::isEndpointInfo()`</td>
+  <td>always</td>
+  <td>bool (packet is an endpoint info packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::isInfo<TValue>()`</td>
+  <td>always</td>
+  <td>bool (packet is an info packet with value type TValue)</td>
+ </tr>
+ <tr>
+  <td>`hf::isWrite<TValue>()`</td>
+  <td>always</td>
+  <td>bool (packet is a write packet with value type TValue)</td>
+ </tr>
+ <tr>
+  <td>`hf::eid()`</td>
+  <td>packet is an EIDPacket instance</td>
+  <td>uint32_t (EID of the packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::value<TValue>()`</td>
+  <td>packet is ValuePacket&lt;TValue&gt; instance</td>
+  <td>TValue (value member of the packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::sourceIP()`</td>
+  <td>always</td>
+  <td>boost::asio::ip::address_v6 (sender address of the packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::sourcePort()`</td>
+  <td>always</td>
+  <td>uint16_t (sender port of the packet)</td>
+ </tr>
+ <tr>
+  <td>`hf::constant<TValue>(const TValue& value)`</td>
+  <td>always</td>
+  <td>TValue (value given in function call)</td>
+ </tr>
+</table>
