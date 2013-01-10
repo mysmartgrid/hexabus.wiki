@@ -190,58 +190,81 @@ There are a number of atomic filter expressions:
   </tr>
  </thead>
  <tr>
-  <td>`hf::isError()`</td>
+  <td>hf::isError()</td>
   <td>always</td>
   <td>bool (packet is an error packet)</td>
  </tr>
  <tr>
-  <td>`hf::isQuery()`</td>
+  <td>hf::isQuery()</td>
   <td>always</td>
   <td>bool (packet is a query packet)</td>
  </tr>
  <tr>
-  <td>`hf::isEndpointQuery()`</td>
+  <td>hf::isEndpointQuery()</td>
   <td>always</td>
   <td>bool (packet is an endpoint query packet)</td>
  </tr>
  <tr>
-  <td>`hf::isEndpointInfo()`</td>
+  <td>hf::isEndpointInfo()</td>
   <td>always</td>
   <td>bool (packet is an endpoint info packet)</td>
  </tr>
  <tr>
-  <td>`hf::isInfo<TValue>()`</td>
+  <td>hf::isInfo<TValue>()</td>
   <td>always</td>
   <td>bool (packet is an info packet with value type TValue)</td>
  </tr>
  <tr>
-  <td>`hf::isWrite<TValue>()`</td>
+  <td>hf::isWrite<TValue>()</td>
   <td>always</td>
   <td>bool (packet is a write packet with value type TValue)</td>
  </tr>
  <tr>
-  <td>`hf::eid()`</td>
+  <td>hf::eid()</td>
   <td>packet is an EIDPacket instance</td>
   <td>uint32_t (EID of the packet)</td>
  </tr>
  <tr>
-  <td>`hf::value<TValue>()`</td>
+  <td>hf::value<TValue>()</td>
   <td>packet is ValuePacket&lt;TValue&gt; instance</td>
   <td>TValue (value member of the packet)</td>
  </tr>
  <tr>
-  <td>`hf::sourceIP()`</td>
+  <td>hf::sourceIP()</td>
   <td>always</td>
   <td>boost::asio::ip::address_v6 (sender address of the packet)</td>
  </tr>
  <tr>
-  <td>`hf::sourcePort()`</td>
+  <td>hf::sourcePort()</td>
   <td>always</td>
   <td>uint16_t (sender port of the packet)</td>
  </tr>
  <tr>
-  <td>`hf::constant<TValue>(const TValue& value)`</td>
+  <td>hf::constant<TValue>(const TValue& value)</td>
   <td>always</td>
   <td>TValue (value given in function call)</td>
  </tr>
 </table>
+
+When evaluating a filter expression as a filter, non-bool values are coerced to bool using the usual C++ semantics for this operation.
+
+Filter expression may be composited to form larger filter expressions. Available operators are all relational operators, all arithmetic operators, the boolean negation operator `!`, all bitwise operators (`& | ^`) and the boolean shortcut operators (`&& ||`). When using operators, values used in filter expressions that are not filter expressions themselves need not be wrapped in `hf::constant` calls.
+
+Additionally to the atomic expressions and the operators, another operation is provided: the match-to-value coercion operator `has`. Applying this operator to a filter expression discard the value of the expression, matches always, is boolean valued, and has `true` as it's value if and only if the enclosed filter expression matches. As such, `has(hf::eid())` will be `true`-valued for EID packets and `false` for everything else.
+
+Coming back to our example from earlier, a filter expression to match packets with EID 42 could be written as `hs(hf::eid()) && hf::eid() == 42`. Using the property of filter expressions that non-matches are equivalent to a `false` value, we may also write this as `hf::eid() == 42`. Another filter expression, matching on UINT32 values that are not zero (and nothing else), may thus be written als `hf::value<uint32_t>()`.
+
+
+### Node liveness (libhexabus/liveness.hpp)
+
+Occasionally it is useful to periodically report that the current node in the network is still alive. A special hexabus endpoint has been reserved for this purpose, and libhexabus provides the `LivenessReporter` class to handle such reports.
+
+The class provides one constructor: `LivenessReporter(Socket& socket, boost::posix_time::time_duration interval = boost::posix_time::minutes(60))`. The first parameter indicates the socket the reporter should bind to, liveness reports are sent for that socket. The second parameter, defaulting to one hour, indicates the default report interval.
+
+The report interval may be changed using the `interval` property of the class. The default should be sufficient, but applications that require shorter reporting intervals could be conceived.
+
+Reporting the current liveness state unconditionally and right now can be done by calling `reportAlive(bool alive = true)`. This will broadcast one information packet from the reserved liveness endpoint through the socket.
+
+Periodic liveness reporting can be initiated with `start()` and stopped with `stop()`. Periodic reporting requires the IO service used by the socket to be running and is equivalent to calling `reportNow()` once for each `interval()` of time passed.
+
+When first bringing up a node that has not communicated with the network earlier, multicast router along the way to the hexabus network will not know about this new node. To reliably communicate with the network, state must be created along the path; the `establishPaths(unsigned int hopCount)` method is provided for this. Calling this method is equivalent to calling `reportNow()` a total of `hopCount + 1` times, waiting one second between each invocation. Note that this call blocks the current thread of execution during this time period. If you wish to asynchronously establish paths, construct another LivenessReporter with an interval of one second (or your preferred interval for establishing Paths), start it and stop it again at the appropriate time, or call `reportNow()` yourself.
