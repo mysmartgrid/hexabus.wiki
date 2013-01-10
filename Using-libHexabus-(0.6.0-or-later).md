@@ -89,7 +89,7 @@ Represents a packet that contains a value. Provides one extra accessor: `TValue 
   <td>HXB_DTYPE_66BYTES</td>
   <td>Vectors longer than 66 bytes will be rejected, shorter vector will be zero-padded</td>
  </tr>
-<table>
+</table>
 
 Please note that this class cannot be instantiated with parameters of TValue not listed above. Attempting to instantiate anyway will result in a compile-time assertion failure.
 
