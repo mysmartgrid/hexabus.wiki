@@ -12,11 +12,14 @@ Therefore a Hexabus Assembler program is made up of two (main) structures: *cond
 
 As in Hexabus Compiler programs, comments are denoted by an octothorpe and span to the next line break.
 
-The first statement in a Hexabus Assembler program is the definition of the initial state:
+The first statement in a Hexabus Assembler program is the definition of the target address and the initial state:
 
+    target d00f::50:c4ff:fe04:1234;
     startstate init;
 
-Here, the state with the name ``init`` is defined as the starting state.
+The target address is used by the hexaupload tool which transfers the binary files from the Hexabus Assembler to the Hexabus devices.
+It can be overridden on the command line when hexaupload is started.
+In this example, the state with the name ``init`` is defined as the starting state.
 Afterwards, there follow several conditions:
 
     condition toggle_on {
@@ -119,8 +122,8 @@ The graph of the above program (which can be found in under examples/switchonoff
 
 It can be assembled into bytecode with the command
 
-    hbasm switchonoff.hba -d /usr/share/hexabus/std_datatypes.hb -o switchonoff.hbs
+    hbasm switchonoff.hba -d datatypes.hb -o switchonoff.hbs
 
-(When installing the assembler, a datatype file which has the datatypes of the endpoints defined in [[Currently used EIDs]] is placed in /usr/share/hexabus)
+(The Hexabus compiler will generate a datatype file when called with the -d option which contains datatype information of all the endpoint used in the Hexabus Compiler program. Additionally, when installing the assembler, a datatype file which has the datatypes of the endpoints defined in [[Currently used EIDs]] is placed in /usr/share/hexabus/std_datatypes.hb)
 
 The resulting file switchonoff.hbs can be uploaded to a device with ``hexaupload <device IP address> -p switchonoff.hbs``.
