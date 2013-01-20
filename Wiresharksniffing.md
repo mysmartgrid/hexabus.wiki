@@ -83,5 +83,5 @@ Note: the Sockets still have to be paired with the USB-Stick so that they use th
 
 As searching for the right byte in a packet is quite annoying there is also a dissector for the hexabus protocol.
 The code can be found at <http://github.com/paalsteek/wireshark>.
-Unfortunately, the dissector is only able to read the 8bit-EID-format (current ``master`` branch).
-32bit EID functionality (packet format used in `development` and newer branches) will be added soon.
+The dissector now allow to inspect the 8bit-EID-format (current ``master`` branch) as well as the new
+32bit-EID-format (packet format used in `development` and newer branches).
