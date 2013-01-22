@@ -56,5 +56,9 @@ All Hexabus devices which have the *same* state machine ID now reset their state
 If you use the Hexabus Compiler, the state machine IDs are automatically generated, so you don't have to worry about them.
 Each state machine has its own unique ID, which can be viewed in the graph export of the Hexabus Compiler program, and the Hexabus Assembler programs belonging to the same state machine will have the same state machine ID.
 
+If you program your devices with the Hexabus Assembler and you don't want to make use of the auto-reset mechanism, just use state machine ID 0.
+A state machine ID `0` disables the auto-reset mechanism for this state machine.
+It is never broadcast on endpoint 12 and the state machine doesn't reset if any broadcast on EP 12 is received.
+
 **Note:** If you have multiple Hexabus Compiler programs running on the same Hexabus network, you will have to edit the state machine IDs in the Hexabus Assembler programs manually, otherwise some state machines may have the same ID even though they are independent.
 In the future a more comfortable way of distributing multiple HBC programs into a single Hexabus network will be implemented.
