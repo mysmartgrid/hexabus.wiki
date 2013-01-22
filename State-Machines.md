@@ -38,45 +38,23 @@ The state machine keeps track of how long it has remained in its current state b
 
 # Programming
 
-## Get the current state machine
-To get the current state machine just navigate your browser (or curl/...) to [IPv6-Addr. of board]/sm_get.shtml
-## For now the easiest method: Use the State Machine Configurator
-### Step 1 (optional): Think about your state machine
-The point of this step is to get a graphical representation of the state machine from which you can read what you want to enter into the web interface. Keep in mind that we're making a Mealy machine here, so the output (actions the Hexabus device should do) belongs to the transitions, not to the states.
-### Step 2: Make a condition table
-Identify the distinct conditions. Distinct here means that each condition only has to be entered once, even if it belongs to multiple state transitions. Break the conditions down into Source IP, EID, Operator, Value, and enter them into the table. **The IP address has to be zero padded!** At the moment, there is room for 18 conditions in the EEPROM.
-### Step 3: Make a transition table
-Now make a table entry for each transition of your state machine. All states have to have indices from 0 to 255. Those numbers go into the fromState, goodState and badState fields. When the device boots up, it starts out in state 0. If your endpoint write requests can fail, you can use the badState property to go to a different state if it does. For most cases, it should be OK to put the same index into the goodState and badState fields. The EID and value you put here are what's written when the transition is executed.
-### Step 4: Hit parse and submit
-The parse tables converts the tables into the string representation that's being submitted to the device. If you want the same state machine on several devices, just copy that string. The submit button submits the field, sending you to a page where you can see what's now stored in the device's state machine memory.
+The web interface and hardcoding isn't needed any more. Use the [[Hexabus Assembler]] and [[Hexabus Compiler]] to generate and edit your state machines.
 
-## Method 1: Hardcoding
-**this is deprecated and should only be used for a good reason**
+# The Auto-Reset mechanism.
 
-The content of the state machine program eeprom needs to be hardcoded into the state_machine.c (near PROCESS_BEGIN(); 
-See [[Example state machines]] to get a more detailed impression.
+Sometimes a Hexabus device can experience an unexpected reboot, e.g. because of a power outage in a part of a Hexabus network.
+The state machine running on this device is then reset to its "init" state.
+There are cases in which you may want other state machines to also reset then, e.g. when you have a single state machine in your Hexabus Compiler program which spans multiple physical Hexabus devices.
 
-## Method 2: Using the WebInterface directly on the device
-**this is deprecated because the webinterface got much simpler. However, the config strings mentioned here are still in use, they're just build automatically. If you want to work with the strings themselves (e.g. if you generate them from some other tool or want to copy them from device to device), just scroll down all the way in the State Machine Configurator to see the input field**
-Every Hexabus device has a simple webserver. If you navigate your browser to the IP of the device, there should be something called "State Machine Configurator" in the navigation bar on the left.
-Via this WebInterface it is possible to change the state machine code at runtime - however, no validation whatsoever of the input data is performed, so be careful.
-The configuration form will output a string, formatted in a certain way. The format is as follows:
+This behaviour is modeled by the state machine auto reset mechanism:
 
-    -ConditionTable.-TransitionTable.
+Each device knows its state machine ID.
+This ID can be found in the Hexabus Assembler program for the device, in the line starting with `machine` in the beginning of the file.
+When a Hexabus device cold-reboots, it sends out this machine ID on endpoint 12.
+All Hexabus devices which have the *same* state machine ID now reset their state machine into the init state.
 
-A ConditionTable line looks like this:
+If you use the Hexabus Compiler, the state machine IDs are automatically generated, so you don't have to worry about them.
+Each state machine has its own unique ID, which can be viewed in the graph export of the Hexabus Compiler program, and the Hexabus Assembler programs belonging to the same state machine will have the same state machine ID.
 
-    SourceIP.SourceEID.DataType.Operator.Value.
-
-a TransitionTable line is very similar:
-
-    FromState.Cond#.Eid.DataType.Value.GoodState.BadState.
-
-Using curl you can avoid the web interface with the following command:
-
-Post:
-
-    curl -d "tables=<state machine string>" -g http://[<ipv6 of your board>]/sm_post.shtml
-Get:
-
-    curl -g http://[<ipv6 of your board>]/sm_get.shtml
+**Note:** If you have multiple Hexabus Compiler programs running on the same Hexabus network, you will have to edit the state machine IDs in the Hexabus Assembler programs manually, otherwise some state machines may have the same ID even though they are independent.
+In the future a more comfortable way of distributing multiple HBC programs into a single Hexabus network will be implemented.
