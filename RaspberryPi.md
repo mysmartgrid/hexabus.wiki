@@ -33,7 +33,7 @@ You can follow the instructions of [Robin](http://blog.rtwilson.com/how-to-set-u
 
     $ apt-get install daemontools daemontools-run
 
-Then, edit /etc/service to add the services you want unter daemontool's supervision. I added a directory hexalog:
+Then, edit /etc/service to add the services you want under daemontool's supervision. I added a directory hexalog:
 
     $ mkdir /etc/service/hexalog
     $ cat <<__EOF__ > /etc/service/hexalog/run
@@ -59,7 +59,7 @@ Then, you can start the hexalog service using
 
     $ svc -u /etc/service/hexalog
 
-For each process, the daemontools fork a supervisor, which takes care of restarting the service in case of failures. The process list looks like this:
+For each process, the daemontools process forks a supervisor, which takes care of restarting the service in the case where it fails. The process list looks like this:
 
     $ ps faxu
     22536  0.0  0.2   1720   532 ?        Ss   15:51   0:00 /bin/sh /usr/bin/svscanboot
