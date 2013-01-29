@@ -55,6 +55,7 @@ When a Hexabus device cold-reboots, it sends out this machine ID on endpoint 12.
 All Hexabus devices which have the *same* state machine ID now reset their state machine into the init state.
 
 If you use the Hexabus Compiler, the state machine IDs are automatically generated (MD5sum of the state machine name), so you don't have to worry about them.
+When you run multiple Hexabus Compiler programs on the same Hexabus network, please make sure that each state machine name is unique, otherwise some state machines might share the same state machine ID which can lead to undesired effects.
 
 If you program your devices with the Hexabus Assembler, you can use any non-zero 128-bit number (in Hexadecimal form) as a state machine ID.
 If you don't want to make use of the auto-reset mechanism, just use state machine ID 0.
