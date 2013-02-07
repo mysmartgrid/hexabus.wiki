@@ -144,4 +144,4 @@ It is possible to use the same file for endpoint and device definitions.
 
 You might want to edit the files manually anyways, because the endpoint names are rather descriptive (and therefore tend to be quite long). Additionally, all the Hexabus Plugs using the development firmware have the same device name, which doesn't work if your network has more than one plug.
 
-Since hexinfo only addes newly discovered information to the files, it can be used to make a list of all devices and their endpoints in a network. It has to be called once for each device IP address, using the same endpoint/device file each time. (we're working on a mechanism automate this, too!)
+Since hexinfo only addes newly discovered information to the files, it can be used to make a list of all devices and their endpoints in a network. It has to be called once for each device IP address, using the same endpoint/device file each time. (we're working on a mechanism to automate this, too!)
