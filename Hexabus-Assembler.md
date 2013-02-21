@@ -21,7 +21,8 @@ The first statement in a Hexabus Assembler program is the definition of the targ
 
 The target address is used by the hexaupload tool which transfers the binary files from the Hexabus Assembler to the Hexabus devices.
 It can be overridden on the command line when hexaupload is started.
-The device name is the name the device appears under in hexinfo and other hexabus tools.
+The device name is the name the device will appear under in hexinfo and other hexabus tools.
+If you enter `device_name 0`, then the device name will not be changed.
 The machine ID is needed if several devices run the same Hexabus Compiler state machine, so that all devices know which state machine they "belong to" (it is used to reset the whole shared state machine in case one of the devices running it experiences a power outage).
 If you want to program a single device using Hexabus Assembler, you can set this ID to 0.
 In this example, the state with the name ``init`` is defined as the starting state.
