@@ -109,7 +109,7 @@ _protcol definition and design_
 * [[New Hexabus Protocol]] -- Description of the network protocol.
 * [[The Date and Time Service]] -- Control Hexabus devices based on what time it is.
 * [[State Machines]] -- They run the home automation programs!
-* [[Uploading]] -- The protocol used for uploading state machines.
+* [[Uploading Protocol]] -- The protocol used for uploading state machines.
 
 If you want to dive deeper into the inner workings of the Hexabus, [this PDF](https://github.com/mysmartgrid/hexabus/wiki/resources/project_hexabus.pdf) is a good starting point.
 
