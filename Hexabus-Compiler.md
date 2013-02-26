@@ -192,6 +192,8 @@ So the workflow basically looks like this:
 
 Once you figured out the steps, this is probably easier than the image makes it look!
 
+We are even planning to make it even easier for you and provide you with a way to run this automaticalle (Makefile!).
+
 ## The Language Elements (in more Detail)
 
 The sections above should have given you a quick overview what a Hexabus Compiler program should look like.
