@@ -37,6 +37,5 @@ Simon:
 
 Matthias Klein / Democenter:
 
-* 1x Hexabus Plug+
-* 1x Hexabus Plug
+* 2x Hexabus Plug+
 * 1x Stick
