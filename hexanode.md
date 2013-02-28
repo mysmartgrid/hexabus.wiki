@@ -3,4 +3,4 @@
 ## Prerequisites
 
  * boost
- * cpp-netlib: [Installation notes](/cpp-netlib-installation)
+ * cpp-netlib: [Installation notes](cpp-netlib-installation)
