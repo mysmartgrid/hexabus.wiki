@@ -12,7 +12,7 @@
     | 9     | UINT8     | 0x02 | Statemachine control                      | RW         |
     | 10    | BYTES     | 0x08 | Statemachine upload receiver              | W          |
     | 11    | BOOL      | 0x01 | Statemachine upload ack/nack              | R          |
-    | 21    | BYTE66    | 0x08 | Power meter (W)                           | R          |
+    | 21    | BYTES     | 0x08 | Power meter (W)                           | R          |
     | 22    | FLOAT     | 0x05 | Analogread                                | R          |
     | 23    | UINT8     | 0x02 | Window shutter                            | RW         |
     | 24    | UINT8     | 0x02 | Hexapush pressed buttons                  | R          |
