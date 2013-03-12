@@ -23,7 +23,7 @@ At the moment, a Hexabus-Socket broadcasts its Endpoint 2 every 60 to 90 seconds
 
 Endpoints that have EIDs divisable by 32 are special endpoints. They contain device descriptors. EID 0 has to be present on every Hexabus device, EIDs 32, 64, ... are optional.
 
-When EID 0 is queried on a Hexabus device, it has to reply with an info packet containing its device descriptor. The device descriptor is a 32 Bit field. The 32 bits in the field correspond to the endpoints with the EIDs 1 to 32 (the LSB to 1, the MSB to 32). If a bit is set, the corresponding endpoint exists on the device. If Endpoints above 32 are in use, the 32nd bit of the device descriptor on EID 0 is set. Querying EID 32 will reveal thirty-two more endpoints. The next device descriptor will then be at EID 64, and so on.
+When EID 0 is queried on a Hexabus device, it has to reply with an info packet containing its device descriptor. The device descriptor is a 32 Bit field. The 32 bits in the field correspond to the endpoints with the EIDs 0 to 31 (the LSB to 0, the MSB to 31). If a bit is set, the corresponding endpoint exists on the device. <del>If Endpoints above 32 are in use, the 32nd bit of the device descriptor on EID 0 is set.</del> Querying EID 32 will reveal thirty-two more endpoints. The next device descriptor will then be at EID 64, and so on.
 
 ## Hexabus Packet types
 ### `0x00`: Error
