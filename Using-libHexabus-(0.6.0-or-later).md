@@ -155,7 +155,7 @@ Receiving packets can now be done in two ways, synchronously and asynchronously.
 
 For synchronous receive, the method `receive(const filter_t& filter = filtering::any())` is provided. The `filter` parameter will be explained later. Calling `receive()` on a socket will listen on the bound address and return a `std::pair<Packet::Ptr, boost::asio::ip::udp::endpoint>` for the first packet received. The `first` member of the pair behaves like a pointer to a Packet instance, the `second` member holds the IP address and port the packet was sent from.
 
-This method may throw instances of `GenericException`.
+This method may throw instances of `GenericException`. It is merely a synchronous wrapper around the asynchronous receive functionality, providid for convenience. As such, running this method may have side effects on other users of the underlying io_service, such as (but not excluding) timer callback firing or asynchronous receives completing.
 
 For asynchronous receive, use the method `onPacketReceived(const on_packet_received_slot_t& callback, const filter_t& filter = filtering::any())`. `callback` accepts any argument that can be called with a `const Packet&` as first parameter, and a `boost::asio::ip::udp::endpoint` as second parameter. Again, please ignore the second parameter for now. This method registers a receive handler and returns a `boost::signals2::connection`, which may be used to cancel the receive handler. As long as the handler is active, and the underlying IO service is running, packets received by the socket will be passed to all registered handlers.
 
