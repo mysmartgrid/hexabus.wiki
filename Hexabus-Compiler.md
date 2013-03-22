@@ -170,6 +170,30 @@ The state machine is now ready to be used.
 
 More information about the Hexabus Assembler can be found in its [[Wiki artikle|Hexabus Assembler]].
 
+## Workflow
+
+You can use the other tools provided in the Hexabus repository to automate the process of programming Hexabus devices.
+If you have a network with some Hexabus devices in it, it can automatically be scanned, and the properties of the devices stored in Hexabus Compiler header files, using `hexinfo -c -e file.hbh -d file.hbh`.
+If you want to change the names of your devices, you can edit the device file (the one after the `-d` parameter).
+If you want to use different names for your endpoints (some of them are quite long to type all the time), you can edit the endpoint file (the one after the `-e` parameter).
+Be sure to adjust the access levels---unfortunately as of now, there is no way to auto-detect those.
+
+All you have to write manually now is your module or state machine code.
+
+Then you can compile the file into a set of Hexabus Assembler files.
+You should also use the compiler to generate the datatype definition file for the assembler (`-d` command line option).
+
+Now you can assemble all the .hba files into binary state machine images.
+Hexabus Assembler will also write the target IP address into the image files, so when uploading those files using `hexaupload`, you do not have to specify the address again.
+
+So the workflow basically looks like this:
+
+![hexinfo / hbc workflow](images/hexinfo-hbc-workflow.png)
+
+Once you figured out the steps, this is probably easier than the image makes it look!
+
+We are even planning to make it even easier for you and provide you with a way to run this automaticalle (Makefile!).
+
 ## The Language Elements (in more Detail)
 
 The sections above should have given you a quick overview what a Hexabus Compiler program should look like.

@@ -15,6 +15,7 @@ Bernd (CC-B5-5A-0B-04-00 .. -FF)
 * CC-B5-5A-0B-04-5B-00-01: Treppenhauslicht (Simon)
 * CC-B5-5A-0B-04-04-0F-00: Bastelboard Bernd Bootloaderexperiment
 * CC-B5-5A-FF-FE-0B-04-A3: Energy Meter Persistent Store Test
+* CC-B5-5A-FF-FE-0B-04-A4: DevBoard für HexaGlow
 
 Dominik (CC-B5-5A-0B-02-00 .. -FF)
 

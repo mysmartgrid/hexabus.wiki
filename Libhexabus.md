@@ -61,15 +61,15 @@ Dumping all received Hexabus packets to the console can be done by running `hexa
 
 If you want to send a write packet to a specific Hexabus device, run
 
-    hexaswitch <IP addr> -c set -e <eid> -d <datatype> -v <value>
+    hexaswitch -i <IP addr> -c set -e <eid> -d <datatype> -v <value>
 
-For instance, to send WRITE packet with the BOOLean value 0 and EID 1 to the device at abcd::50:c4ff:fe04:1234, use `hexaswitch abcd::50:c4ff:fe04:1234 -c set -e 1 -d 1 -v 0`.
+For instance, to send WRITE packet with the BOOLean value 0 and EID 1 to the device at abcd::50:c4ff:fe04:1234, use `hexaswitch set abcd::50:c4ff:fe04:1234 -e 1 -d 1 -v 0`.
 
 A list of datatypes can be seen running `hexaswitch --help`.
 
 Inquiring the value of a specific endpoint is done using the get command:
 
-    hexaswitch <IP addr> -g get -e <eid>
+    hexaswitch <IP addr> -c get -e <eid>
 
 Example: To get the current value of endpoint 1 on device abcd::50:c4ff:fe04:1234, use `hexaswitch abcd::50:c4ff:fe04:1234 -c get -e 1`.
 

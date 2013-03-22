@@ -34,3 +34,8 @@ Simon:
 * 2 Prototyping Board
 
 * 1 Stick (mit "neuer" FW) an Lurschi rausgegeben zum Probieren
+
+Matthias Klein / Democenter:
+
+* 2x Hexabus Plug+
+* 1x Stick
