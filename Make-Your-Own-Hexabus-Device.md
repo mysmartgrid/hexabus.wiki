@@ -42,8 +42,8 @@ The connection to the Hexabus world is made through the Endpoint Registry. Once 
 * Give your endpoint a name. Declare the name as `static const char ep_name[] PROGMEM = "<your name>";`
 * Describe the endpoint. This is done by declaring an endpoint descriptor:
   ```C
-  ENDPOINT_DESCRIPTOR ep = ep_your_name = {
-    .datatype = <your datatype>,
+  ENDPOINT_DESCRIPTOR ep_your_name = {
+    .datatype = <your hxb_datatype>,
     .eid = <your EID>,
     .name = ep_name,
     .read = read, // name of your read function
