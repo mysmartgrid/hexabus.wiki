@@ -10,9 +10,9 @@ Currently it's controlled by writing data (color codes) to endpoint 20 -- via a 
 
 Endpoint 20 takes UINT8 data. Each byte has four parts: 2 bit to control blinking, and 2 bit for each red, green and blue.
 
-  Bit number |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
-    --------------------------------------------------------------------------
-             | blink control |      red      |     green     |      blue     |
+    Bit number |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+      --------------------------------------------------------------------------
+               | blink control |      red      |     green     |      blue     |
 
 ### static colors
 
