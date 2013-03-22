@@ -4,7 +4,7 @@
 
 The Hexagl0w is a modified IKEA FADO, with a Hexasense prototype board plus HexaHorst inside.
 
-Currently it's controlled by writing data (color codes) to endpoint 20 -- via a state machine or using hexaswitch.
+Currently it's controlled by writing data (color codes) to endpoint 20 -- via a state machine or using hexaswitch. Keep in mind you have to enter the codes into hexaswitch in decimal, not hexadecimal.
 
 ## Color code format
 
@@ -18,7 +18,9 @@ Endpoint 20 takes UINT8 data. Each byte has four parts: 2 bit to control blinkin
 
 If the blink control bits are set to `00`, each color channel (red/green/blue) can be controlled in four levels: Off (`00`), 33% brightness (`01`), 66% brightness (`10`), and full brightness (`11`).
 
-For instance, the value `00 01 00 11` (19 in decimal) sets no blinking (`00`), 33% red (`01`), 0% green (`00`), and 100% blue (`11`).
+For instance, the value `00 01 00 11` (19 in decimal) sets no blinking (`00`), 33% red (`01`), 0% green (`00`), and 100% blue (`11`), which is approximately what you see in the photo above.
+
+Right now a finer resolution of color values and fancy animations like slowly cycling through colors is available, but very likely will be in the future.
 
 ### blinking
 
