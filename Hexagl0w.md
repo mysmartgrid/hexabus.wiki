@@ -4,7 +4,7 @@
 
 The Hexagl0w is a modified IKEA FADO, with a Hexasense prototype board plus HexaHorst inside.
 
-Currently it's controlled by writing data (color coeds) to endpoint 20 -- via a state machine or using hexaswitch.
+Currently it's controlled by writing data (color codes) to endpoint 20 -- via a state machine or using hexaswitch.
 
 ## Color code format
 
