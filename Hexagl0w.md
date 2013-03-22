@@ -18,7 +18,7 @@ Endpoint 20 takes UINT8 data. Each byte has four parts: 2 bit to control blinkin
 
 If the blink control bits are set to `00`, each color channel (red/green/blue) can be controlled in four levels: Off (`00`), 33% brightness (`01`), 66% brightness (`10`), and full brightness (`11`).
 
-For instance, the value `00 01 00 11` sets no blinking (`00`), 33% red (`01`), 0% green (`00`), and 100% blue (`11`).
+For instance, the value `00 01 00 11` (19 in decimal) sets no blinking (`00`), 33% red (`01`), 0% green (`00`), and 100% blue (`11`).
 
 ### blinking
 
