@@ -1,6 +1,6 @@
 # Hexagl0w
 
-![photo of hexagl0w](https://github.com/wiki/mysmartgrid/hexabus/images/hexagl0w.jpeg)
+![photo of hexagl0w](https://raw.github.com/wiki/mysmartgrid/hexabus/images/hexagl0w.jpeg)
 
 The Hexagl0w is a modified IKEA FADO, with a Hexasense prototype board plus HexaHorst inside.
 
