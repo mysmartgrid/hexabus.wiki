@@ -33,19 +33,25 @@ Compile hexaswitch, and try out the network functions the Hexabus Socket softwar
 In most cases, the functionality you want to add is best implemented as one or multiple Contiki processes.
 Whether you use a process or just add some functions is up to you.
 
-The connection to the Hexabus world is made through `endpoint_access`. Here's what you have to do to add a new endpoint:
+The connection to the Hexabus world is made through the Endpoint Registry. Once you have implemented everything to your liking, adding an endpoint to control your new code from the network requires only a few simple steps:
 
-* Add your endpoint ID to shared/endpoints.h -- use the NAME defined there instead of the literal EID everywhere else.
-* Add a `case` for your endpoint ID in `endpoint_get_datatype` returning the data type of your endpoint.
-* Add a `case` for your endpoint ID in `endpoint_get_name` which writes the name of your endpoint into the buffer.
-* Add a `case` for your endpoint ID in `endpoint_write`. This is executed when someone sends a WRITE packet for your endpoint, or when the state machine executes a switching rule changing your endpoint's value. Feel free to use events, function calls, or whatever you like. If your operation is too complicated, put it in a function somewhere else and call it from `endpoint_write`, so that the list of endpoint IDs doesn't get too cluttered. You can also use an error code if the write fails. The state machine (which is yet to be implemented) will recognize this. Also, make sure to check the `datatype` before actually executing the WRITE.
-* Add a case for your endpoint ID in `endpoint_read`. You need to add code in two places:
-  * The part building the bit vector for the device descriptor.
-  * The part where the reading of the entpoint's value is actually done.
-
-If your firmware already contains the fw_sm_control branch and your application needs initialisation and/or sets default values on boot, do this in a separate function and call it in `hexabus_bootstrap_init_apps` in hexabus_app_bootstrap.c. If your app uses a contiki process, start the process in `hexabus_bootstrap_start_processes`.
-
-If the functionality you added is somehow optional, use #defines in hexabus-config.h and #if... constructs wherever your optional code is (you will see those throughout the codebase, especially in endpoint-access.c).
+* Add your endpoint ID to `shared/endpoints.h` -- use the NAME defined there instead of the literal EID everywhere else.
+* Include `shared/endpoints.h` and `endpoint_registry.h`
+* Add a `read` function to your code. This will be called whenever your endpoint is read, e.g. by queries. The prototype for such a function is `static enum hxb_error_code read(struct hxb_value* val)`. Simply assign the current value of your endpoint to the appropriate member of `val` for primitive types (e.g. `val->v_float` for floating point values) or copy it into the appropriate member for strings and binary packets. Return `HXB_ERR_SUCCESS` on success, or another hxb_error_code on error.
+* If required, add a `write` function. These functions have the prototype `static enum hxb_error_code write(const hxb_envelope* env)` and will we called whenever the endpoint is written to. `env->value` will contain the value written to the endpoint for primitive types, or a pointer to the value for strings and binary packets. Writes from other devices in the network will set `ev->src_ip` to the ip of the device that sent the write packet, and `ev->src_port` to the corresponding port. Write from the state machine will be executed with `src_ip == ::1` and `src_port == 0`.
+* Give your endpoint a name. Declare the name as `static const char ep_name[] PROGMEM = "<your name>";`
+* Describe the endpoint. This is done by declaring an endpoint descriptor:
+  ```C
+  ENDPOINT_DESCRIPTOR ep = ep_your_name = {
+    .datatype = <your datatype>,
+    .eid = <your EID>,
+    .name = ep_name,
+    .read = read, // name of your read function
+    .write = write // name of your write function, or 0 if the endpoint is read-only
+  };
+  ```
+  The endpoint registry will check data types for you, take care of EID matching, packet handling and other mundane tasks.
+* Call `ENDPOINT_REGISTER(ep_your_name)` somewhere. At this point, your endpoint will be known to the system.
 
 If your endpoint is some kind of sensor then its reading might be of interest to other Hexabus devices on the network, you can broadcast its value if you want to.
 If you want to broadcast it periodically, you can set this up in hexabus_config.h -- just add it to the VALUE_BROADCAST_AUTO_EIDS (and don't forget to update VALUE_BROADCAST_NUMBER_OF_AUTO_EIDS).
