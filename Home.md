@@ -66,7 +66,7 @@ _interfacing the Hexabus with other devices_
 ### Applications
 _useful(?) things built using Hexabus hardware_
 
-* [[Hexagl0w]] -- A colorul light orb powered by Hexabus.
+* [[Hexagl0w]] -- A colorful light orb powered by Hexabus.
 * [[Energy-Meter----Persistent-Storage]] -- Store energy meter readings through a power outage.
 * [[Hexabus autooff]] -- Hexabus device used to cut stand-by power consumption.
 * [[Hexabus temperature sensor]] -- Measure temperature using Hexabus and a DS18S20 temperature sensor.
