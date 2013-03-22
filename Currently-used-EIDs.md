@@ -13,7 +13,8 @@
     | 10    | BYTES66   | 0x08 | Statemachine upload receiver              | W          |
     | 11    | BOOL      | 0x01 | Statemachine upload ack/nack              | R          |
     | 12    | BYTES16   | 0x09 | Statemachine emergency reset ID           | R          |
-    | 21    | BYTES66   | 0x08 | Power meter (W)                           | R          |
+    | 20    | UINT8     | 0x02 | LED / Hexagl0w Color                      | RW         |
+    | 21    | BYTES66   | 0x08 | Power meter (W) [Flukso]                  | R          |
     | 22    | FLOAT     | 0x05 | Analogread                                | R          |
     | 23    | UINT8     | 0x02 | Window shutter                            | RW         |
     | 24    | UINT8     | 0x02 | Hexapush pressed buttons                  | R          |
