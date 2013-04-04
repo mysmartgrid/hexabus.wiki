@@ -57,7 +57,7 @@ The package installs three executables in your system: `hexaswitch`, `hexalog`, 
 
 `hexaswitch --help` tells you about the command line syntax of hexaswitch.
 
-Dumping all received Hexabus packets to the console can be done by running `hexaswtich -c listen`, or, if you want to listen on a specific interface, `hexaswitch -c listen -I<interface name>`, e.g. `hexaswitch -c listen -Iusb0`.
+Dumping all received Hexabus packets to the console can be done by running `hexaswitch -c listen`, or, if you want to listen on a specific interface, `hexaswitch -c listen -I<interface name>`, e.g. `hexaswitch -c listen -Iusb0`.
 
 If you want to send a write packet to a specific Hexabus device, run
 
