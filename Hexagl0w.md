@@ -55,4 +55,12 @@ Packet Type: 16Bytes (each of the fields is one byte wide)
 
 The firmware can be found in the bl-hexagl0w branch (along with a version of hexaswitch that's capable of sending 16byte packets, which you'll also need), so if you happen to have a PCA9532 LED driver chip and a Hexabus devboard, you can make your own Hexagl0w and give it a try.
 
-At the moment, color cycling is not yet fully implemented. The "command" does not do anything yet, but if you set the cycle times, you can get some neat blinking and fading effects already. (If you want a constant color, just set cycle time to 0)
+If you just want it to glow in a constant color, just set cycle time to 0 and begin and end of each channel to the same value.
+
+For nice glowy fading effects, you can use the cycle time:
+If begin and end of a channel differ and the cycling time for that channel is greater than zero, the hexagl0w will fade between those values (the time is cycle_time * 0.08 seconds for now) depending on the "command" byte.
+Each channel has a bit in the command byte: H has the LSB, S has bit 1, and V bit 2.
+If the channel's bit is set, its channel will fade back and forth between the begin and end values.
+If the bit is not set, the channel will fade from its begin to its end value, and then jump back to the begin value.
+
+Keep in mind that due to the limitations of the LED driver chip and the way the HSV color coding is implemented, not all color combinations are possible.
