@@ -1,4 +1,9 @@
 ***
+* This page documents an old way to write state machines and should not be used. Instead, look at the [HexaBus-Compiler] page.
+***
+
+
+***
 *Not all of these have been ported to the string representation that's being used in the web interface. Some are still C code. If you know what you're doing, you can paste that code into state_machine.c for now, or somewhere else where it gets executed once. But since there is some restructuring pending for the state machine code, memory layout may change and they might stop working in a future development firmware.*
 
 *The examples which are in C are mostly for custom hardware anyway, so chances are if you build something where you'd need one of those, you have to customize it anyway.*
