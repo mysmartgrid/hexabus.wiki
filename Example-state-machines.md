@@ -1,5 +1,5 @@
 ***
-* This page documents an old way to write state machines and should not be used. Instead, look at the [HexaBus-Compiler] page.
+This page documents an old way to write state machines and should not be used. Instead, look at the [hexabus compiler](Hexabus-Compiler) page.
 ***
 
 
