@@ -133,4 +133,14 @@ It can be assembled into bytecode with the command
 
 (The Hexabus compiler will generate a datatype file when called with the -d option which contains datatype information of all the endpoint used in the Hexabus Compiler program. Additionally, when installing the assembler, a datatype file which has the datatypes of the endpoints defined in [[Currently used EIDs]] is placed in /usr/share/hexabus/std_datatypes.hb)
 
-The resulting file switchonoff.hbs can be uploaded to a device with ``hexaupload <device IP address> -p switchonoff.hbs``.
+The resulting file switchonoff.hbs can be uploaded to a device with ``hexaupload -p switchonoff.hbs``. If you want to upload the file to a different device than its `target`, just add the IP address of that device using the -i command line argument.
+
+## Renaming a device
+
+You can rename a device without changing its program: Make a minimal .hba file, that means a file just containing the header, without an actual state machine:
+
+    target abcd:0000:0000:0000:0050:c4ff:fe04:1234;
+    device_name MyNewDevice;
+    machine 0;
+
+You can then assemble that file (`habsm -i rename.hba -o rename.hbs`) and upload it to the device (`hexaupload -p rename.hbs`). This will change the name of the device without affecting the program running on it.
