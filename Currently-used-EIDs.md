@@ -35,6 +35,7 @@
     | 39    | UINT8     | 0x02 | Generic dial gauge #6                     | R          |
     | 40    | UINT8     | 0x02 | Generic dial gauge #7                     | R          |
     | 41    | UINT32    | 0x03 | PV power production measurement           | R          |
+    | 42    | UINT32    | 0x03 | Power balance (Production - Consumption)  | R          |
     |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
