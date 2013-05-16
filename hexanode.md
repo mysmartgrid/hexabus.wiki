@@ -19,10 +19,11 @@ You need to specify the MIDI input port using ````-p````:
 
 The web frontend consists of a node.js frontend that provides a responsive HTML5 interface, and a backend which integrates with the hexabus network and forwards certain measurements to the web frontend.
 
-For the frontend:
+For the frontend, please install node v0.8X manually. Then:
 
     $ cd webfrontend
-    $ noderun app.js  # or plain node
+    $ npm install
+    $ node app.js  # or plain node
 
 For the backend:
 
