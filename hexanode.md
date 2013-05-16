@@ -6,6 +6,7 @@ The hexanode consists of programs that connect other devices to the hexabus netw
 
  * boost
  * cpp-netlib: [Installation notes](cpp-netlib-installation)
+ * a recent version of node (0.8.X)
 
 ## Installation notes (for Intersolar)
 
