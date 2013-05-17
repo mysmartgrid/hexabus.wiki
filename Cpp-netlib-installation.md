@@ -7,6 +7,7 @@ Unfortunately, cpp-netlib does not provide an automatic installation mechanism. 
     $ cmake -DCMAKE_BUILD_TYPE=Release ..
     $ make
     $ sudo cp -r libs/* /usr/local/lib
+    $ cd ..
     $ sudo cp -r boost /usr/local/include
 
 ## Links & notes
