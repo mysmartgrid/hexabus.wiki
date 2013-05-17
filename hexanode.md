@@ -4,7 +4,8 @@ The hexanode consists of programs that connect other devices to the hexabus netw
 
 ## Prerequisites
 
- * boost
+ * boost 1.48 (use package libboost1.48-all on ubuntu)
+ * alsa & rtmidi
  * cpp-netlib: [Installation notes](cpp-netlib-installation)
  * a recent version of node (0.8.X)
 
