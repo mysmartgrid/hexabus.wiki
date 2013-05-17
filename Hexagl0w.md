@@ -63,4 +63,4 @@ Each channel has a bit in the command byte: H has the LSB, S has bit 1, and V bi
 If the channel's bit is set, its channel will fade back and forth between the begin and end values.
 If the bit is not set, the channel will fade from its begin to its end value, and then jump back to the begin value.
 
-Keep in mind that due to the limitations of the LED driver chip and the way the HSV color coding is implemented, not all color combinations are possible.
+Keep in mind that due to the limitations of the LED driver chip and the way the HSV color coding is implemented, not all color combinations are possible. If you think of the HSV color space as a cone (black at the tip of the cone, and the colors at the round end, grey in the middle), the subset of this space which is supported by the hexagl0w is the surface of the cone, plus the central axis (from the tip (black) to the center of the round end (white)).
