@@ -22,11 +22,12 @@ A Hexabus USB Stick can be flashed using the pre-installed bootloader.
 
 # JTAG
 
-The boards in the Hexabus Socket (and the Hexabos Development Boards) have a micromatch connector through which the JTAG interface of the microcontroller can be reached.
-The connections are described (Hexabusplugserialinterface)[here].
+The boards in the Hexabus Socket (and the Hexabus Development Boards) have a micromatch connector through which the JTAG interface of the microcontroller can be reached.
+The connections are described [[here | Hexabusplugserialinterface]].
 
 Using this connector, a firmware image can be uploaded using avrdude with the command
-    avrdude -c jtag2 -P usb -p atmega1284p -U flash:w:Hexabus-Socket.hex -F
+
+`avrdude -c jtag2 -P usb -p atmega1284p -U flash:w:Hexabus-Socket.hex -F`
 
 (if you are using a JTAGICEmkII. For other JTAG programmers (AVR Dragon and JTAGICEmkIII work fine, others also should work) replace the part behind the `-c`)
 
@@ -36,10 +37,12 @@ You can make a simple power supply adaptor that looks like this:
 
 ![hexabus lv board power adaptor](https://raw.github.com/wiki/mysmartgrid/hexabus/images/stromadapter.jpg)
 
+The adaptor in the image can power two Hexabus boards at the same time - it has all but the power wires between the two micromatch plugs cut.
+
 The internal power supply of the Hexabus Plug should **never** be used for this! Plugging it in with the case open would apply mains voltage to the HV board of the Hexabus Plug, which has several exposed solder points. *The Hexabus Plug should only be plugged into a power socket when the case is closed tightly!*
 
 # The Bootloader
 
-The USB stick can be flashed using the bootloader. The necessary steps are described (Bootloader Documentation)[here].
+The USB stick can be flashed using the bootloader. The necessary steps are described [[here | Bootloader Documentation]].
 
 While flashing Hexabus USB Sticks using the bootloader works fine, the current version of the bootloader has some problems when uploading firmware to a Hexabus Plug wirelessly, and does not always work as intended, especially when there are several active Hexabus devices around or there is other traffic on the Hexabus radio frequency. It can nevertheless be used to upload a firmware image to a Hexabus device.
