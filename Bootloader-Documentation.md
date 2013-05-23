@@ -5,11 +5,12 @@ ___
 Both, the USB-Stick and the Socket are shipped with a preinstalled bootloader which is used to update the firmware. The update is done on a PC with the "BootloaderFlasher" program which transfers a Intel-Hex file to the appropriate bootloader.
 
 ###Starting the bootloader:
-*	If Contiki is running, by pressing the button 5 sec long
+*	If Contiki is running, by pressing the button approximately 8 sec long
 *	By holding the button pressed, while plugging the socket
 
-In both cases an EEPROM-Flag will be set. After the successful flashing, it will again be disabled. 
+In both cases an EEPROM-Flag will be set. While in the bootloeder, the LED on the Hexabus Plug will blink quickly (it will first blink slowly when it goes into pairing mode. Keep holding the button until it blinks more quickly). After the successful flashing (or a 30 second timeout), it will again be disabled. 
 
+Note: Not all Hexabus Plugs have the bootloader installed. If your Plug just reboots when you press the button for 8 seconds, there is no bootloader.
 
 ###Integrity check of the Flash-memory: 
 
