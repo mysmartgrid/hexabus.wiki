@@ -4,8 +4,6 @@ _Keep in mind that the Hexabus software and the Hexabus protocol are work in pro
 
 **This document refers to the _development_ branch of the repository.**
 
-## Getting Started
-
 You need:
 
 * A Hexabus prototype board or a Hexabus Socket
@@ -13,16 +11,14 @@ You need:
 * A copy of the source tree from the development branch
 * All the related software (avr-gcc, cmake, avrdude, ...)
 
-_Note to Linux users: The avr-gcc version 4.5 that comes with Arch Linux and Ubuntu 11.10 does not compile Contiki. You need avr-gcc version 4.3. Ubuntu 11.04 and Debian have this version, and the quickest way to get it working might be to install a Debian based virtual machine, share the source code folder and run make on your VM._
-
-_A preinstalled Debian VirtualBox image can be found here: [AvrgccVM.tar.gz](https://s3.amazonaws.com/mysmartgrid/AvrgccVM.tar.gz) (User: khaan, Password: h3xabus). Setup your shared folder under Machine -> Settings -> Shared Folders and mount it using "sudo mount -t vboxsf -o uid=1000,gid=1000 \<share name> \<mount point>". If you want to ssh to the VM, go to Machine->Settings->Network->Port forwarding create a new entry with Guest Port 22, Host Port 2222 and both IP fields blank. Now use "ssh -p 2222 localhost" to ssh to the VM._
+Notes on how to compile and upload a firmware image to a Hexabus Plug or USB Stick can be found under [[Compiling-and-uploading-Firmware]].
 
 Make yourself at least somehow familiar with how Contiki works, and how the Hexabus specific things work. Get to know the hardware, and which features you need for your specific application.
 
 Compile the firmware: Go to firmware/Hexabus-Socket and run make there. (Use the VM for this if necessary)
-Flash it onto the board (as described in [[Hexabusprogramming]] or [[Hexabusplugjtagprogramming]]).
+Flash it onto the board (as described in [[Compiling-and-uploading-Firmware]]).
 
-You might want to change your Hexabus device's IP address at this point. All the prototype boards default to fe80::50:c4ff:fe04:000a, which becomes a problem if you have multiple ones and forget to change the address. The IP address is generated from the MAC address so it is adjusted by [[changing the device MAC address]].
+If you have a Hexabus Development Board, you might want to change your Hexabus device's IP address at this point. All the prototype boards default to fe80::50:c4ff:fe04:000a, which becomes a problem if you have multiple ones and forget to change the address. The IP address is generated from the MAC address so it is adjusted by [[changing the device MAC address]].
 
 If you want to connect / send packets from your PC to your Hexabus device, you either need a router setup as the one described in [[Getting Started]], or you put the USB Stick into you PC's USB port and run radvd there. The radvd.conf shown in [[Getting Started]] should also work there, just adjust the prefix if you have to.
 
