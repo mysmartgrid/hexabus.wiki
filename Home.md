@@ -84,6 +84,7 @@ _useful(?) things built using Hexabus hardware_
 ### Low Level
 _documents you need for development and hardware hacking_
 
+* [[Compiling and uploading Firmware]] -- short instrucions on how to build your own firmware image and install it on Hexabus hardware.
 * [[Bootloader Documentation]] -- Hexabus Device Bootloader: It starts Contiki and can be used to upgrade the firmware.
 * [[Changing the device MAC address]] -- Has to be done on development boards before using them!
 * [[Debugging]] -- Notes about the memdbg Contiki app, and GDB+JTAG.
