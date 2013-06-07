@@ -16,6 +16,10 @@ On Ubuntu you can install these with:
 
 `sudo apt-get install libstdc++6:i386 libncurses5:i386 zlib1g:i386`
 
+Run the android utility to download the platform-/build-tools for API version 16.
+
+`tools/android` and select and install Android 4.1.2 (API 16)
+
 Clone the hexabus git repository.
 
 `git clone -b sb-hexadroid git://github.com/mysmartgrid/hexabus.git`
