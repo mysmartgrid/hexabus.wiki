@@ -14,7 +14,7 @@ If the android-sdk is not provided by your distribution you can download it from
 Note that on 64 bit systems you also need the 32 bit versions of libstdc++, libncurses and zlib.
 On Ubuntu you can install these with:
 
-`sudo apt-get libstdc++6:i386 libncurses5:i386 zlib:i386`
+`sudo apt-get install libstdc++6:i386 libncurses5:i386 zlib1g:i386`
 
 Clone the hexabus git repository.
 
