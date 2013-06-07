@@ -6,7 +6,7 @@ You can find the latest release in hostsoftware/hexadroid/.
 Install openjdk and ant.
 On Ubuntu you can install these with:
 
-`sudo apt-get update && sudo apt-get install openjdk-7-jdk ant`
+`sudo apt-get update && sudo apt-get install openjdk-6-jdk ant`
 
 Install the Android SDK.
 If the android-sdk is not provided by your distribution you can download it from here: http://developer.android.com/sdk/index.html
