@@ -114,12 +114,14 @@ Now your usual networks are configured, but the HexaBus network isn't. You will 
     config 'interface'
             option 'interface' 'hxb'
             option 'AdvSendAdvert' '1'     # advertise the router's knowledge to the HexaBus network
+            option 'ignore' '0'
                                       
     config 'prefix'
             option 'interface' 'hxb'
             list 'prefix' 'fd01:1::/64'
             option 'AdvOnLink' '1'         # the prefix listed here is used on the network
             option 'AdvAutonomous' '1'     # enable address autoconfiguration
+            option 'ignore' '0'
 
 Now save this file, close it, and run `uci commit` once more. To start radvd now and every time the router is rebooted, run these:
 
