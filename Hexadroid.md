@@ -1,5 +1,6 @@
 # Latest Release
-You can find the latest release in hostsoftware/hexadroid/.
+You can find the latest release in hostsoftware/hexadroid/ in the branch sb-hexadroid:
+https://github.com/mysmartgrid/hexabus/tree/sb-hexadroid/hostsoftware/hexadroid
 
 # Building Hexadroid
 ## Linux
