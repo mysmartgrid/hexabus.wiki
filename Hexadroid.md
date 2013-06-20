@@ -1,4 +1,5 @@
-# Latest Release
+The latest release is version 0.2.
+# Get the latest release
 You can find the latest release in hostsoftware/hexadroid/ in the branch sb-hexadroid:
 https://github.com/mysmartgrid/hexabus/tree/sb-hexadroid/hostsoftware/hexadroid
 
