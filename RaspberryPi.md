@@ -2,6 +2,8 @@ The Raspberry Pi is a nice platform for running the host part of HexaBus on an e
 
     $ sudo apt-get install libboost1.48-all-dev git build-essential libsqlite3-dev cmake
 
+Now delete the file `/etc/modprobe.d/ipv6.conf`. This will enable IPv6.
+
 ## Install libklio
 
 libklio is necessary for logging values. At the moment, you cannot compile the HexaBus host software without libklio.
