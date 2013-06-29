@@ -11,7 +11,7 @@ libklio is necessary for logging values. At the moment, you cannot compile the H
     $ git clone https://github.com/mysmartgrid/libklio.git
     $ cd libklio
     $ make release # This will build a deb package, suitable for installing with dpkg
-    $ dpkg -i build/libklio-<VERSION>.deb
+    $ sudo dpkg -i build/libklio-<VERSION>.deb
 
 
 ## Install hexaswitch
