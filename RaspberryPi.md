@@ -14,14 +14,14 @@ libklio is necessary for logging values. At the moment, you cannot compile the H
     $ sudo dpkg -i build/libklio-<VERSION>.deb
 
 
-## Install hexaswitch
+## Install libhexabus
 
-The hexaswitch installation is similar to the libklio one:
+The libhexabus installation is similar to the libklio one:
 
     $ git clone https://github.com/mysmartgrid/hexabus
-    $ cd hexabus/hostsoftware/hexaswitch
+    $ cd hexabus/hostsoftware/libhexabus
     $ make release
-    $ sudo dpkg -i build/hexaswitch-<VERSION>.deb
+    $ sudo dpkg -i build/libhexabus-<VERSION>.deb
 
 ## Use the Raspberry Pi as a data logger
 
