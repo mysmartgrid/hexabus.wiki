@@ -21,7 +21,7 @@ The hexaswitch installation is similar to the libklio one:
     $ git clone https://github.com/mysmartgrid/hexabus
     $ cd hexabus/hostsoftware/hexaswitch
     $ make release
-    $ dpkg -i build/hexaswitch-<VERSION>.deb
+    $ sudo dpkg -i build/hexaswitch-<VERSION>.deb
 
 ## Use the Raspberry Pi as a data logger
 
