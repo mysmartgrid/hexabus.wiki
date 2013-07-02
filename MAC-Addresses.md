@@ -37,7 +37,9 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-0F (CC-B5-5A-0B-02-0F): Messe #3
 * 02-B5-5A-FF-FE-0B-02-10 (CC-B5-5A-0B-02-10): Messe #4
 * 02-B5-5A-FF-FE-0B-02-11 (CC-B5-5A-0B-02-11): Devboard Prototyp #1
-* 02-B5-5A-FF-FE-0B-02-11 (CC-B5-5A-0B-02-11): Devboard Prototyp #2
+* 02-B5-5A-FF-FE-0B-02-12 (CC-B5-5A-0B-02-12): Devboard Prototyp #2
+* 02-B5-5A-FF-FE-0B-02-13 (CC-B5-5A-0B-02-13): Devboard Prototyp #3
+* 02-B5-5A-FF-FE-0B-02-14 (CC-B5-5A-0B-02-14): Devboard Prototyp #4
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
