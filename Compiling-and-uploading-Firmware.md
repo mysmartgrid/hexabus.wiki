@@ -41,6 +41,16 @@ The adaptor in the image can power two Hexabus boards at the same time - it has 
 
 The internal power supply of the Hexabus Plug should **never** be used for this! Plugging it in with the case open would apply mains voltage to the HV board of the Hexabus Plug, which has several exposed solder points. *The Hexabus Plug should only be plugged into a power socket when the case is closed tightly!*
 
+# Fuses
+
+When flashing a device without hexabus firmware, the fuses have to be set. This can be done with the following command:
+
+`sudo avrdude -c jtag2 -P usb -p atmega1284p -U lfuse:w:0xe2:m -U hfuse:w:0x10:m -U efuse:w:0xff:m -F`
+
+To read the fuses:
+
+`sudo avrdude -c jtag2 -P usb -p atmega1284p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h -F`
+
 # The Bootloader
 
 The USB stick can be flashed using the bootloader. The necessary steps are described [[here | Bootloader Documentation]].
