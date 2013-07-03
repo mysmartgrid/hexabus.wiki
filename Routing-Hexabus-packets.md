@@ -261,7 +261,7 @@ This first allows route advertisements for network prefixes up to 64 bits in len
 
 ### Multicast routing on Debian
 
-For Debian, we can almost use the mrd configuration file we created on OpenWRT. Since our Debian machine has no interface `eth1`, disabling it will be of no use, and since our wired interface is `eth0` this time, we may not disable it at all. Simply deleting the two offending lines and replacing "br-lan" with "eth0" yields the configuration for Debian:
+For Debian, we can almost use the mrd configuration file we created on OpenWRT. Since our Debian machine has no interface `eth1`, disabling it will be of no use, and since our wired interface is `eth0` this time, we may not disable it at all. Simply deleting the two offending lines and replacing "br-lan" with "eth0" yields the configuration for Debian. Simply place this in `/etc/mrd6.conf`:
 
 ```
 interfaces {
