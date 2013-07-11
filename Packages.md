@@ -1,13 +1,16 @@
 ## Binary distribution
 
+For your convenience, you may use our binaries rather than building hexabus software on your system yourselfs. Tis will be faster and easier for most users.
+
+
 We are providing binary packages for on our packages server http://packages.mysmartgrid.de
 
 You may choose between packages out of 
-* the master-branch (Release, currently empty) 
+* the master-branch (Release, stable, currently empty) 
 * the development-branch (Relase candidates, should be stable)
 * some personal development branches (work in progress, unstable!)
 
-To install these packages via apt-get you have to add some lines to the file /etc/apt/sources.list
+To install these packages via apt-get you have to add one of the following sets of 2 lines to the file /etc/apt/sources.list
 
 * ubuntu 12 LTS (amd64/i686) - Release
 
@@ -34,7 +37,8 @@ To install these packages via apt-get you have to add some lines to the file /et
 `deb http://packages.mysmartgrid.de/raspbian-ewdev  raspbian-ewdev mysmartgrid`
 `deb-src http://packages.mysmartgrid.de/raspbian-ewdev  raspbian-ewdev mysmartgrid`
 
-After having added one of these set of 2 lines call
+After having modified the file /etc/apt/sources.list
 
-`apt-get update`
-`apt-get install libklio libhexabus hexanode hbc hba hexinfo`
+ `apt-get update`
+
+ `apt-get install libklio libhexabus hexanode hbc hba hexinfo`
