@@ -50,6 +50,7 @@ _programming and communicating with a Hexabus network from your PC_
 * [[Hexabus Compiler]] -- Short description of how to use the Hexabus compiler and Assembler.
 * [[Hexabus Assembler]] -- The Hexabus Assembler, low-level language to program a single Hexabus device.
 * [[Programming with Libhexabus|Using libHexabus (0.6.0 or later)]] -- Make your own Hexabus compatible PC programs.
+* [[Packages]] -- binary distributions of hexabus
 
 ### Networking
 _interfacing the Hexabus with other devices_
