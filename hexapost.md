@@ -1,6 +1,8 @@
 ### An interface between hexabus and mySmartGrid
 
-The hexapost consists of a program that posts hexabus measurements to mySmartGrid. The command listens to energy readings broadcast in the Hexabus network and POSTs them to a libklio store located at a mySmartGrid server. On the mySmartGrid server side, each libklio store is represented by a Flukso device, and each hexaplug endpoint is represented by a sensor.
+The hexapost consists of a program that posts hexabus measurements to the [mySmartGrid website](https://www.mysmartgrid.de).
+
+The command listens to energy readings broadcast in the Hexabus network and posts them to a libklio store located at a mySmartGrid server. On the mySmartGrid server side, each libklio store is represented by a Flukso device, and each hexaplug endpoint is represented by a Flukso sensor.
 
 
 #### Prerequisites
