@@ -4,9 +4,9 @@ Compiling packages on the RaspberryPi can be quite slow and is prone to crash co
 
 First, create a directory `raspbian-toolchain` in your home directory. Change to that directory, and clone the official RaspberryPi toolchain repository:
 
-   mkdir $HOME/raspbian-toolchain
-   cd $HOME/raspbian-toolchain
-   git clone https://github.com/raspberrypi/tools.git
+    mkdir $HOME/raspbian-toolchain
+    cd $HOME/raspbian-toolchain
+    git clone https://github.com/raspberrypi/tools.git
 
 Into the directory `tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian`, place the `ToolchainRaspi.cmake` file from https://gist.github.com/myeisha/306854d42a0b86a4d32b.
 
@@ -18,14 +18,14 @@ The compiler is now ready to run.
 
 First, create the directory `opt` in the toolchain root:
 
-   mkdir $HOME/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/opt
+    mkdir $HOME/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/opt
 
 Create a temporary directory somewhere in your system. This guide will use `/tmp/tctemp`. Change to that directory, place the `toolchain-init.sh` file from https://gist.github.com/myeisha/306854d42a0b86a4d32b there and execute it:
 
-   mkdir /tmp/tctemp
-   cd /tmp/tctemp
-   # get toolchain-init.sh
-   ./toolchain-init.sh
+    mkdir /tmp/tctemp
+    cd /tmp/tctemp
+    # get toolchain-init.sh
+    ./toolchain-init.sh
 
 This will take a while. After the script has run, your toolchain will contain all required libraries to build hexabus binaries.
 
