@@ -42,6 +42,7 @@ Dominik (CC-B5-5A-0B-02-00 .. -FF)
 * 02-B5-5A-FF-FE-0B-02-14 (CC-B5-5A-0B-02-14): Devboard Prototyp #4
 * 02-B5-5A-FF-FE-0B-02-15 (CC-B5-5A-0B-02-15): Devboard Prototyp #5
 * 02-B5-5A-FF-FE-0B-02-16 (CC-B5-5A-0B-02-16): Devboard Prototyp #6
+* 02-B5-5A-FF-FE-0B-02-17 (CC-B5-5A-0B-02-17): Temperatursensor
 
 Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
