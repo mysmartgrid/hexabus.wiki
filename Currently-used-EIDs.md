@@ -37,6 +37,8 @@
     | 41    | UINT32    | 0x03 | PV power production measurement           | R          |
     | 42    | FLOAT     | 0x05 | Power balance (Production - Consumption)  | R          |
     | 43    | FLOAT     | 0x05 | Battery power balance (in - out)          | R          |
+    | 44    | FLOAT     | 0x05 | Heater inflow temperator (°C)             | R          |
+    | 45    | FLOAT     | 0x05 | Heater outflow temperator (°C)            | R          |
     |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
