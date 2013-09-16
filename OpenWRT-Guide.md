@@ -29,6 +29,9 @@ First, you need to install OpenWRT on the router. If you use the Buffalo router,
     ) `
     echo $tftpfoo
 
+then call
+   ./flash.sh | tftp 192.168.11.1
+
 The sequence of actions is:
 
 1. Setup your computer according to the OpenWRT wiki.
