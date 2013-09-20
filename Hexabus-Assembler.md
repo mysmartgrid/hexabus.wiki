@@ -143,4 +143,4 @@ You can rename a device without changing its program: Make a minimal .hba file, 
     device_name MyNewDevice;
     machine 0;
 
-You can then assemble that file (`habsm -i rename.hba -o rename.hbs`) and upload it to the device (`hexaupload -p rename.hbs`). This will change the name of the device without affecting the program running on it.
+You can then assemble that file (`hbasm -i rename.hba -o rename.hbs`) and upload it to the device (`hexaupload -p rename.hbs`). This will change the name of the device without affecting the program running on it.
