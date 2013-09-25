@@ -41,15 +41,26 @@ To install the buffalo we can just proceed like describe in [1].
 [1][buffalo](https://github.com/mysmartgrid/hexabus/wiki/Routing-Hexabus-packets#setting-up-a-hexarouter-on-openwrt)
 
 ### hexaBus USB (stick)
- New hexastick have to be flashed with the current firmware. After the stick has been flashed, you have to create a new Pan-id for the stick. Otherwise all the Hexasticks will have the same pan-id and the hexaplugs will live in multiple hexabus-networks.
+ New hexastick have to be flashed with the current firmware [2]. After the stick has been flashed, you have to create a new Pan-id for the stick. Otherwise all the Hexasticks will have the same pan-id and the hexaplugs will live in multiple hexabus-networks.
 
+Changing the Pan-id:
+* connect the stick to the PC
+* call ``screen /dev/ttyACM0 38400``
+* push one short time the Button on the stick, the strike ``G`` on the PC
+Responce:
+```
+Generating new random PAN ID and AES128 key...
+Resetting...
+```
+
+[2] [Flashing the USB stick](https://github.com/mysmartgrid/hexabus/wiki/Bootloader-Documentation#flashing-the-usb-stick)
 ### raspberry
 
    Copy the current raspberryPi image from our server [2] on an 8GB SD-card.
 When booting the RasPI will try to get an ipv4 address via dhcp. For the configuration login on the raspi as login hexabus (Pw: hexabus)
    Before booting the raspi, connect the hexastick and the midipad to the raspi.
 
-[2] server....
+[3] server....
 
 
 
