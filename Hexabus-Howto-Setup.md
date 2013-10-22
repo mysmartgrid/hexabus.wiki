@@ -66,7 +66,7 @@ dd if=hexabus-base-image.img of=/dev/sdb bs=1M oflag=direct
 
    Before booting the raspi, connect the hexastick and the midipad to the raspi.
 
-After the first boot of the raspberryPi, login  as hexabus and call
+After the first boot of the raspberryPi, if the key is not allready installed, login  as hexabus and call
 ```
 wget -O - http://packages.mysmartgrid.de/package@mysmartgrid.de.gpg.key | sudo apt-key add -
 ```
