@@ -58,6 +58,12 @@ Resetting...
 
    Copy the current raspberryPi image from our server [2] on an 4GB SD-card.
 When booting the RasPI will try to get an ipv4 address via dhcp. For the configuration login on the raspi as login hexabus (Pw: hexabus)
+
+write the image on an SD-Card with:
+```
+dd if=hexabus-base-image.img of=/dev/sdb bs=1M oflag=direct
+```
+
    Before booting the raspi, connect the hexastick and the midipad to the raspi.
 
 After the first boot of the raspberryPi, login  as hexabus and call
