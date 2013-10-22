@@ -61,7 +61,9 @@ When booting the RasPI will try to get an ipv4 address via dhcp. For the configu
    Before booting the raspi, connect the hexastick and the midipad to the raspi.
 
 After the first boot of the raspberryPi, login  as hexabus and call
-   wget -O - http://packages.mysmartgrid.de/package@mysmartgrid.de.gpg.key | sudo apt-key add -
+```
+wget -O - http://packages.mysmartgrid.de/package@mysmartgrid.de.gpg.key | sudo apt-key add -
+```
 
 [3] server....
 
