@@ -56,9 +56,12 @@ Resetting...
 [2] [Flashing the USB stick](https://github.com/mysmartgrid/hexabus/wiki/Bootloader-Documentation#flashing-the-usb-stick)
 ### raspberry
 
-   Copy the current raspberryPi image from our server [2] on an 8GB SD-card.
+   Copy the current raspberryPi image from our server [2] on an 4GB SD-card.
 When booting the RasPI will try to get an ipv4 address via dhcp. For the configuration login on the raspi as login hexabus (Pw: hexabus)
    Before booting the raspi, connect the hexastick and the midipad to the raspi.
+
+After the first boot of the raspberryPi, login  as hexabus and call
+   wget -O - http://packages.mysmartgrid.de/package@mysmartgrid.de.gpg.key | sudo apt-key add -
 
 [3] server....
 
