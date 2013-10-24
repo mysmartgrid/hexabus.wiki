@@ -42,10 +42,13 @@ To install the buffalo we can just proceed like describe in [1].
 
 Additional packages when using an UTMS-Stick:
 ```
-opkg install usb-modeswitch usb-modeswitch-data udev
+opkg install usb-modeswitch usb-modeswitch-data udev kmod-usb-serial kmod-usb-serial-option comgt
 ```
+see also [2]
+
+[2][Use 3g/UMTS USB Dongle for WAN connection](http://wiki.openwrt.org/doc/recipes/3gdongle)
 ### hexaBus USB (stick)
- New hexastick have to be flashed with the current firmware [2]. After the stick has been flashed, you have to create a new Pan-id for the stick. Otherwise all the Hexasticks will have the same pan-id and the hexaplugs will live in multiple hexabus-networks.
+ New hexastick have to be flashed with the current firmware [3]. After the stick has been flashed, you have to create a new Pan-id for the stick. Otherwise all the Hexasticks will have the same pan-id and the hexaplugs will live in multiple hexabus-networks.
 
 Changing the Pan-id:
 * connect the stick to the PC
@@ -57,10 +60,10 @@ Generating new random PAN ID and AES128 key...
 Resetting...
 ```
 
-[2] [Flashing the USB stick](https://github.com/mysmartgrid/hexabus/wiki/Bootloader-Documentation#flashing-the-usb-stick)
+[3] [Flashing the USB stick](https://github.com/mysmartgrid/hexabus/wiki/Bootloader-Documentation#flashing-the-usb-stick)
 ### raspberry
 
-   Copy the current raspberryPi image from our server [2] on an 4GB SD-card.
+   Copy the current raspberryPi image from our server [4] on an 4GB SD-card.
 When booting the RasPI will try to get an ipv4 address via dhcp. For the configuration login on the raspi as login hexabus (Pw: hexabus)
 
 write the image on an SD-Card with:
@@ -75,7 +78,7 @@ After the first boot of the raspberryPi, if the key is not allready installed, l
 wget -O - http://packages.mysmartgrid.de/package@mysmartgrid.de.gpg.key | sudo apt-key add -
 ```
 
-[3] server....
+[4] server....
 
 
 
