@@ -1,0 +1,37 @@
+digraph device_receive {
+	INIT [label = "INIT (receive)"];
+
+	cINIT [shape = box, label = "rseq# = 0"];
+	INIT -> cINIT;
+
+	READY;
+	cINIT -> READY;
+
+	FAILED;
+	READY -> FAILED [label = "FAIL = 1"];
+
+	RECOVER [shape = box, label = "FAIL = 2"];
+	FAILED -> RECOVER [label = "correct packet from master received"];
+
+	RECOVER -> READY [label = "FAIL = 0"];
+
+	receive [shape = box, label = "save packet into R"];
+	READY -> receive [label = "correct packet received"];
+
+	maybe_ack [shape = box, label = "send ACK for R.seq#"];
+	receive -> maybe_ack [label = "R.want_ack = 1\n&& !allows_implicit_ack(R)"];
+
+	RECV [shape = box, label = "rseq# = max(rseq#, R.seq#)"];
+	maybe_ack -> RECV [label = "R.seq# > rseq#"];
+	receive -> RECV [label = "else"];
+
+	maybe_ack -> READY [label = "R.seq# <= rseq#"];
+
+	process_ack [shape = box, label = "ACK = 1\nR = null"];
+	RECV -> process_ack [label = "want_ack_for != null\n&& is_ack_for(R, want_ack_for)"];
+	process_ack -> READY;
+
+	process_other [shape = box, label = "enqueue_recv(R)\nR = null"];
+	RECV -> process_other;
+	process_other -> READY;
+};

@@ -1,0 +1,36 @@
+digraph device_send {
+	INIT [label = "INIT (send)"];
+	cINIT [shape = box, label = "seq# = 1\nFAIL = 0"];
+	INIT -> cINIT;
+
+	READY;
+	cINIT -> READY;
+
+	init_transmit [shape = box,
+		label = "P = dequeue_send()\nP.seq# = seq#\nwant_ack_for = seq#\nseq#++\n#retrans = 0\nACK = 0\ntransmit P"];
+	READY -> init_transmit [label = "send_queue not empty"];
+
+	WAIT_ACK;
+	init_transmit -> WAIT_ACK;
+
+	ack_timed_out [shape = box, label = "#retrans++"];
+	WAIT_ACK -> ack_timed_out [label = "timeout"];
+
+	retrans_allowed [shape = box, label = "transmit P"];
+	ack_timed_out -> retrans_allowed [label = "#retrans < limit"];
+	retrans_allowed -> WAIT_ACK;
+
+	FAILED;
+	ack_timed_out -> FAILED [label = "#retrans >= limit"];
+
+	init_failed [shape = box, label = "FAIL = 1"];
+	FAILED -> init_failed;
+
+	RECOVER [shape = diamond];
+	init_failed -> RECOVER [label = "FAIL = 2"];
+	RECOVER -> READY;
+
+	cleanup [shape = box, label = "P = null\nwant_ack_for = null"];
+	WAIT_ACK -> cleanup [label = "ACK = 1"];
+	cleanup -> READY;
+}
