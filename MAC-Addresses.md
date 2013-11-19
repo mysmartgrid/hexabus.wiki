@@ -52,3 +52,4 @@ Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 * Demowand Taster: CC-B5-5A-0B-03-03
 * HexaHorst Production Batch fix: CC-B5-5A-0B-03-04
 * HexaSense production "prototype" 1: CC-B5-5A-0B-03-05
+* HexaSense production "prototype" 2: CC-B5-5A-0B-03-06
