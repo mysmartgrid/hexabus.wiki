@@ -130,11 +130,6 @@ _old documents..._
 * [[Routing tests]] -- Documentation from the routing software development.
 * [[OpenWRT Guide]] -- old guide on how to set up an OpenWRT router for use with Hexabus.
 
-### Loose Ends
-_orphaned documents that need to be updated and merged into something more useful_
-
-* [[Example state machines]]
-
 ### Old news
 
 * 17.08.2011 - There will be another fieldtest on Sat, Aug 20th. at the TU Kaiserslautern, building 48. The same rules as for the [[Fieldtest]] at the Camp are valid.
