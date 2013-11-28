@@ -10,5 +10,4 @@
 * multiple types of graphs for sensors?
 * remove Sensors page, add all sensors to Dashboard?
 * fill About and Configuration pages with meaningful content
-* proper 404 pages
-* rename devices on Actors page
+* proper 404 page
