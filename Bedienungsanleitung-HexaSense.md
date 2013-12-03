@@ -16,10 +16,33 @@ Bitte beachten Sie, dass die Heizungsrohre für Vorlauf und Rücklauf heiß sein
 Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation) sowie die [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
 
 # Bedienung
-## Übersicht über die Bedienelemente
+
+## Aufbau und Zubehör
 
 Eine Skizze zum Aufbau des HexaSense inkl. Display gibt es hier:  
 [HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense3.jpg)
+
+Die Teile haben folgende Bezeichnungen und Funktionen:
+
+1. Display  
+zur Anzeige der aktuellen Temperatur, Luftfeuchte und Handlungsanweisungen sowie weiteren Meldungen.
+
+2. HexaSense-Basisgerät  
+zur Aufzeichnung der Messung der Rohranlegefühler sowie für Stromversorgung des Displays
+
+3. Rohranlegefühler "PT100"  
+zum Messen von Temperatur von Heizkörper-Vorlauf und -Rücklauf
+
+4. Ethernet-Kabel, 3m lang  
+zum Übertragen der Messwerte und für Stromversorgung des Displays
+
+5. Netzteil  
+zur Stromversorgung des HexaSense
+
+
+
+## Übersicht über die Bedienelemente
+
 
 Die Bedienelemente haben folgende Funktionen:
 
