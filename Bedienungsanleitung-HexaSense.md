@@ -17,6 +17,8 @@ Bitte beachten Sie, dass die Heizungsrohre für Vorlauf und Rücklauf heiß sein
 
 # Hinweise zu Installation und Betrieb
 
+Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation) sowie die [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
+
 # Bedienung
 ## Übersicht über die Bedienelemente
 
