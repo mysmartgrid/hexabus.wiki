@@ -22,6 +22,8 @@ Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installatio
 Eine Skizze zum Aufbau des HexaSense inkl. Display gibt es hier:  
 [HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense3.jpg)
 
+![Aufbau HexaSense](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense3.jpg)
+
 Die Teile haben folgende Bezeichnungen und Funktionen:
 
 1. Display  
