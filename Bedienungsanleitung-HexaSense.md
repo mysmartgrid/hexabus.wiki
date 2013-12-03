@@ -20,7 +20,7 @@ Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installatio
 
 Prinzipskizze HexaSense inkl. Display einfügen
 
-(../../wintermutepi/hexasense/doc/Hexasense3.jpg)
+[HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense3.jpg)
 
 Die Bedienelemente haben folgende Funktionen:
 
