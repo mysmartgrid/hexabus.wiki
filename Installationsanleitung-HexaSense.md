@@ -34,4 +34,4 @@ Das HexaDisplay kann bis zu 3 Meter entfernt vom HexaSense-Gerät aufgestellt we
 Wenn alle Zubehörteile verbunden sind, können Sie das Netzteil einstecken.
 
 # Bedienung
-Siehe Bedienungsanleitung HexaSense
+Siehe [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaSense)
