@@ -7,9 +7,7 @@ Bitte beachten Sie die nachfolgenden Sicherheitshinweise.
 
 Öffnen Sie nicht das Gehäuse des Gerätes.
 
-> **Gefahr!**  
-> **Verbrühungsgefahr!**  
-> Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!
+Bitte beachten Sie, dass die Heizungsrohre für Vorlauf und Rücklauf heiß sein können!
 
 
 # Hinweise zu Installation und Betrieb
