@@ -47,6 +47,8 @@ Eine Skizze zum Display gibt es hier:
 [Display](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense1.jpg)
 
 
+![Display Bedienelemente](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense1.jpg)
+
 Die Bedienelemente haben folgende Funktionen:
 
 1. E-Paper-Display  
