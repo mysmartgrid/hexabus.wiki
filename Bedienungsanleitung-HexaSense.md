@@ -44,7 +44,7 @@ zur Stromversorgung des HexaSense
 ## Übersicht über die Bedienelemente
 
 Eine Skizze zum Display gibt es hier:  
-[HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense1.jpg)
+[Display](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense1.jpg)
 
 
 Die Bedienelemente haben folgende Funktionen:
@@ -65,7 +65,7 @@ zum Aufstellen des Displays
 
 6. Belüftungsöffnungen
 
-7. RJ45-Eingang zum Verbinden mit HexaSense
+7. RJ45-Eingang zum Verbinden mit HexaSense-Basisgerät
 
 ## Maßnahmen vor Inbetriebnahme
 
