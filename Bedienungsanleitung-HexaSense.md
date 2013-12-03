@@ -44,6 +44,8 @@ Die Bedienelemente haben folgende Funktionen:
 
 ## Statusanzeigen
 
+HexaSense Pictos hier einfügen.
+
 ## Störungsbehebung
 
 ### Störungen wegen fehlender Verbindung zur Basisstation
