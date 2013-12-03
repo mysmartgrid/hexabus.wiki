@@ -33,8 +33,12 @@ Bitte stellen Sie das HexaSense Gerät an einem Ort in der Nähe des Heizkörper
 4. **HexaDisplay aufstellen**  
 Das HexaDisplay kann bis zu 3 Meter entfernt vom HexaSense-Gerät aufgestellt werden. Wählen Sie einen Ort, den Sie gut einsehen können.
 
-5. **HexaSense einschalten**  
-Wenn alle Zubehörteile verbunden sind, können Sie das Netzteil einstecken.
+5. **HexaSense mit Basisstation verknüpfen**  
+Das HexaSense-Gerät kommuniziert mit der HexaBus-Basisstation. Vorab ist es erforderlich, die Geräte zu verknüpfen ("pairen"). Dazu dient der "Pairing"-Knopf am HexaDisplay sowie der entsprechende Knopf am HexaBus-USB-Stick. Bitte beachten Sie: Im Auslieferungszustand sind die Geräte bereits gepaired. 
+
+6. **HexaSense einschalten**  
+Bitte installieren Sie zunächst die HexaBus-Basisstation und richten Sie sie ein. Zur Anleitung geht es hier: [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation)  
+Wenn Sie alle Zubehörteile des HexaSense miteinander  verbunden haben (Schritte 1 bis 5 dieser Anleitung), können Sie das Netzteil einstecken.
 
 # Bedienung
 Siehe [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaSense)
