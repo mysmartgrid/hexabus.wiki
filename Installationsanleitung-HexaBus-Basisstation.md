@@ -48,7 +48,6 @@ Die Bedienelemente haben folgende Funktionen:
 
 6. HDMI-Eingang (frei)
 
-## Maßnahmen vor Inbetriebnahme
 
 ## Störungsbehebung
 
