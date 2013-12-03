@@ -19,7 +19,10 @@ Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur 
 Bitte führen Sie folgende Schritte durch, um das HexaSense-Gerät in Betrieb zu nehmen:
 
 1. **Rohranlegefühler anbringen**  
-Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).
+Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).  
+> **Gefahr!**  
+> **Verbrühungsgefahr!**  
+> Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!
 
 2. **Rohranlegefühler anschließen**  
 Die Rohranlegefühler verfügen über einen Stecker, der an das HexaSense-Gerät angeschlossen wird. Bitte stellen Sie diese Verbindung nun her. 
