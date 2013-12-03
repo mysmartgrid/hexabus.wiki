@@ -18,13 +18,13 @@ Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur 
 Bitte führen Sie folgende Schritte durch, um die HexaBus-Basisstation in Betrieb zu nehmen:
 
 1. HexaBus-Basisstation-Image laden  
-Wir verwenden den Mini-Computer "Raspberry Pi" als HexaBus-Basisstation. Das Gerät benötigt dazu unsere 
- Software, die wir als Image-Datei ausgeliefern. Sie können sie herunterladen und auf die mitgelieferte 
+Wir verwenden den Mini-Computer "Raspberry Pi" als HexaBus-Basisstation. Das Gerät benötigt dazu eine 
+ Software, die wir als Image-Datei ausliefern. Sie können sie herunterladen und auf die mitgelieferte 
  SD- Karte übertragen. Durch die einzelnen Schritte führt Sie unser Assistent auf der mySmartGrid-Website:
  https://www.mysmartgrid.de/emos1
 
 2. HexaBus-Basisstation aufbauen  
-Der Raspberry Pi wird mit SD-Karte, HexaBus-USB-Stick und Netzwerkkabel (nicht mitgeliefert) ausgestattet. Bitte schieben Sie die vorbereitete SD-Karte mit dem HexaBus-Basisstation-Image in den dafür vorgesehenen Schacht des Raspberry Pi ein. Bitte stecken Sie den HexaBus-USB-Stick in einen der beiden USB-Ports ein. Verbinden Sie ein Netzwerkkabel mit Ihrem Router und dem Ethernet-Port des Raspberry Pi. Anschließend stecken Sie das Netzteil ein. Warten Sie rund eine Minute ab, bis die Basisstation gestartet ist.
+Der Raspberry Pi wird mit SD-Karte, HexaBus-USB-Stick und Netzwerkkabel (nicht mitgeliefert) ausgestattet. Bitte schieben Sie zunächst die vorbereitete SD-Karte mit dem HexaBus-Basisstation-Image in den dafür vorgesehenen Schacht des Raspberry Pi ein. Bitte stecken Sie den HexaBus-USB-Stick in einen der beiden USB-Ports ein. Verbinden Sie ein Netzwerkkabel mit Ihrem Router und dem Ethernet-Port des Raspberry Pi. Anschließend stecken Sie das Netzteil ein. Warten Sie rund eine Minute ab, bis die Basisstation gestartet ist.
 
 3. HexaBus-Basisstation einrichten  
 Die HexaBus-Basisstation können Sie über Ihr lokales Netzwerk erreichen und einrichten. Beim Laden des HexaBus-Basisstation-Images können Sie eine IP-Adresse für das Gerät wählen - z.B. `192.168.1.123`. Bitte rufen Sie diese IP-Adresse mit Ihrem Browser auf - sie sehen den Einrichtungsassistenten der HexaBus-Basisstation. Bitte folgen Sie Schritt für Schritt den Hinweisen des Assistenten.
@@ -60,4 +60,4 @@ Wenn die HexaBus-Basisstation keine Verbindung zum Internet aufbauen kann, kann 
 
 ### Störungen wegen fehlender Messwerte
 Wenn das Gerät keine Messwerte erhält, zeigt es auf dem Dashboard ausgegraute Boxen an.
-Prüfen Sie, ob wenigstens einer der PT100-Rohranlegefühler mit dem Eingang am HexaSense verbunden sind.
+Prüfen Sie, ob HexaBus-Geräte mit der Basisstation verbunden sind. Es kann hilfreich sein, die Entfernung zu den HexaBus-Geräten zu verringern.
