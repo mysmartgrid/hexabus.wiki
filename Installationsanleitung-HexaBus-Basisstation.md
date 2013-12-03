@@ -2,9 +2,6 @@
 
 Bitte beachten Sie die beiliegenden Hinweise zu dem Raspberry Pi, dem Netzteil und der SD-Karte.
 
-## Aufbewahrung der Unterlagen
-Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur Verfügung steht. 
-
 # Lieferumfang
 
 * Raspberry Pi inkl. Gehäuse
