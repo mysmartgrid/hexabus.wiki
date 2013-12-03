@@ -1,8 +1,13 @@
 # Hinweise zur Dokumentation
-Bitte beachten Sie die Installationsanleitung.
+
+Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation) sowie die [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
+
 ## Aufbewahrung der Unterlagen
+
 Bewahren Sie bitte diese Bedienungsanleitung sowie die Installationsanleitung so auf, dass sie bei Bedarf zur Verfügung stehen. 
+
 # Sicherheit
+
 Bitte beachten Sie die nachfolgenden Sicherheitshinweise.
 
 Öffnen Sie nicht das Gehäuse des Gerätes.
