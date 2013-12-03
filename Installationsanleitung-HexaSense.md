@@ -1,0 +1,37 @@
+# Hinweise zur Dokumentation
+
+Bitte beachten Sie die Bedienungsanleitung des HexaSense und die Installationsanleitung der HexaBus-Basisstation.
+
+## Aufbewahrung der Unterlagen
+Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur Verfügung steht. 
+
+# Lieferumfang
+
+* 1 HexaSense
+* 1 HexaDisplay
+* 1 Netzteil
+* 1 Ethernet-Flachkabel (weiß), 3m
+* 2 PT100-Rohranlegefühler inkl. Kabel (rot)
+
+# Hinweise zu Installation und Betrieb
+
+## Inbetriebnahme
+Bitte führen Sie folgende Schritte durch, um das HexaSense-Gerät in Betrieb zu nehmen:
+
+1. **Rohranlegefühler anbringen**  
+Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).
+
+2. **Rohranlegefühler anschließen**  
+Die Rohranlegefühler verfügen über einen Stecker, der an das HexaSense-Gerät angeschlossen wird. Bitte stellen Sie diese Verbindung nun her. 
+
+3. **HexaSense-Gerät aufstellen**  
+Bitte stellen Sie das HexaSense Gerät an einem Ort in der Nähe des Heizkörpers auf - die Kabel der Rohranlegefühler lassen bis zu 2 Meter Spielraum. Zudem benötigt das Gerät eine Steckdose in der Nähe sowie ein Verbindung zu Ihrem Router über ein Ethernet-Kabel (nicht mitgeliefert).
+
+4. **HexaDisplay aufstellen**  
+Das HexaDisplay kann bis zu 3 Meter entfernt vom HexaSense-Gerät aufgestellt werden. Wählen Sie einen Ort, den Sie gut einsehen können.
+
+5. **HexaSense einschalten**  
+Wenn alle Zubehörteile verbunden sind, können Sie das Netzteil einstecken.
+
+# Bedienung
+Siehe Bedienungsanleitung HexaSense
