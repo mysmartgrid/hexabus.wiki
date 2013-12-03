@@ -21,6 +21,7 @@ Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!
 Prinzipskizze HexaSense inkl. Display einfügen
 
 Die Bedienelemente haben folgende Funktionen:
+
 1. Display zur Anzeige der aktuellen Temperatur, Luftfeuchte sowie Handlungsanweisung
 
 2. Taste zum Ein-/Ausschalten der Status-LED
