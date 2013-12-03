@@ -33,6 +33,12 @@ Die Bedienelemente haben folgende Funktionen:
 
 ## Maßnahmen vor Inbetriebnahme
 
+Bitte richten Sie zuerst die HexaBus-Basisstation ein. Zur Installationsanleitung geht es hier:  
+[Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation)
+
+Bitte installieren Sie anschließend HexaSense. Zur Installationsanleitung geht es hier:  
+[Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
+
 ## Statusanzeigen
 
 ## Störungsbehebung
