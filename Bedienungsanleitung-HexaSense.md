@@ -43,20 +43,29 @@ zur Stromversorgung des HexaSense
 
 ## Übersicht über die Bedienelemente
 
+Eine Skizze zum Display gibt es hier:  
+[HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense1.jpg)
+
 
 Die Bedienelemente haben folgende Funktionen:
 
-1. Display zur Anzeige der aktuellen Temperatur, Luftfeuchte sowie Handlungsanweisung
+1. E-Paper-Display  
+zur Anzeige der aktuellen Temperatur, Luftfeuchte sowie Handlungsanweisung
 
-2. Taste zum Ein-/Ausschalten der Status-LED
+2. Tasten "Lüften"  
+zum Ein-/Ausschalten der Status-LED während des Lüftens
 
-3. Taste zum Verknüpfen mit der Basisstation
+3. Taste "Pairing"  
+zum Verknüpfen mit der Basisstation
 
-4. RJ45-Eingang zum Verbinden mit HexaSense
+4. Standfuß  
+zum Aufstellen des Displays
 
-5. Eingang für Netzteil
+5. Gehäuse
 
-6. Eingang für Rohranlegefühler
+6. Belüftungsöffnungen
+
+7. RJ45-Eingang zum Verbinden mit HexaSense
 
 ## Maßnahmen vor Inbetriebnahme
 
