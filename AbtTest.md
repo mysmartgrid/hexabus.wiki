@@ -1,13 +1,17 @@
 ### Radio auffaelligkeit
 
-   Je nach ausrichtung der HexaStick Antenne veraendert sich der Empfang bis hin zu gar keinem Empfang, auch auf kurzer Entfernung (<5mtr)
+* Je nach ausrichtung der HexaStick Antenne veraendert sich der Empfang bis hin zu gar keinem Empfang, auch auf kurzer Entfernung (<5mtr)
+* Beschriftung der PT100 mit ''Vorlauf'' und ''Ruecklauf'' noetig.
+* Blizten der LEDs wird durch Druecken der Taster aus geloest, koennte fuer Tests genuzt werden.
 
 * hexabus_msg_brdige liefert exception wenn configfile nicht geschrieben werden kann, aber keine Fehler meldung
 
 * PB: Wizad: Netzmaske ungleich 255.255.255.0 geht nicht. Ips in 10.x.x.x Netz tun nicht
 
-* MS: - Config hexabus_msg_bridge.conf wurde nicht erzeugt
+* MS: 
+      - Config hexabus_msg_bridge.conf wurde nicht erzeugt
       - Hexabuswebseite zeigt keine Sensoren, erst nach dem die Config der bridge da war.
+      - auf der Webseite vom raspberry wird fuer den Hexasense ein Relais angezeigt.
 
 * KK: Netzt geht nicht, kurzen der Antenne um 1mm tut auch nicht.
 
@@ -75,4 +79,5 @@ it later (reserve at my router); is that correct?
 only the default 255.255.255.0 would work. Is that a bug?
 
   * DK:
-    Hatte Setup mit dem komischen HYT2771: Sensor war tatsaechlich defekt. Nach Tausch lief alles.
+    - Hatte Setup mit dem komischen HYT2771: Sensor war tatsaechlich defekt. Nach Tausch lief alles.
+    - Hat 2 Raspberrys die sich gegenseitig sehen, alter Hexastick sollte erst upgedatet werden.
