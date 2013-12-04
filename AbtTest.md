@@ -4,9 +4,9 @@
 * Beschriftung der PT100 mit ''Vorlauf'' und ''Ruecklauf'' noetig.
 * Blizten der LEDs wird durch Druecken der Taster aus geloest, koennte fuer Tests genuzt werden.
 
-* hexabus_msg_brdige liefert exception wenn configfile nicht geschrieben werden kann, aber keine Fehler meldung
+* hexabus_msg_bridge liefert exception wenn configfile nicht geschrieben werden kann, aber keine Fehler meldung
 
-* PB: Wizad: Netzmaske ungleich 255.255.255.0 geht nicht. Ips in 10.x.x.x Netz tun nicht
+* PB: Wizard: Netzmaske ungleich 255.255.255.0 geht nicht. Ips in 10.x.x.x Netz tun nicht
 
 * MS: 
       - Config hexabus_msg_bridge.conf wurde nicht erzeugt
