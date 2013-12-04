@@ -86,6 +86,7 @@ zum Aufstellen des Displays
 | ![Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung] (https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/19Grad40Prozent.jpg) | Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung |
 | ![Raumtemperatur 17 Grad, Luftfeuchte 30 % - bitte die Heizung hochdrehen](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/17Grad40Prozent.jpg) | Raumtemperatur 17 Grad, Luftfeuchte 30 % - bitte die Heizung hochdrehen |
 | ![Raumtemperatur 16 Grad, Luftfeuchte 40 Prozent - bitte Hinweise auf der Website beachten](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/16Grad40Prozent.jpg) | Raumtemperatur 16 Grad, Luftfeuchte 40 Prozent - bitte Hinweise auf der Website beachten |
+| ![Raumtemperatur 22 Grad, Luftfeuchte 30 Prozent](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/22Grad30Prozent.jpg) | |  
 
 Weitere HexaSense Pictos hier einfügen.
 
