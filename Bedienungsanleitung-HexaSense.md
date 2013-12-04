@@ -81,7 +81,9 @@ zum Aufstellen des Displays
 
 ## Statusanzeigen
 
-![Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/19Grad40Prozent.jpg)
+| **Anzeige**   | **Beschreibung**          |  
+| ------------- | ------------------------- |  
+| ![Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung] (https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/19Grad40Prozent.jpg) | Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung |
 
 Weitere HexaSense Pictos hier einfügen.
 
