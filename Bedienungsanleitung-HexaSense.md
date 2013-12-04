@@ -81,7 +81,9 @@ zum Aufstellen des Displays
 
 ## Statusanzeigen
 
-HexaSense Pictos hier einfügen.
+![Raumtemperatur 19 Grad, relative Luftfeuchte 40% - alles in Ordnung](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/19Grad40Prozent.jpg)
+
+Weitere HexaSense Pictos hier einfügen.
 
 ## Störungsbehebung
 
