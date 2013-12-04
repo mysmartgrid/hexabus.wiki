@@ -23,6 +23,7 @@ Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rückla
 > **Gefahr!**  
 > **Verbrühungsgefahr!**  
 > Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!
+
 ![Anbringen der Rohranlegefühler](https://raw.github.com/wintermutepi/hexasense/master/doc/IMG_2468_.jpg)
 
 2. **Rohranlegefühler anschließen**  
