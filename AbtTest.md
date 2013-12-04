@@ -12,6 +12,7 @@
       - Config hexabus_msg_bridge.conf wurde nicht erzeugt
       - Hexabuswebseite zeigt keine Sensoren, erst nach dem die Config der bridge da war.
       - auf der Webseite vom raspberry wird fuer den Hexasense ein Relais angezeigt.
+            -> alte Firmware
 
 * KK: Netzt geht nicht, kurzen der Antenne um 1mm tut auch nicht.
 
