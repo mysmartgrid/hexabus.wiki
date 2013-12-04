@@ -7,8 +7,8 @@ Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur 
 
 # Lieferumfang
 
-* 1 HexaSense
-* 1 HexaDisplay
+* 1 HexaSense-Basisgerät
+* 1 Display
 * 1 Netzteil
 * 1 Ethernet-Flachkabel (weiß), 3m
 * 2 PT100-Rohranlegefühler inkl. Kabel (rot)
