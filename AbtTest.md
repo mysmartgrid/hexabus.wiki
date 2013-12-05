@@ -85,6 +85,6 @@ only the default 255.255.255.0 would work. Is that a bug?
   
   * FW:
     - Sensoren werden im Dashboard grau hinterlegt und ohne Wert angezeigt.
-    - Der Name des Sensorbaords besteht ausschließlich aus nicht darstellbaren Zeichen.
+    - Der Name des Sensorboards besteht ausschließlich aus nicht darstellbaren Zeichen.
     - Wizard kann Verbingung zu mysmartgrid aufbauen, Netzwerkstatus zeigt danach keine Verbindung zu mSG (Warnsymbol oben rechts), nach Klick auf das Warnsymbol ist die Verbingung da.
     - Wenn die Cookies auf mysmartgrid erst auf der Seite auf die man vom Wizard geschickt wird akzeptiert, erfolgt eine Weiterleitung auf die Hauptseite und der Wizard wird damit verlassen.
