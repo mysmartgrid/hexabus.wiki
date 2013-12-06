@@ -76,6 +76,8 @@ Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und T
 
 einfügen: Raumbehaglichkeit nach Leusden und Freymark
 
+![Raumbehaglichkeitsdiagramm](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark_.png)
+
 
 ## Statusanzeigen
 
