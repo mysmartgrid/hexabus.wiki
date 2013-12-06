@@ -1,26 +1,12 @@
-# Hinweise zur Dokumentation
-
-Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation) sowie die [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
-
-# Sicherheit
-
-Bitte beachten Sie die nachfolgenden Sicherheitshinweise.
-
-Öffnen Sie nicht das Gehäuse des Gerätes.
-
-Bitte beachten Sie, dass die Heizungsrohre für Vorlauf und Rücklauf heiß sein können!
-
-
 # Hinweise zu Installation und Betrieb
 
-Bitte beachten Sie die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation) sowie die [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
+Bitte installieren Sie zuerst die HexaBus-Basisstation gemäß der [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation). Anschließend folgen Sie bitte der [Installationsanleitung HexaSense](Installationsanleitung-HexaSense). 
 
 # Bedienung
 
 ## Aufbau und Zubehör
 
-Eine Skizze zum Aufbau des HexaSense inkl. Display gibt es hier:  
-[HexaSense-Aufbau](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense3.jpg)
+Diese Skizze zeigt den Aufbau des HexaSense inkl. Display:  
 
 ![Aufbau HexaSense](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense3.jpg)
 
@@ -29,13 +15,13 @@ Die Teile haben folgende Bezeichnungen und Funktionen:
 1. Display  
 zur Anzeige der aktuellen Temperatur, Luftfeuchte und Handlungsanweisungen sowie weiteren Meldungen.
 
-2. HexaSense-Basisgerät  
+2. HexaSense-Messverstärker  
 zur Aufzeichnung der Messung der Rohranlegefühler sowie für Stromversorgung des Displays
 
-3. Rohranlegefühler "PT100"  
+3. Rohranlegefühler "PT100" (rot) 
 zum Messen von Temperatur von Heizkörper-Vorlauf und -Rücklauf
 
-4. Ethernet-Kabel, 3m lang  
+4. Ethernet-Kabel (weiß), 3m lang  
 zum Übertragen der Messwerte und für Stromversorgung des Displays
 
 5. Netzteil  
@@ -45,13 +31,11 @@ zur Stromversorgung des HexaSense
 
 ## Übersicht über die Bedienelemente
 
-Eine Skizze zum Display gibt es hier:  
-[Display](https://github.com/wintermutepi/hexasense/blob/master/doc/Hexasense1.jpg)
-
+Diese Skizze zeigt die Bezeichnungen der Teile des Display:
 
 ![Display Bedienelemente](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense1.jpg)
 
-Die Bedienelemente haben folgende Funktionen:
+Die einzelnen Elemente haben folgende Funktionen:
 
 1. E-Paper-Display  
 zur Anzeige der aktuellen Temperatur, Luftfeuchte sowie Handlungsanweisung
@@ -60,16 +44,18 @@ zur Anzeige der aktuellen Temperatur, Luftfeuchte sowie Handlungsanweisung
 zum Ein-/Ausschalten der Status-LED während des Lüftens
 
 3. Taste "Pairing"  
-zum Verknüpfen mit der Basisstation
+zum Verknüpfen mit der Basisstation - kann mit einer Büroklammer o.ä. betätigt werden
 
 4. Standfuß  
 zum Aufstellen des Displays
 
 5. Gehäuse
 
-6. Belüftungsöffnungen
+6. Belüftungsöffnungen  
+bitte nicht abdecken
 
-7. RJ45-Eingang zum Verbinden mit HexaSense-Basisgerät
+7. RJ45-Eingang zum Verbinden mit HexaSense-Basisgerät  
+bitte verwenden Sie das mitgelieferte Ethernet-Kabel (weiß)
 
 ## Maßnahmen vor Inbetriebnahme
 
@@ -78,6 +64,18 @@ zum Aufstellen des Displays
 
 2. Bitte installieren Sie anschließend HexaSense. Zur Installationsanleitung geht es hier:  
 [Installationsanleitung HexaSense](Installationsanleitung-HexaSense)
+
+3. Nun können Sie HexaSense verwenden!
+
+## Raumbehaglichkeit
+
+Wir nehmen die Behaglichkeit im Wohnraum vor allem über die Temperatur und die Luftfeuchte wahr.
+Leusden und Freymark (1951) haben untersucht, welcher Bereich als behaglich empfunden wird. HexaSense misst Temperatur und Luftfeuchte und setzt die Messung in Handlungsempfehlungen wie "bitte lüften", "bitte heizen", "bitte Heizung niedriger stellen", usw. um. 
+
+Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (grüner Bereich). Der gelbe Bereich bezeichnet Werte, die gerade nicht mehr als behaglich empfunden werden. Außerhalb des gelben Bereiches liegt ein extremes Raumklima vor, das als sehr unbehaglich empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung.
+
+einfügen: Raumbehaglichkeit nach Leusden und Freymark
+
 
 ## Statusanzeigen
 
