@@ -1,6 +1,7 @@
 ### Radio auffaelligkeit
 
 * Je nach ausrichtung der HexaStick Antenne veraendert sich der Empfang bis hin zu gar keinem Empfang, auch auf kurzer Entfernung (<5mtr)
+  - PB: bei mir zuhause auch
 * Beschriftung der PT100 mit ''Vorlauf'' und ''Ruecklauf'' noetig.
 * Blizten der LEDs wird durch Druecken der Taster aus geloest, koennte fuer Tests genuzt werden.
 
