@@ -40,6 +40,12 @@
     | 43    | FLOAT     | 0x05 | Battery power balance (in - out)          | R          |
     | 44    | FLOAT     | 0x05 | Heater inflow temperator (°C)             | R          |
     | 45    | FLOAT     | 0x05 | Heater outflow temperator (°C)            | R          |
+    | 46    | UINT8     | 0x02 | HexaSense button state                    | R          |
+    | 47    | UINT32    | 0x03 | Flukso phase 1                            | R          |
+    | 48    | UINT32    | 0x03 | Flukso phase 2                            | R          |
+    | 49    | UINT32    | 0x03 | Flukso phase 3                            | R          |
+    | 50    | UINT32    | 0x03 | Flukso S0 1                               | R          |
+    | 51    | UINT32    | 0x03 | Flukso S0 2                               | R          |
     |===================================================================================|
 
 *) In current software version: Always returns FALSE when read, but can be set to broadcast TRUE when button is clicked (idea: the value is TRUE for a short amount of time while it is being broadcast, after the broadcast it's reset to false, because it was only a button click).
