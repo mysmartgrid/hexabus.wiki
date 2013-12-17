@@ -19,19 +19,19 @@ Diese Skizze zeigt den Aufbau des HexaSense inkl. Display:
 
 Die Teile haben folgende Bezeichnungen und Funktionen:
 
-1. Display  
+1. **Display**  
 zur Anzeige der aktuellen Temperatur, Luftfeuchte und Handlungsanweisungen sowie weiteren Meldungen.
 
-2. Messverstärker  
+2. **Messverstärker**  
 zur Aufzeichnung der Messung der Rohranlegefühler sowie für Stromversorgung des Displays
 
-3. Rohranlegefühler "PT100" (rot) 
+3. **Rohranlegefühler** PT100 (rot)   
 zum Messen von Temperatur von Heizkörper-Vorlauf und -Rücklauf
 
-4. Flach-Patchkabel (weiß), 3m lang  
+4. **Flach-Patchkabel** (weiß), 3m lang  
 zum Übertragen der Messwerte und für Stromversorgung des Displays
 
-5. Stecker Netzgerät    
+5. **Stecker Netzgerät**    
 zur Stromversorgung des HexaSense
 
 # Hinweise zu Installation und Betrieb
@@ -40,10 +40,10 @@ zur Stromversorgung des HexaSense
 Bitte führen Sie folgende Schritte durch, um das HexaSense-Gerät in Betrieb zu nehmen:
 
 1. **Display und Messverstärker verbinden**  
-Bitte verbinden Sie das Display (1) und den Messverstärker (2) mit dem Flach-Patchkabel (4).
+Bitte verbinden Sie das **Display (1)** und den **Messverstärker (2)** mit dem **Flach-Patchkabel (4)**.
   
 2. **Rohranlegefühler anbringen**  
-Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).  
+Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit den beiliegenden Kabelbindern an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).  
 > **Gefahr!**  
 > **Verbrühungsgefahr!**  
 > Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!  
