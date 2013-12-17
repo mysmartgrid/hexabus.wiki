@@ -15,16 +15,16 @@ Die Teile haben folgende Bezeichnungen und Funktionen:
 1. Display  
 zur Anzeige der aktuellen Temperatur, Luftfeuchte und Handlungsanweisungen sowie weiteren Meldungen.
 
-2. HexaSense-Messverstärker  
+2. Messverstärker  
 zur Aufzeichnung der Messung der Rohranlegefühler sowie für Stromversorgung des Displays
 
 3. Rohranlegefühler "PT100" (rot) 
 zum Messen von Temperatur von Heizkörper-Vorlauf und -Rücklauf
 
-4. Ethernet-Kabel (weiß), 3m lang  
+4. Flach-Patchkabel (weiß), 3m lang  
 zum Übertragen der Messwerte und für Stromversorgung des Displays
 
-5. Netzteil  
+5. Stecker Netzgerät    
 zur Stromversorgung des HexaSense
 
 
