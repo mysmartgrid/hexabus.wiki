@@ -2,9 +2,6 @@
 
 Bitte beachten Sie die [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaSense) und die [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation).
 
-## Aufbewahrung der Unterlagen
-Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur Verfügung steht. 
-
 # Lieferumfang
 
 * 1 EMOS-Raumsensor (Display u. Messverstärker)
