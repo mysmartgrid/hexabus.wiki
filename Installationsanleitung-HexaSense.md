@@ -9,7 +9,7 @@ Bitte beachten Sie die [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaS
 * 1 Flach-Patchkabel (weiß), 3m
 * 1 Stecker Netzgerät
 
-![HexaSense und Zubehör](https://raw.github.com/wintermutepi/hexasense/master/doc/IMG_2463_.jpg)
+![HexaSense und Zubehör](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/IMG_2517.png)
 
 ## Aufbau und Zubehör
 
