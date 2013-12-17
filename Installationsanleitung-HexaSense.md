@@ -7,11 +7,10 @@ Bewahren Sie bitte diese Installationsanleitung so auf, dass sie bei Bedarf zur 
 
 # Lieferumfang
 
-* 1 HexaSense-Basisgerät
-* 1 Display
-* 1 Netzteil
-* 1 Ethernet-Flachkabel (weiß), 3m
-* 2 PT100-Rohranlegefühler inkl. Kabel (rot)
+* 1 EMOS-Raumsensor (Display u. Messverstärker)
+* 1 PT100-Rohranlegefühler inkl. Kabel (rot)
+* 1 Flach-Patchkabel (weiß), 3m
+* 1 Stecker Netzgerät
 
 ![HexaSense und Zubehör](https://raw.github.com/wintermutepi/hexasense/master/doc/IMG_2463_.jpg)
 
