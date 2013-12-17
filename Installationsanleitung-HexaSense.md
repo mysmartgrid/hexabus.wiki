@@ -40,7 +40,7 @@ zur Stromversorgung des HexaSense
 Bitte führen Sie folgende Schritte durch, um das HexaSense-Gerät in Betrieb zu nehmen:
 
 1. **Display und Messverstärker verbinden**  
-Bitte verbinden Sie das Display und den Messverstärker mit dem Flach-Patchkabel.
+Bitte verbinden Sie das Display (1) und den Messverstärker (2) mit dem Flach-Patchkabel (4).
   
 2. **Rohranlegefühler anbringen**  
 Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).  
