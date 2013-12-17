@@ -1,6 +1,6 @@
 # Hinweise zu Installation und Betrieb
 
-Bitte installieren Sie zuerst die HexaBus-Basisstation gemäß der [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation). Anschließend folgen Sie bitte der [Installationsanleitung EMOS-Raumsensor (HexaSense)](Installationsanleitung-HexaSense). 
+Bitte installieren Sie zuerst die HexaBus-Basisstation gemäß der [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation). Anschließend folgen Sie bitte der [Installationsanleitung HexaSense](Installationsanleitung-HexaSense). 
 
 # Bedienung
 
