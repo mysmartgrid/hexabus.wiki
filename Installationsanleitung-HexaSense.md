@@ -63,7 +63,7 @@ Bitte installieren Sie zunächst die HexaBus-Basisstation und richten Sie sie ei
 Wenn Sie alle Zubehörteile des HexaSense miteinander  verbunden haben (Schritte 1 bis 4 dieser Anleitung), können Sie HexaSense einschalten. Bitte verbinden Sie dazu das **Stecker Netzgerät (5)** mit dem **Messverstärker (2)**. Stecken Sie das Stecker Netzgerät anschließend in eine freie Steckdose ein.
 
 6. **HexaSense mit Basisstation verknüpfen**  
-Das HexaSense-Gerät kommuniziert mit der HexaBus-Basisstation. Vorab ist es erforderlich, die Geräte zu verknüpfen ("pairen"). Dazu dient der "Pairing"-Knopf am HexaDisplay sowie der entsprechende Knopf am HexaBus-USB-Stick. Bitte beachten Sie: Im Auslieferungszustand sind die Geräte bereits gepaired. 
+Das HexaSense-Gerät kommuniziert mit der HexaBus-Basisstation. Vorab ist es erforderlich, die Geräte zu verknüpfen ("pairen"). Dazu dient der "Pairing"-Knopf am HexaDisplay sowie der entsprechende Knopf am HexaBus-USB-Stick. Den Pairing-Knopf befindet sich vorne links am **Display (1)** und kann mit einer Büroklammer o.ä. betätigt werden. Bitte beachten Sie: Sofern Sie die HexaBus-Basisstation oder den HexaBus-USB-Stick bereits vorab als HexaBus-Betatester erhalten hatten, müssen Sie das Pairing jetzt noch durchführen.
 
 # Bedienung
 Siehe [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaSense)
