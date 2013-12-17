@@ -11,6 +11,29 @@ Bitte beachten Sie die [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaS
 
 ![HexaSense und Zubehör](https://raw.github.com/wintermutepi/hexasense/master/doc/IMG_2463_.jpg)
 
+## Aufbau und Zubehör
+
+Diese Skizze zeigt den Aufbau des HexaSense inkl. Display:  
+
+![Aufbau HexaSense](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense3.jpg)
+
+Die Teile haben folgende Bezeichnungen und Funktionen:
+
+1. Display  
+zur Anzeige der aktuellen Temperatur, Luftfeuchte und Handlungsanweisungen sowie weiteren Meldungen.
+
+2. Messverstärker  
+zur Aufzeichnung der Messung der Rohranlegefühler sowie für Stromversorgung des Displays
+
+3. Rohranlegefühler "PT100" (rot) 
+zum Messen von Temperatur von Heizkörper-Vorlauf und -Rücklauf
+
+4. Flach-Patchkabel (weiß), 3m lang  
+zum Übertragen der Messwerte und für Stromversorgung des Displays
+
+5. Stecker Netzgerät    
+zur Stromversorgung des HexaSense
+
 # Hinweise zu Installation und Betrieb
 
 ## Inbetriebnahme
