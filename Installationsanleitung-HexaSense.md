@@ -16,28 +16,31 @@ Bitte beachten Sie die [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaS
 ## Inbetriebnahme
 Bitte führen Sie folgende Schritte durch, um das HexaSense-Gerät in Betrieb zu nehmen:
 
-1. **Rohranlegefühler anbringen**  
+1. **Display und Messverstärker verbinden**  
+Bitte verbinden Sie das Display und den Messverstärker mit dem Flach-Patchkabel.
+  
+2. **Rohranlegefühler anbringen**  
 Wir verwenden PT100-Rohranlegefühler, um die Temperatur von Vorlauf und Rücklauf Ihres Heizkörpers zu erfassen. Diese können Sie mit Kabelbindern oder ähnlichem an den Heizungsrohren Ihres Heizkörpers anbringen (siehe Beispielfoto).  
 > **Gefahr!**  
 > **Verbrühungsgefahr!**  
 > Die Heizungsrohre für Vorlauf und Rücklauf können heiß sein!  
 ![Anbringen der Rohranlegefühler](https://raw.github.com/wintermutepi/hexasense/master/doc/IMG_2468_.jpg)
 
-2. **Rohranlegefühler anschließen**  
+3. **Rohranlegefühler anschließen**  
 Die Rohranlegefühler verfügen über einen Stecker, der an das HexaSense-Gerät angeschlossen wird. Bitte stellen Sie diese Verbindung nun her. 
 
-3. **HexaSense-Gerät aufstellen**  
+3. **Messverstärker aufstellen**  
 Bitte stellen Sie das HexaSense Gerät an einem Ort in der Nähe des Heizkörpers auf - die Kabel der Rohranlegefühler lassen bis zu 2 Meter Spielraum. Zudem benötigt das Gerät eine Steckdose in der Nähe sowie ein Verbindung zu Ihrem Router über ein Ethernet-Kabel (nicht mitgeliefert).
 
-4. **HexaDisplay aufstellen**  
+4. **Display aufstellen**  
 Das HexaDisplay kann bis zu 3 Meter entfernt vom HexaSense-Gerät aufgestellt werden. Wählen Sie einen Ort, den Sie gut einsehen können.
 
-5. **HexaSense mit Basisstation verknüpfen**  
-Das HexaSense-Gerät kommuniziert mit der HexaBus-Basisstation. Vorab ist es erforderlich, die Geräte zu verknüpfen ("pairen"). Dazu dient der "Pairing"-Knopf am HexaDisplay sowie der entsprechende Knopf am HexaBus-USB-Stick. Bitte beachten Sie: Im Auslieferungszustand sind die Geräte bereits gepaired. 
-
-6. **HexaSense einschalten**  
+5. **HexaSense einschalten**  
 Bitte installieren Sie zunächst die HexaBus-Basisstation und richten Sie sie ein. Zur Anleitung geht es hier: [Installationsanleitung HexaBus-Basisstation](Installationsanleitung-HexaBus-Basisstation)  
-Wenn Sie alle Zubehörteile des HexaSense miteinander  verbunden haben (Schritte 1 bis 5 dieser Anleitung), können Sie das Netzteil einstecken.
+Wenn Sie alle Zubehörteile des HexaSense miteinander  verbunden haben (Schritte 1 bis 4 dieser Anleitung), können Sie HexaSense einschalten. Bitte verbinden Sie dazu das Stecker Netzgerät mit dem Messverstärker. Stecken Sie das Stecker Netzgerät anschließend in eine freie Steckdose ein.
+
+6. **HexaSense mit Basisstation verknüpfen**  
+Das HexaSense-Gerät kommuniziert mit der HexaBus-Basisstation. Vorab ist es erforderlich, die Geräte zu verknüpfen ("pairen"). Dazu dient der "Pairing"-Knopf am HexaDisplay sowie der entsprechende Knopf am HexaBus-USB-Stick. Bitte beachten Sie: Im Auslieferungszustand sind die Geräte bereits gepaired. 
 
 # Bedienung
 Siehe [Bedienungsanleitung HexaSense](Bedienungsanleitung-HexaSense)
