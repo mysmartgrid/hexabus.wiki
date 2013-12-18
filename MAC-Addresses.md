@@ -57,4 +57,4 @@ Mathias (CC-B5-5A-0B-03-00 bis CC-B5-5A-0B-03-FF)
 
 EMOS (CC-B5-5A-0B-05-00 bis CC-B5-5A-0B-05-FF)
 
-Used: -00 to -1f, -40
+Used: -00 to -25, -40
