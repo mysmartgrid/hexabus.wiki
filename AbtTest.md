@@ -89,3 +89,14 @@ only the default 255.255.255.0 would work. Is that a bug?
     - Der Name des Sensorboards besteht ausschließlich aus nicht darstellbaren Zeichen.
     - Wizard kann Verbingung zu mysmartgrid aufbauen, Netzwerkstatus zeigt danach keine Verbindung zu mSG (Warnsymbol oben rechts), nach Klick auf das Warnsymbol ist die Verbingung da.
     - Wenn die Cookies auf mysmartgrid erst auf der Seite auf die man vom Wizard geschickt wird akzeptiert, erfolgt eine Weiterleitung auf die Hauptseite und der Wizard wird damit verlassen.
+
+
+  * Installation bei FS
+    - Kabelbinder waren zu kurz, alte Heizungsrohren koennen 3/4'' oder 1'' sein, neueren sind 1/2''
+    - fuer eine Vorortinstallation dauert der Download und das Kopiere mit 60-75 Minuten zu lange. Dies kostet 1 unnutze Technikerstunde.
+      Auslieferung sollte auf der SD-Card ein default Image mit dhcp und/oder fixer IP-Adresse haben.
+    - der Wizard des RasPi konnten nicht den RasPi mit dem User auf der Platform verknuepfen:
+      . Anderer User war angemeldet
+      . Passwortfehler
+    - ein spaeteres Verknuepfen war nicht moeglich, da DeviceID unbekannt.
+    - RasPi-Dashboard muss somit die DeviceID ausweisen.
