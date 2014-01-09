@@ -72,9 +72,9 @@ bitte verwenden Sie das mitgelieferte Ethernet-Kabel (weiß)
 Wir nehmen die Behaglichkeit im Wohnraum vor allem über die Temperatur und die Luftfeuchte wahr.
 Leusden und Freymark (1951) haben untersucht, welcher Bereich als behaglich empfunden wird. HexaSense misst Temperatur und Luftfeuchte und setzt die Messung in Handlungsempfehlungen wie "bitte lüften", "bitte heizen", "bitte Heizung niedriger stellen", usw. um. 
 
-Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (grüner Bereich). Der gelbe Bereich bezeichnet Werte, die gerade nicht mehr als behaglich empfunden werden. Außerhalb des gelben Bereiches liegt ein extremes Raumklima vor, das als sehr unbehaglich empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung.
+Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (dunkler Bereich). Der hellgraue Bereich bezeichnet Werte, die noch als akzeptabel, jedoch nicht mehr als behaglich empfunden werden. Außerhalb des hellgrauen Bereiches liegt ein extremes Raumklima vor, das als inakzeptabel empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung.
 
-![Raumbehaglichkeitsdiagramm](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark_.png)
+![Raumbehaglichkeitsdiagramm](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark_grey.png)
 
 
 ## Statusanzeigen
