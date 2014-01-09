@@ -69,10 +69,10 @@ bitte verwenden Sie das mitgelieferte Ethernet-Kabel (weiß)
 
 ## Raumbehaglichkeit
 
-Wir nehmen die Behaglichkeit im Wohnraum vor allem über die Temperatur und die Luftfeuchte wahr.
-Leusden und Freymark (1951) haben untersucht, welcher Bereich als behaglich empfunden wird. HexaSense misst Temperatur und Luftfeuchte und setzt die Messung in Handlungsempfehlungen wie "bitte lüften", "bitte heizen", "bitte Heizung niedriger stellen", usw. um. 
+Menschen nehmen die Behaglichkeit im Wohnraum vor allem über die Temperatur und die Luftfeuchte wahr - die Kombination der beiden Werte ist dabei entscheidend. Weitere Faktoren wie die Luftbewegung (Luftzug) können ebenfalls eine Rolle spielen, sind jedoch von geringerer Bedeutung. 
+Leusden und Freymark (1951) haben untersucht, welcher Bereich als behaglich empfunden wird. Dazu haben sie auf eine Reihe empirischer Untersuchungen zurück gegriffen - die Werte stellen Mittelwerte dar. HexaSense misst Temperatur und Luftfeuchte und setzt die Messung in Handlungsempfehlungen wie "bitte lüften", "bitte heizen", "bitte Heizung niedriger stellen", usw. um. 
 
-Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (dunkler Bereich). Der hellgraue Bereich bezeichnet Werte, die noch als akzeptabel, jedoch nicht mehr als behaglich empfunden werden. Außerhalb des hellgrauen Bereiches liegt ein extremes Raumklima vor, das als inakzeptabel empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung.
+Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (dunklgrauer Bereich). Zum Beispiel wird eine Raumtemperatur von 20°C bei einer Luftfeuchte von 50% als gut empfunden. Der hellgraue Bereich bezeichnet Werte, die noch als akzeptabel, jedoch nicht mehr als behaglich empfunden werden. Steigt in unserem Beispiel die Temperatur über 22°C, ist das Raumklima noch akzeptabel, jedoch im Allgemeinen etwas zu warm. Steigt bei gleichbleibender Temperatur die Luftfeuchte an (etwa durch Kochen oder Duschen), wird der Raum zu feucht - Lüften kann hier helfen. Außerhalb des hellgrauen Bereiches liegt ein extremes Raumklima vor, das als inakzeptabel empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung. Wird es in unserem Beispiel wärmer als 27°C, so empfindet der Mensch das Raumklima als zu heiß. Sinkt die Luftfeuchte unter 30%, so wird das Klima als zu trocken empfunden.
 
 ![Raumbehaglichkeitsdiagramm](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark_grey.png)
 
