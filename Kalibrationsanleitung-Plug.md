@@ -27,7 +27,7 @@ Schließen Sie den Stromversorgungsstecker und den Programmieradapter an das Ste
 
 Wechseln Sie nun zum Laptop und geben Sie folgendes Kommando im Terminal ein, um den Programmierprozess zu starten:
 
-    (make macname && sleep 3 && make flash-jtag2 && sleep 3 && make calibrate) || echo -e '\n\nFehler!\n\n'
+    (make calinit && sleep 3 && make flash-jtag2 ) || echo -e '\n\nFehler!\n\n'
 
 Sollte der Programmierprozess fehlschlagen, erscheint ein freistehendes "Fehler!" auf dem Bildschirm; in diesem Fall wiederholen Sie den Programmierprozess. Leuchtet am Programmer nur die mittlere LED, trennen Sie den Programmer vom Rechner und schließen sie den Programmer nach einigen Sekunden wieder an. Tritt kein Fehler auf, ist das Gerät zur Kalibrierung vorbereitet und kann vom Programmieraufbau getrennt und wieder zusammengesetzt werden. Vergessen Sie hierbei nicht, das Steuerboard des Gerätes und das Netzspannungsboard wieder miteinander zu verbinden.
 
