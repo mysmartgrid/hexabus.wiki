@@ -39,3 +39,6 @@ Matthias Klein / Democenter:
 
 * 2x Hexabus Plug+
 * 1x Stick
+
+Kai:
+* Plug+ (832c, 8355, 836b)
