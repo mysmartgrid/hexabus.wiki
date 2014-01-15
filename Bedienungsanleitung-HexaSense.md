@@ -6,7 +6,7 @@ Bitte installieren Sie zuerst die HexaBus-Basisstation gemäß der [Installation
 
 ## Aufbau und Zubehör
 
-Diese Skizze zeigt den Aufbau des HexaSense inkl. Display:  
+Wie bereits in der Installationsanleitung beschrieben, zeigt diese Skizze noch einmal den Aufbau des HexaSense inkl. Display:  
 
 ![Aufbau HexaSense](https://raw.github.com/wintermutepi/hexasense/master/doc/Hexasense3.jpg)
 
