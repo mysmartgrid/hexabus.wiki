@@ -67,6 +67,10 @@ bitte verwenden Sie das mitgelieferte Ethernet-Kabel (weiß)
 
 3. Nun können Sie HexaSense verwenden!
 
+## Lüften
+
+Beim Lüften verändert sich das Raumklima - mit einer gewissen Verzögerung. Die Messwerte für Temperatur und Luftfeuchte verändern sich jedoch nur langsam. Sie können uns dabei helfen, diesen Effekt besser zu verstehen, indem Sie uns signalisieren, dass gerade gelüftet wird. Dazu drücken Sie bitte einen der beiden Taster (2) unterhalb des Displays, sobald Sie das Fenster öffnen: eine weiße LED beginnt zu blinken, und wir zeichnen den Zeitpunkt auf, zu dem dass Fenster geöffnet wurde. Sobald Sie das Fenster wieder schließen, drücken Sie erneut auf einen der beiden Taster: die LED hört auf zu blinken, und wir zeichnen auf, wann das Fenster wieder geschlossen wurde. Es ist dabei unerheblich, welchen der Taster Sie jeweils drücken.
+
 ## Raumbehaglichkeit
 
 Menschen nehmen die Behaglichkeit im Wohnraum vor allem über die Temperatur und die Luftfeuchte wahr - die Kombination der beiden Werte ist dabei entscheidend. Weitere Faktoren wie die Luftbewegung (Luftzug) können ebenfalls eine Rolle spielen, sind jedoch von geringerer Bedeutung. 
