@@ -15,6 +15,10 @@ The libhexabus toolset contains several command-line tools for communication wit
 
 ### installing
 
+For an easy installation we provide the binary-packages of our nightly builds. Please see how to install the [[Packages]]
+
+If you want to compile your self, go ahead.
+
 Make sure boost (1.49+) and associated -dev or -devel packages are installed on your system.
 You will also need git, cmake and a C++ compiler (g++ or clang).
 
