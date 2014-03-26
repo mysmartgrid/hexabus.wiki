@@ -25,7 +25,7 @@ You will also need git, cmake and a C++ compiler (g++ or clang).
 It is highly recomend to install libklio first, otherwise hexalog won't work.
 Libklio depends on sqlite3, so make sure it (along with libsqlite3-dev) is installed on your computer.
 
-The other tools libhexabus tools work fine without libklio, it is only used by hexalog (for storing the logged data).
+The other tools libhexabus tools work fine without libklio, it is only used by hexalog (for storing the logged data). For how to use an compile libklio please see also [[https://github.com/mysmartgrid/libklio/blob/master/README.md]]
 
     git clone https://github.com/mysmartgrid/libklio.git
     cd libklio
