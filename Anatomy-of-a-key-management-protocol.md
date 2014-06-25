@@ -1,6 +1,6 @@
 ## Overview
 
-This page discribes the Hexabus key management protocol. As the name suggests, this protocol is used for the initial synchronization of a new device with a network (called _pairing_), and for resynchronization of devices that haven't been active in the network for a long time. The protocol further specifies how encryption keys for the network are generated, how key rollover takes place, and how devices may drop out of the network.
+This page describes the Hexabus key management protocol. As the name suggests, this protocol is used for the initial synchronization of a new device with a network (called _pairing_), and for resynchronization of devices that haven't been active in the network for a long time. The protocol further specifies how encryption keys for the network are generated, how key rollover takes place, and how devices may drop out of the network.
 
 Key generation will be described first, then the initial key exchange protocol that runs in parallel with 6LoWPAN on the Hexabus network, and finally how key rollover works. Since encryption and authentication in a Hexabus network is implemented with IEEE 802.15.4 link layer security, crypto primitives are not described here; refer to the standards document (version 2011) for the relevant descriptions.
 
@@ -18,7 +18,7 @@ One device in the network (called the **master**) generates the master key and o
 
 ### Key exchange protocol
 
-The purpose of the key exchange protocol is to distribute the master key among device that wish to join the network. The key exchange protocol must coexist with 6LoWPAN, and after key exchange has been completed, allow a device to send frames to the network, and to receive and successfully decrypt valid frames from the network.
+The purpose of the key exchange protocol is to distribute the master key among devices that wish to join the network. The key exchange protocol must coexist with 6LoWPAN, and after key exchange has been completed, allow a device to send frames to the network, and to receive and successfully decrypt valid frames from the network.
 
 6LoWPAN specifies the first byte of each frame to be the _dispatch value_ that indicates how 6LoWPAN should process the frame (see RFC 4944). Values 0 to 63 indicate that the frame is not a 6LoWPAN frame, thus the protocol must use a value in this range as the first byte of every frame. The value _1_ was chosen to identify a frame as a key exchange frame because the _1_ key is easy to reach.
 
