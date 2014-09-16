@@ -58,6 +58,7 @@ _interfacing the Hexabus with other devices_
 * [[3rdpartysoftware]] -- Collection of links to Hexabus software made by other people.
 * [[iomega iconnect]] -- Notes on installing Hexabus software on an iomega iconnect.
 * [[RaspberryPi]] -- Notes on installing Hexabus software on the Raspberry Pi.
+* [[TP Link TL MR3020 as 6LoWPAN access point]] -- Notes on making an inexpensive energy-efficient router.
 * [[Routing Hexabus Packets]] -- Setup necessary for multicast routing (connecting Hexabus to other IP networks)
 * [[Tcpdumpsniffing]] -- Watching what's going on in your Hexabus using tcpdump.
 * [[Wiresharksniffing]] -- Watching what's going on in your Hexabus using Wireshark.
