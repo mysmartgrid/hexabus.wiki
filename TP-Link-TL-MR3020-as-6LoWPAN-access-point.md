@@ -43,6 +43,41 @@ Please first follow the [generic instructions](http://wiki.openwrt.org/doc/howto
 
 Then just follow the OpenWRT-specific instructions in this wiki for [[Setting up your Hexabus]]. You can use the LUCi web interface to do this.
 
+The following screenshots show the configuration pages of the author's router.
 
+Router Hostname: ap1
 
-coming soon...
+Router LAN IPv4: 192.168.31.128 (br-lan)
+
+Router LAN IPv6: fd00::192.168.31.128/64 (br-lan)
+
+Router HXB IPv6: fd01::1:192.168.31.128/64 (usb0)
+
+![Interfaces](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Interfaces.png)
+
+![Interface HXB](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Interfaces-HXB-1.png)
+
+![Interface HXB](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Interfaces-HXB-2.png)
+
+![Interface HXB](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Interfaces-HXB-3.png)
+
+![Interface HXB](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Interfaces-HXB-4.png)
+
+![Routes](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Routes.png)
+
+![Firewall](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Firewall.png)
+
+![Radvd](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Radvd.png)
+
+There is pretty little to configure, actually. Nonetheless, the author needed some time to figure out, reboots were necessary and it was only on the day after after some waiting that the IPv6 network worked as intended. Maybe a case of [PEBCAC](http://en.wikipedia.org/wiki/User_error#PEBCAK)?
+
+Some usefull commands for diagnosis:
+
+ifconfig
+
+ip -6 neigh
+
+ip -6 route
+
+ping6 <ipv6-addr>
+
