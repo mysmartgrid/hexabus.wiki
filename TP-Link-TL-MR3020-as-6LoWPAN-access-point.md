@@ -39,4 +39,10 @@ You end up with the openwrt-ar71xx-generic-tl-mr3020-v1-squashfs-factory.bin cus
 
 # Configuration
 
+Please first follow the [generic instructions](http://wiki.openwrt.org/doc/howto/basic.config) for initial configuration of your router.
+
+Then just follow the OpenWRT-specific instructions in this wiki for [[Setting up your Hexabus]]. You can use the LUCi web interface to do this.
+
+
+
 coming soon...
