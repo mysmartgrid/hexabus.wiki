@@ -43,6 +43,8 @@ deb-src http://packages.mysmartgrid.de/raspbian-ewdev  raspbian-ewdev mysmartgri
 ```
 After having modified the file /etc/apt/sources.list
 
+ `curl http://packages.mysmartgrid.de/package%40mysmartgrid.de.gpg.key | sudo apt-key add -`
+
  `apt-get update`
 
  `apt-get install libklio libhexabus hexanode hbc hba hexinfo`
