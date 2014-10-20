@@ -86,7 +86,9 @@ _useful(?) things built using Hexabus hardware_
 ### Low Level
 _documents you need for development and hardware hacking_
 
-* [[Compiling and uploading Firmware]] -- short instrucions on how to build your own firmware image and install it on Hexabus hardware.
+* [[Debian for Hexabus Firmware Development]] -- very short notes on how to setup a Debian 7.6 minimal system for Hexabus firmware development.
+* [[Compiling Firmware]] -- how to compile the firmware for the Hexabus plug (new build system autumn 2014)
+* [[Compiling and uploading Firmware]] -- short instructions on how to build your own firmware image and install it on Hexabus hardware.
 * [[Bootloader Documentation]] -- Hexabus Device Bootloader: It starts Contiki and can be used to upgrade the firmware.
 * [[Changing the device MAC address]] -- Has to be done on development boards before using them!
 * [[Debugging]] -- Notes about the memdbg Contiki app, and GDB+JTAG.
