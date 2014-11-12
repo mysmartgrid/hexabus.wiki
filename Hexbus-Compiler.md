@@ -381,7 +381,7 @@ parameters*, which have to be set upon instantiation. Inside a class
 declaration, class parameters and literals are indistinguishable.
 
 ```c
-class <classname>(<templatetype> <identifier>, ...) {
+machine class <classname>(<templatetype> <identifier>, ...) {
 	... same as machine definition ...
 };
 
@@ -400,7 +400,7 @@ machine <machinename> : <classname>(<argument>, ...);
 
 ### Example
 ```c
-class Toggle(device inputdev,
+machine class Toggle(device inputdev,
 				endpoint inputep,
 				device ouputdev,
 				endpoint outputep,
@@ -453,7 +453,7 @@ device dev11(::1) : Switch;
 device dev2(fd83:42::50:c4ff:fe04:1e4) : Button;
 device dev3(::3) : Button;
 
-class c(typeof(dev1.Switch) v) {
+machine class c(typeof(dev1.Switch) v) {
 	int64 since = now();
 	state s_off {
 		on update from dev1.Button {
