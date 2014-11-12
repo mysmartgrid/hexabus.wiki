@@ -1,5 +1,3 @@
-# Hexabus Statemachine Compiler
-
 ## Overview
 State machines are executed by a special interpreter running on Hexabus devices.
 State machines can write the local endpoints of the device and react to packets
