@@ -442,10 +442,127 @@ machine class Toggle(device inputdev,
 machine lamp1: Toggle(lightswitch, button, lamp, relais, false);
 ```
 
+
+## Behaviours
+
+Behaviour of devices can be controlled not only using machines, but also, in a
+more restricted setting, using *behaviours*. While machines specify how a device
+interacts with the world and add functionality to a set of devices, behaviours
+add functionality to a specific device. Each behaviour is restricted to one
+device and cannot interact with other devices.
+
+Behaviours add functionality by adding synthetic endpoints to a device that can
+be read or written, along with some state (if desired) and the ability to react
+to events on the current device. A behaviour looks a lot like a machine class:
+
+```c
+behaviour <identifier> on <device> {
+	... variables ...
+	... endpoints ...
+	... event blocks ...
+};
+```
+
+Each behaviour is given for one specific `<device>` given in its definition. All
+event blocks allowed in states are also allowed in behaviours, with the
+exception of `on exit`. The `on entry` block of a behaviour runs when the state
+machine is reset, `on update` blocks can only acquire values from ´<device>`,
+which can be accessed using the identifier `this` within the behaviour block.
+
+### Endpoints in behaviours
+
+An endpoint in a behaviour, like an endpoint at the toplevel, must specify a
+datatype and accessors. If a `read` block is not given for an endpoint, the
+endpoint cannot be read. The `read` block must be terminated with an expression,
+which gives the value read from the endpoint. If a `write` block is not given,
+the endpoint cannot be written. In a `write` block, the value written to the
+endpoint is available in the predefined identifier `value`.
+
+Within an endpoint, only variables declared earlier in the behaviour are
+available. Other endpoints of the same behaviour cannot be read or written, but
+endpoints of behaviour previously declared for the same device can be.
+
+```c
+	endpoint <identifier> : <type> {
+		read {
+			... code ...
+			<expression>
+		}
+		write {
+			... code ...
+		}
+	}
+```
+
+Endpoints specified in a behaviour can read and written using the
+behaviour-qualified name of the endpoint, e.g.
+
+```c
+behaviour b on dev {
+	endpoint X : bool {
+		read { true }
+		write { }
+	}
+};
+
+machine m {
+	state init {
+		always {
+			if (dev.b.X)
+				dev.b.X = false;
+		}
+	}
+}
+```
+
+### Behaviour classes
+
+Behaviour classes are to behaviours what machine classes are to machines. A
+behaviour class is declared much like a machine class:
+
+```c
+behaviour class BC(...parameters...) {
+	endpoint X : bool { ... }
+};
+
+behaviour B on dev : BC(...argument...);
+```
+
+Unlike machine classes, the parameter list of a behaviour class may be empty.
+When a behaviour was instantiated from a class, the endpoints of the behaviour
+may also be referred to using the class name instead of the instance name. Like
+machine classes, a behaviour class may be instantiated multiple times, and even
+multiple times for the same device.
+
+```c
+// in machines/later behaviours:
+dev.BC.X = true;
+
+// in machine instantiations:
+machine m : mc(BC.X);
+```
+
+If a behaviour class is instantiated more than once for a given device,
+class-qualified endpoint look becomes and ambiguous and is thus not allowed.
+
+```c
+behaviour class BC() {
+	endpoint X : bool { ... };
+};
+behaviour B1 on dev : BC();
+behaviour B2 on dev : BC();
+
+// not allowed, BC.X could be either B1.X or B2.X
+dev.BC.X = true;
+// not ambiguous, allowed
+dev.B1.X = true;
+dev.B2.X = true;
+```
+
 ## Full example:
 
 ```c
-endpoint Switch(1) : bool (write);
+endpoint Switch(1) : bool (write, broadcast);
 endpoint Button(4) : bool (broadcast);
 
 device dev1(fd83:42::50:c4ff:fe04:810c) : Switch, Button;
@@ -453,18 +570,35 @@ device dev11(::1) : Switch;
 device dev2(fd83:42::50:c4ff:fe04:1e4) : Button;
 device dev3(::3) : Button;
 
+behaviour class Toggle(endpoint ep) {
+	bool s = false;
+
+	endpoint Do : bool {
+		write {
+			this.ep = s;
+			s = !s;
+		}
+	}
+
+	on update from this.ep {
+		s = this.ep;
+	}
+};
+
+behaviour t on dev1 : Toggle(Switch);
+
 machine class c(typeof(dev1.Switch) v) {
 	int64 since = now();
 	state s_off {
 		on update from dev1.Button {
-			dev1.Switch = v;
+			dev1.Toggle.Do = v;
 			goto s_on;
 		}
 	}
 	state s_on {
 		int64 since = now();
 		on update from dev1.Button {
-			dev1.Switch = !v;
+			dev1.Toggle.Do = !v;
 			goto s_off;
 		}
 		on periodic {
