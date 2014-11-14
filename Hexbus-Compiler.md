@@ -156,8 +156,8 @@ A machine declaration also contains a machine body, which describes the global
 variables and states of the machine.
 
 Global variables are available to all states of the machine. A single global
-variable is declared as `<type> <name> = <value>;`, where *<type>* is a data
-type, *<name>* is an identifier and *<value>* is a valid value for the type.
+variable is declared as `<type> <name> = <value>;`, where *type* is a data
+type, *name* is an identifier and *value* is a valid value for the type.
 
 Each machine declaration must contain at least one state. The first state of a
 machine declaration will be used as the initial state during startup. When a
@@ -285,7 +285,7 @@ Expressions in state machines are almost exactly as in C, with a few exceptions:
 
  * there are no pointer or array types
  * narrowing (e.g. int32 -> int8) is always explicit (via cast notation)
- * typecasts use the C++ constructor style, i.e. `**type**(<value>)` instead of
+ * typecasts use the C++ constructor style, i.e. `type(<value>)` instead of
    `(type) <value>`
 
 ### block statements
