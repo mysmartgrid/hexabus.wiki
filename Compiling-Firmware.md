@@ -47,8 +47,11 @@ to contain the right settings for an auto-broadcasting Hexabus Plug+. Then
 
 That's it. You end up with `hexabus-main.hex`. See [[Compiling and uploading Firmware]] for how to upload the firmware to the Hexabus device.
 
+For those possessing an AVR Dragon, just flash hexabus/firmware/Hexabus-Device/hexabus-main.hex to the Plug with
 
+`avrdude -c dragon_jtag -p m1284p -U flash:w:hexabus-main.hex -F`
 
+The -F is necessary to force the firmware on the ATMega1284 (without the "p").
 
 
 
