@@ -39,7 +39,13 @@ last command from above list.
 
 Check 
 `firmware\Hexabus-Device\hexabus_config.h `
-to contain the right settings for an auto-broadcasting Hexabus Plug+. Then
+to contain the right settings for an auto-broadcasting Hexabus Plug+:
+
+`#define HXB_DEVICE_PROFILE   HXB_PROFILE_PLUGPLUS`
+
+`#define VALUE_BROADCAST_ENABLE 1`
+
+Then
 
 `cd firmware\Hexabus-Device`
 
@@ -51,7 +57,7 @@ For those possessing an AVR Dragon, just flash hexabus/firmware/Hexabus-Device/h
 
 `avrdude -c dragon_jtag -p m1284p -U flash:w:hexabus-main.hex -F`
 
-The -F is necessary to force the firmware on the ATMega1284 (without the "p").
+The -F is necessary to force the firmware on the ATMega1284 (without the "p"). In one case it was necessary to specify the baud rate with the `-b 9800` switch.
 
 
 
