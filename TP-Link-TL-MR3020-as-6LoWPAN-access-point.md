@@ -67,7 +67,7 @@ Router HXB IPv6: fd01::1:192.168.31.128/64 (usb0)
 
 ![Firewall](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Firewall.png)
 
-![Radvd](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Radvd.png)
+![Radvd](http://neubert-volmar.de/Hausautomation/Hexabus/Images/ap-Radvd1.png)
 
 There is pretty little to configure, actually. Nonetheless, the author needed some time to figure out, reboots were necessary and it was only on the day after after some waiting that the IPv6 network worked as intended. Maybe a case of [PEBCAC](http://en.wikipedia.org/wiki/User_error#PEBCAK)?
 
