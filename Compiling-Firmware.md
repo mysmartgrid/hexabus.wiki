@@ -59,6 +59,10 @@ For those possessing an AVR Dragon, just flash hexabus/firmware/Hexabus-Device/h
 
 The -F is necessary to force the firmware on the ATMega1284 (without the "p"). In one case it was necessary to specify the baud rate with the `-b 9800` switch.
 
+The fuses are show with
 
+`avrdude -c dragon_jtag -p m1284p  -F -v`
+
+Warning: some versions of avrdude wrongly swap the efuse and the lfuse in the "Fuses OK (...)" message.
 
 
