@@ -41,4 +41,9 @@ After having added the package-source-file run:
 
  `apt-get update`
 
- `apt-get install libklio libhexabus hexanode hbc hba hexinfo`
+For the release 0.6 call
+  `apt-get upgrade`
+If you upgrade to release 0.7 call
+  `aptitude full-upgrade`
+To Install the latest release call
+ `apt-get install libmysmartgrid libklio libhexabus hexinfo hexanode-backend hexanode-webfrontend`
