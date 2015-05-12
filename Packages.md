@@ -1,5 +1,7 @@
 ## Binary distribution
 
+# !! PAGE being refactored !! #
+
 For your convenience, you may use our binaries rather than building hexabus software on your system yourselfs. Tis will be faster and easier for most users.
 
 
@@ -10,38 +12,30 @@ You may choose between packages out of
 * the development-branch (Relase candidates, should be stable)
 * some personal development branches (work in progress, unstable!)
 
-To install these packages via apt-get you have to add one of the following sets of 2 lines to the file /etc/apt/sources.list
+To install these packages via apt-get you have to add the source of our repository via:
 
-* ubuntu 12 LTS (amd64/i686) - Release
-
-```
-deb http://packages.mysmartgrid.de/ubuntu/precise precise mysmartgrid
-deb-src http://packages.mysmartgrid.de/ubuntu/precise precise mysmartgrid
-```
-
-* ubuntu 12 LTS (amd64/i686) - development
+* debian RaspberryPi 
 
 ```
-deb http://packages.mysmartgrid.de/ubuntu/precise-devel precise-devel mysmartgrid
-deb-src http://packages.mysmartgrid.de/ubuntu/precise-devel precise-devel mysmartgrid
+cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/rel_0.6/mysmartgrid-rel06.list
 ```
-* debian RaspberryPi - Release
+or
+```
+cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/rel_0.7/mysmartgrid-rel07.list
+```
+or
+
+* ubuntu 14 LTS (amd64)
 
 ```
-deb http://packages.mysmartgrid.de/raspbian  raspbian mysmartgrid
-deb-src http://packages.mysmartgrid.de/raspbian  raspbian mysmartgrid
+cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/ubuntu/rel_0.6/mysmartgrid-rel06.list
 ```
-* debian RaspberryPi - development
+or
 ```
-deb http://packages.mysmartgrid.de/raspbian-devel  raspbian-devel mysmartgrid
-deb-src http://packages.mysmartgrid.de/raspbian-devel  raspbian-devel mysmartgrid
+cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/ubuntu/rel_0.7/mysmartgrid-rel07.list
 ```
-* debian RaspberryPi - ew-dev
-```
-deb http://packages.mysmartgrid.de/raspbian-ewdev  raspbian-ewdev mysmartgrid
-deb-src http://packages.mysmartgrid.de/raspbian-ewdev  raspbian-ewdev mysmartgrid
-```
-After having modified the file /etc/apt/sources.list
+
+After having added the package-source-file run:
 
  `curl http://packages.mysmartgrid.de/package%40mysmartgrid.de.gpg.key | sudo apt-key add -`
 
