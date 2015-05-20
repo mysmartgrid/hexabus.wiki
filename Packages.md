@@ -42,11 +42,17 @@ After having added the package-source-file run:
  `apt-get update`
 
 For the release 0.6 call
-  `apt-get upgrade`
+```
+  apt-get upgrade
+```
 If you upgrade to release 0.7 call
-  `aptitude full-upgrade`
+```
+  aptitude full-upgrade
+```
 To Install the latest release call
- `apt-get install libmysmartgrid libklio libhexabus hexinfo hexanode-backend hexanode-webfrontend`
+```
+ apt-get install libmysmartgrid libklio libhexabus hexinfo hexanode-backend hexanode-webfrontend
+```
 
 Beaware that the hexabusprotocol of the releases prior 0.7 and 0.7 are imcompatible. When upgrading to release 0.7 all hexabus device needs also to be upgraded.
 On the RaspberryPi, the Hexastick needs also to be upgraded with a new firmware (branch fw-usb-stick-workaround for kernel 3.18.xx or later).
