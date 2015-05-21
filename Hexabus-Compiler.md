@@ -466,7 +466,7 @@ behaviour <identifier> on <device> {
 Each behaviour is given for one specific `<device>` given in its definition. All
 event blocks allowed in states are also allowed in behaviours, with the
 exception of `on exit`. The `on entry` block of a behaviour runs when the state
-machine is reset, `on update` blocks can only acquire values from ´<device>`,
+machine is reset, `on update` blocks can only acquire values from `<device>`,
 which can be accessed using the identifier `this` within the behaviour block.
 
 ### Endpoints in behaviours
