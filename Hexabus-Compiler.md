@@ -397,12 +397,18 @@ machine <machinename> : <classname>(<argument>, ...);
    such a parameter must be a constant expression.
  * endpoint. Argument must name an endpoint.
  * device. Argument must name a device.
+ * device[]. Argument must be a non-empty list of devices, enclosed in [].
+
+Device lists may be used instead of plain devices in writes and `on update`
+blocks. When used in writes, the given endpoint will be written on all devices
+in the list. When used in `on update` blocks, the state machine will wait for
+updates from any device in the list.
 
 ### Example
 ```c
 machine class Toggle(device inputdev,
 				endpoint inputep,
-				device ouputdev,
+				device[] ouputdev,
 				endpoint outputep,
 				bool initial) {
 
@@ -439,7 +445,7 @@ machine class Toggle(device inputdev,
 	}
 };
 
-machine lamp1: Toggle(lightswitch, button, lamp, relais, false);
+machine lamp1: Toggle(lightswitch, button, [lamp], relais, false);
 ```
 
 
