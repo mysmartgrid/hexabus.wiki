@@ -78,7 +78,7 @@ Leusden und Freymark (1951) haben untersucht, welcher Bereich als behaglich empf
 
 Hier haben wir dargestellt, welche Kombinationen von Luftfeuchte (y-Achse) und Temperatur (x-Achse) als angenehm empfunden werden (weißer Bereich). Zum Beispiel wird eine Raumtemperatur von 20°C bei einer Luftfeuchte von 50% als gut empfunden. Der hellgraue Bereich bezeichnet Werte, die noch als akzeptabel, jedoch nicht mehr als behaglich empfunden werden. Steigt in unserem Beispiel die Temperatur über 22°C, ist das Raumklima noch akzeptabel, jedoch im Allgemeinen etwas zu warm. Steigt bei gleichbleibender Temperatur die Luftfeuchte an (etwa durch Kochen oder Duschen), wird der Raum zu feucht - Lüften kann hier helfen. Im dunkelgrauen Bereich liegt ein extremes Raumklima vor, das als inakzeptabel empfunden wird. Liegt Ihre Messung in diesem Bereich, stellen wir weitere Informationen auf der Website zur Verfügung. Wird es in unserem Beispiel wärmer als 27°C, so empfindet der Mensch das Raumklima als zu heiß. Sinkt die Luftfeuchte unter 30%, so wird das Klima als zu trocken empfunden.
 
-![Raumbehaglichkeitsdiagramm](https://raw2.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark.png)
+![Raumbehaglichkeitsdiagramm](https://raw.github.com/mysmartgrid/hexasense/ms-dev/doc/Raumbehaglichkeitsdiagramm-Leusden-Freymark.png)
 
 
 ## Statusanzeigen
