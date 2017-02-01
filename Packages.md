@@ -14,7 +14,7 @@ You may choose between packages out of
 
 To install these packages via apt-get you have to add the source of our repository via:
 
-* debian RaspberryPi 
+* debian RaspberryPi (wheezy)
 
 ```
 cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/rel_0.6/mysmartgrid-rel06.list
@@ -24,6 +24,12 @@ or
 cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/rel_0.7/mysmartgrid-rel07.list
 ```
 or
+* debian RaspberryPi (jessie)
+
+```
+cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/jessie/rel_0.7/mysmartgrid-rel07.list 
+
+```
 
 * ubuntu 14 LTS (amd64)
 
