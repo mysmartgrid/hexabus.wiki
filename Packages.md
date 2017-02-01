@@ -30,7 +30,7 @@ or
 cd /etc/apt/sources.list.d && sudo wget http://packages.mysmartgrid.de/raspbian/jessie/rel_0.7/mysmartgrid-rel07.list 
 
 ```
-
+or
 * ubuntu 14 LTS (amd64)
 
 ```
